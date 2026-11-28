@@ -10,7 +10,7 @@ export const SOUND_ASSETS = {
   'button-click-heavy': `${BASE}sounds/sfx/click-heavy.mp3`,
 
   'slot-spin': `${BASE}sounds/sfx/slot-spin.mp3`,
-  'slot-reel-stop': `${BASE}sounds/sfx/slot-reel-stop.mp3`,
+  'slot-reel-stop': `${BASE}sounds/sfx/slot-reel-stop.wav`,
   'slot-wheel': `${BASE}sounds/sfx/slot-wheel.mp3`,
   'slot-wheel-start': `${BASE}sounds/sfx/slot-wheel-start.mp3`,
   'slot-idle': `${BASE}sounds/sfx/slot-idle.mp3`,
