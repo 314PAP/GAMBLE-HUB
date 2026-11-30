@@ -69,15 +69,6 @@ export function animateWinResult(
 ) {
   if (!resBox) return;
 
-  const container = document.getElementById("screen-game");
-  if (isJackpot && container) {
-    gsap.fromTo(
-      container,
-      { x: -6, y: 4 },
-      { x: 0, y: 0, duration: 0.4, ease: "elastic.out(1.2, 0.25)" },
-    );
-  }
-
   gsap.killTweensOf(resBox);
   resBox.classList.remove("hidden");
   resBox.classList.add("block");

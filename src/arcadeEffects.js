@@ -107,8 +107,10 @@ export function triggerCameraShake(intensity = 8, duration = 0.4) {
   if (!target) return;
 
   gsap.killTweensOf(target, "x,y");
+  const resetTransform = () => gsap.set(target, { clearProps: "transform" });
   const tl = gsap.timeline({
-    onComplete: () => gsap.set(target, { x: 0, y: 0 }),
+    onComplete: resetTransform,
+    onInterrupt: resetTransform,
   });
 
   const steps = 6;
