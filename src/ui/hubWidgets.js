@@ -32,14 +32,14 @@ export function renderHubMissions(username) {
       const status = m.completed
         ? `<span class="text-[10px] text-neon-green font-bold">✓ +${formatLargeNumber(m.reward)}</span>`
         : `<span class="text-[10px] text-text-muted">${m.progress}/${m.target}</span>`;
-      return `<div class="flex items-center justify-between gap-2 text-[11px] bg-black/40 border border-white/10 rounded-lg px-2 py-1">
+      return `<div class="flex items-center justify-between gap-2 text-xs bg-black/40 border border-white/10 rounded-lg px-2.5 py-1">
         <div class="min-w-0 flex-1">
-          <div class="truncate text-text-primary">${escapeHtml(m.title)}</div>
-          <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden mt-0.5">
+          <div class="text-text-primary leading-tight">${escapeHtml(m.title)}</div>
+          <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden mt-1">
             <div class="h-full bg-neon-cyan transition-all" style="width:${pct}%"></div>
           </div>
         </div>
-        ${status}
+        <span class="shrink-0">${status}</span>
       </div>`;
     })
     .join("");
