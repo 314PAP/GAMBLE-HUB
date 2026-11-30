@@ -132,7 +132,7 @@ export class HiloGame {
     }
 
     if (isWin) {
-      sound.playWinBonus();
+      sound.playHiloStreak?.();
       this.streak += 1;
       this.currentMultiplier = Math.round(this.currentMultiplier * stepMultiplier * 100) / 100;
       this.isStreakActive = true;

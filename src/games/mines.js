@@ -113,7 +113,7 @@ export class MinesGame {
     }
 
     // Safe tile
-    sound.playWinBonus();
+    sound.playMinesCashout?.();
     this.revealedIndices.add(index);
     const safeCount = this.revealedIndices.size;
     this.currentMultiplier = this.calculateMultiplier(safeCount, this.minesCount);
@@ -156,7 +156,7 @@ export class MinesGame {
     const mult = this.currentMultiplier;
     const count = this.revealedIndices.size;
     this.isActive = false;
-    sound.playWinBonus();
+    sound.playMinesCashout?.();
     playCashOut();
     this.renderBoard(true);
     this.updateStatusUI();

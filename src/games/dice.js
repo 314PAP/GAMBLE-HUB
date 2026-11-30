@@ -51,7 +51,7 @@ export class DiceGame {
     const display = document.getElementById("dice-display");
     const finalValue = Math.floor(Math.random() * 6) + 1;
 
-    sound.play8BitJump();
+    sound.playDiceShake?.();
 
     const tl = gsap.timeline({
       onComplete: () => {

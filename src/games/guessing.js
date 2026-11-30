@@ -152,7 +152,7 @@ export class GuessingGame {
         gsap.delayedCall(1.5, () => {
           this.isPlaying = false;
           if (isWin) {
-            sound.playWinBonus();
+            sound.playGuessReveal?.();
           } else {
             sound.playLoss();
           }

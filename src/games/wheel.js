@@ -96,7 +96,7 @@ export class WheelGame {
             const seg = Math.floor((((360 - (rot % 360)) % 360) + 360) % 360 / step);
             if (seg !== lastSeg) {
               lastSeg = seg;
-              sound.playCrashTick?.();
+              sound.playWheelTick?.();
             }
           },
           onComplete: resolve,

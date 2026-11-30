@@ -114,7 +114,7 @@ export class CrashGame {
 
     const mult = this.currentMultiplier;
     const winAmount = Math.floor(this.currentBet * mult);
-    sound.playWin();
+    sound.playCrashCashout?.();
     playCashOut();
     this._updateDisplay(`✅ ${mult.toFixed(2)}×`, "cashed-out", 100);
     this._updateStatus(`✅ Vybráno na ${mult.toFixed(2)}× — Výhra ${formatLargeNumber(winAmount)}!`);
