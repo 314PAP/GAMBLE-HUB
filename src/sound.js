@@ -349,7 +349,7 @@ class SoundManager {
   play8BitCoin() { this._playFile(SOUND_ASSETS['8bit-coin'], 0.7); }
   play8BitSelect() { this._playFile(SOUND_ASSETS['8bit-select'], 0.6); }
 
-  playWinBonus() { this._playFile(SOUND_ASSETS['win-8bit'], 0.45); }
+  playWinBonus() { this._playFile(SOUND_ASSETS['win-8bit'], 0.24); }
   playClickRetro() { this.playClick(); }
   playCardFlip() {
     if (this.sfxMuted) return;
@@ -450,6 +450,24 @@ class SoundManager {
     if (!this.ctx) return;
     [240, 310, 270].forEach((freq, i) => {
       setTimeout(() => this.playTone(freq, 'triangle', 0.04, 0.26), i * 45);
+    });
+  }
+
+  playDiceWin() {
+    if (this.sfxMuted) return;
+    this.initContext();
+    if (!this.ctx) return;
+    [523.25, 659.25, 1046.5].forEach((freq, i) => {
+      setTimeout(() => this.playTone(freq, 'triangle', 0.1, 0.28), i * 55);
+    });
+  }
+
+  playHiloCashout() {
+    if (this.sfxMuted) return;
+    this.initContext();
+    if (!this.ctx) return;
+    [587.33, 739.99, 987.77].forEach((freq, i) => {
+      setTimeout(() => this.playTone(freq, 'sine', 0.1, 0.28), i * 55);
     });
   }
 

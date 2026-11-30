@@ -171,7 +171,7 @@ export class HiloGame {
     const multiplier = this.currentMultiplier;
     const bet = this.streakBet;
     this.resetStreak();
-    sound.playWinBonus();
+    sound.playHiloCashout?.();
     playCashOut();
     return {
       isWin: true,

@@ -47,7 +47,8 @@ export function processGameResult(
   const oldBalance = gm.db.getPlayerBalance(gm.currentPlayer);
 
   let newBalance = oldBalance;
-  if (isWin) {
+  const isSlotsResultWhileAway = gameName === "Bary3x3" && gm.activeGameId !== 5;
+  if (isWin && !isSlotsResultWhileAway) {
     newBalance = oldBalance + winAmount;
     gm.db.updatePlayerBalance(gm.currentPlayer, newBalance);
     gm.ui.triggerWinConfetti(isJackpot);
@@ -135,7 +136,7 @@ export function processGameResult(
   const targetId = RESULT_BOX_MAP[gameConfig.resultBox] || "game-result-classic";
   const targetResBox = document.getElementById(targetId) || document.getElementById("game-result-classic");
 
-  if (isWin) {
+  if (isWin && !isSlotsResultWhileAway) {
     const hiloColor = gameConfig.hiloColor ? "#ff4060" : "var(--neon-orange)";
     gm.ui.animateWinResult(targetResBox, winAmount, resultText, isJackpot, "game-result", hiloColor);
     broadcastBigWin(gm.currentPlayer, gameName, winAmount, isJackpot);

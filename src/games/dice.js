@@ -63,7 +63,7 @@ export class DiceGame {
         if (isWin) {
           frame.classList.add("win");
           setTimeout(() => frame.classList.remove("win"), 2000);
-          sound.playWinBonus();
+          sound.playDiceWin?.();
         }
 
         this.isPlaying = false;

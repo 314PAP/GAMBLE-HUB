@@ -1,3 +1,5 @@
+import gsap from 'gsap';
+
 const RESULT_BOX_IDS = [
   'game-result',
   'game-result-classic',
@@ -17,6 +19,7 @@ export function clearAllResultBoxes() {
   RESULT_BOX_IDS.forEach((id) => {
     const el = document.getElementById(id);
     if (el) {
+      gsap.killTweensOf(el);
       el.classList.add('hidden');
       el.innerHTML = '';
     }
