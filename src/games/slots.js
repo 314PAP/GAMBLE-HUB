@@ -50,6 +50,14 @@ export class SlotMachineGame {
     if (this.isSpinning) return;
     this.isSpinning = true;
     sound.playSpin();
+    // Preload reel-stop audio so the first reel stop doesn't lag behind network fetch
+    if (typeof Audio !== "undefined") {
+      try {
+        new Audio(`${import.meta.env.BASE_URL}sounds/sfx/slot-reel-stop.wav`).load();
+      } catch {
+        /* ignore */
+      }
+    }
 
     const finalMatrix = [];
     for (let i = 0; i < 9; i++) {

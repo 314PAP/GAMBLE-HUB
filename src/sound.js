@@ -334,22 +334,22 @@ class SoundManager {
 
   // ─── File-based sound shortcuts ───────────────────────────────────────────
 
-  playSlotSpin() { this._playFile(SOUND_ASSETS['slot-spin'], 0.7); }
-  playSlotReelStop() { this._playFile(SOUND_ASSETS['slot-reel-stop'], 0.8); }
-  playSlotWheel() { this._playFile(SOUND_ASSETS['slot-wheel'], 0.7); }
-  playSlotCoin() { this._playFile(SOUND_ASSETS['slot-coin'], 0.8); }
-  playSlotWin() { this._playFile(SOUND_ASSETS['slot-win'], 0.45); }
-  playSlotJackpot() { this._playFile(SOUND_ASSETS['slot-jackpot'], 1.0); }
-  playSlotBonus() { this._playFile(SOUND_ASSETS['slot-bonus'], 0.8); }
-  playSlotNearMiss() { this._playFile(SOUND_ASSETS['slot-near-miss'], 0.6); }
-  playSlotCancel() { this._playFile(SOUND_ASSETS['slot-cancel'], 0.5); }
+  playSlotSpin() { this._playFile(SOUND_ASSETS['slot-spin'], 0.28); }
+  playSlotReelStop() { this._playFile(SOUND_ASSETS['slot-reel-stop'], 0.3); }
+  playSlotWheel() { this._playFile(SOUND_ASSETS['slot-wheel'], 0.28); }
+  playSlotCoin() { this._playFile(SOUND_ASSETS['slot-coin'], 0.3); }
+  playSlotWin() { this._playFile(SOUND_ASSETS['slot-win'], 0.24); }
+  playSlotJackpot() { this._playFile(SOUND_ASSETS['slot-jackpot'], 0.32); }
+  playSlotBonus() { this._playFile(SOUND_ASSETS['slot-bonus'], 0.28); }
+  playSlotNearMiss() { this._playFile(SOUND_ASSETS['slot-near-miss'], 0.26); }
+  playSlotCancel() { this._playFile(SOUND_ASSETS['slot-cancel'], 0.25); }
 
-  play8BitJump() { this._playFile(SOUND_ASSETS['8bit-jump'], 0.7); }
-  play8BitPowerUp() { this._playFile(SOUND_ASSETS['8bit-powerup'], 0.8); }
-  play8BitCoin() { this._playFile(SOUND_ASSETS['8bit-coin'], 0.7); }
-  play8BitSelect() { this._playFile(SOUND_ASSETS['8bit-select'], 0.6); }
+  play8BitJump() { this._playFile(SOUND_ASSETS['8bit-jump'], 0.26); }
+  play8BitPowerUp() { this._playFile(SOUND_ASSETS['8bit-powerup'], 0.28); }
+  play8BitCoin() { this._playFile(SOUND_ASSETS['8bit-coin'], 0.26); }
+  play8BitSelect() { this._playFile(SOUND_ASSETS['8bit-select'], 0.25); }
 
-  playWinBonus() { this._playFile(SOUND_ASSETS['win-8bit'], 0.24); }
+  playWinBonus() { this._playFile(SOUND_ASSETS['win-8bit'], 0.2); }
   playClickRetro() { this.playClick(); }
   playCardFlip() {
     if (this.sfxMuted) return;
