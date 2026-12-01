@@ -1,36 +1,78 @@
-/* Blackjack card & hand styles */
+/* Blackjack table, card & hand styles */
+.bj-table {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 360px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 30%, rgba(16, 48, 52, 0.55), rgba(8, 12, 24, 0.88));
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  box-shadow: inset 0 0 24px rgba(0, 240, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.bj-hand-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bj-hand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bj-score {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  color: var(--neon-cyan);
+  font-size: 0.75rem;
+}
+
 .bj-hand {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
-  min-height: 54px;
+  gap: 8px;
+  min-height: 82px;
 }
 
 .bj-card {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 40px;
-  height: 54px;
-  padding: 0 6px;
-  border-radius: 8px;
-  border: 1px solid rgba(0, 240, 255, 0.35);
-  background: rgba(15, 22, 42, 0.92);
+  min-width: 58px;
+  height: 82px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(0, 240, 255, 0.45);
+  background: linear-gradient(160deg, rgba(22, 32, 60, 0.96), rgba(10, 14, 28, 0.98));
   color: var(--text-primary);
   font-family: "Orbitron", sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .bj-card-red {
   color: #ff5c7c;
-  border-color: rgba(255, 92, 124, 0.45);
+  border-color: rgba(255, 92, 124, 0.55);
+  box-shadow: 0 6px 14px rgba(255, 92, 124, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .bj-card-hidden {
-  background: linear-gradient(135deg, rgba(189, 0, 255, 0.25), rgba(0, 240, 255, 0.15));
+  background: linear-gradient(135deg, rgba(189, 0, 255, 0.3), rgba(0, 240, 255, 0.18));
   border-color: var(--neon-purple);
   color: var(--neon-cyan);
 }

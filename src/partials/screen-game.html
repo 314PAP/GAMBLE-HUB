@@ -371,17 +371,17 @@
                 <div id="bj-player-hand" class="bj-hand" aria-label="Karty hráče"></div>
               </div>
             </div>
-            <div class="flex flex-wrap gap-2 w-full max-w-[340px]" role="group" aria-label="Blackjack ovládání">
-              <button class="btn btn-primary flex-1" id="btn-bj-deal" onclick="startBlackjack()">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full max-w-[360px]" role="group" aria-label="Blackjack ovládání">
+              <button class="btn btn-primary py-2 px-3 text-xs" id="btn-bj-deal" onclick="startBlackjack()">
                 🃏 ROZDAT
               </button>
-              <button class="btn btn-info flex-1" id="btn-bj-hit" onclick="hitBlackjack()" disabled>
+              <button class="btn btn-info py-2 px-3 text-xs" id="btn-bj-hit" onclick="hitBlackjack()" disabled>
                 HIT
               </button>
-              <button class="btn btn-gold flex-1" id="btn-bj-stand" onclick="standBlackjack()" disabled>
+              <button class="btn btn-gold py-2 px-3 text-xs" id="btn-bj-stand" onclick="standBlackjack()" disabled>
                 STAND
               </button>
-              <button class="btn btn-neon flex-1" id="btn-bj-double" onclick="doubleBlackjack()" disabled>
+              <button class="btn btn-neon py-2 px-3 text-xs" id="btn-bj-double" onclick="doubleBlackjack()" disabled>
                 2× DOUBLE
               </button>
             </div>

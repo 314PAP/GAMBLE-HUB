@@ -157,15 +157,24 @@ export class BlackjackGame {
 
   doubleDown() {
     if (!this.isRoundActive || this.playerHand.length !== 2) return false;
-    const user = this.gm.ui.aktualniHrac;
-    const balance = this.gm.db.getUserBalance(user);
+    const user = this.gm.currentPlayer || this.gm.ui?.aktualniHrac;
+    if (!user) return false;
+    const balance = this.gm.db.getBalance
+      ? this.gm.db.getBalance(user)
+      : this.gm.db.getUserBalance(user);
     if (balance < this.bet) {
       this.gm.ui.showAlert("Nedostatek peněz", "Pro Double nemáš dostatek mincí.", "warning");
       return false;
     }
 
-    this.gm.db.updateUserBalance(user, -this.bet);
-    this.gm.ui.updateBalanceDisplay(this.gm.db.getUserBalance(user));
+    const newBalance = this.gm.db.updateBalance
+      ? this.gm.db.updateBalance(user, -this.bet)
+      : (this.gm.db.updateUserBalance(user, -this.bet), this.gm.db.getUserBalance(user));
+    if (this.gm.ui.updateMiniProfile) {
+      this.gm.ui.updateMiniProfile(user, newBalance);
+    } else if (this.gm.ui.updateBalanceDisplay) {
+      this.gm.ui.updateBalanceDisplay(newBalance);
+    }
     this.bet *= 2;
 
     this.playerHand.push(this.deck.pop());

@@ -29,7 +29,7 @@ export const GAME_INFOS = {
   },
   9: {
     title: "BLACKJACK",
-    html: "<p>Klasická karetní hra proti krupiérovi. Cílem je přiblížit se součtu <strong>21</strong> více než krupiér, ale nepřekročit ho.</p><ul><li><strong>Hit:</strong> Vezmete si další kartu.</li><li><strong>Stand:</strong> Zůstanete stát a hraje krupiér (táhne do 17).</li><li><strong>Double:</strong> Zdvojnásobíte sázku a dostanete přesně jednu kartu.</li><li><strong>Výplata:</strong> Běžná výhra <strong>2×</strong>, Blackjack (21 z prvních 2 karet) <strong>2.5×</strong>, remíza (Push) vrací sázku.</li></ul>",
+    html: "<p>Klasická karetní hra proti krupiérovi. Cílem je přiblížit se součtu <strong>21</strong> více než krupiér, ale nepřekročit ho.</p><ul><li><strong>Hodnoty karet:</strong> Čísla <strong>2–10</strong> mají svou hodnotu, <strong>Kluk (J), Dáma (Q), Král (K)</strong> mají hodnotu <strong>10</strong> a <strong>Eso (A)</strong> se počítá automaticky jako <strong>11 nebo 1</strong> (aby hráč nepřestřelil 21).</li><li><strong>Hit:</strong> Vezmete si další kartu.</li><li><strong>Stand:</strong> Zůstanete stát a hraje krupiér (táhne do 17).</li><li><strong>Double:</strong> Zdvojnásobíte sázku a dostanete přesně jednu kartu.</li><li><strong>Výplata:</strong> Běžná výhra <strong>2×</strong>, Blackjack (21 z prvních 2 karet) <strong>2.5×</strong>, remíza (Push) vrací sázku.</li></ul>",
   },
   10: {
     title: "KOLO ŠTĚSTÍ",
