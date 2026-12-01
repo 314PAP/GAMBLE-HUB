@@ -69,7 +69,7 @@ export function formatLargeNumber(num) {
   const abs = Math.abs(val);
   const sign = val < 0 ? '-' : '';
   for (let i = SFX.length - 1; i >= 0; i--) {
-    if (abs >= SFX[i].v) return sign + (abs / SFX[i].v).toFixed(3).replace(/\.?0+$/, '') + ' ' + SFX[i].sym;
+    if (abs >= SFX[i].v) return sign + (abs / SFX[i].v).toFixed(2).replace(/\.?0+$/, '') + ' ' + SFX[i].sym;
   }
   return val.toString();
 }
