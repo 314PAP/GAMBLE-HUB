@@ -22,7 +22,28 @@ const RESULT_BOX_MAP = {
   resBoxSlots: "game-result-slots",
   resBoxHilo: "game-result-hilo",
   resBoxMines: "game-result-mines",
+  resBoxCrash: "game-result-crash",
+  resBoxBlackjack: "game-result-blackjack",
+  resBoxWheel: "game-result-wheel",
 };
+
+const SCORE_ERROR_COOLDOWN_MS = 60_000;
+const lastScoreErrorAt = new Map();
+
+export function notifyScoreSaveError(ui, result) {
+  const code = result?.code || "unknown";
+  const now = Date.now();
+  const prev = lastScoreErrorAt.get(code) || 0;
+  if (now - prev < SCORE_ERROR_COOLDOWN_MS) return;
+  lastScoreErrorAt.set(code, now);
+  const message =
+    result?.message || "Skóre se nepodařilo uložit do online žebříčku.";
+  ui?.showAlert?.("warning", "Uložení skóre selhalo", message, 5000);
+}
+
+export function resetScoreSaveErrorCooldown() {
+  lastScoreErrorAt.clear();
+}
 
 /**
  * Process a completed round: update balance, DB stats, achievements, Firebase, UI, and broke state.
@@ -86,8 +107,9 @@ export function processGameResult(
   completedMissions.forEach((m) => {
     playAchievementUnlock();
     const curBal = gm.db.getPlayerBalance(gm.currentPlayer);
-    gm.db.updateBalance(gm.currentPlayer, curBal + m.reward);
-    gm.ui.updateBalanceDisplay(gm.currentPlayer);
+    const rewardBal = curBal + m.reward;
+    gm.db.updatePlayerBalance(gm.currentPlayer, rewardBal);
+    gm.ui.updateMiniProfile(gm.currentPlayer, rewardBal);
     gm.ui.showAlert("success", `🎯 Denní mise splněna!`, `${m.title} (+${m.reward} mincí)`);
   });
 
@@ -118,8 +140,19 @@ export function processGameResult(
   }
 
   if (gm.api) {
-    gm.api.submitScore(gm.currentPlayer, newBalance);
-    gm.api.submitMatch(
+    Promise.resolve(gm.api.submitScore?.(gm.currentPlayer, newBalance))
+      .then((res) => {
+        if (res && res.ok === false) {
+          notifyScoreSaveError(gm.ui, res);
+        }
+      })
+      .catch((err) => {
+        notifyScoreSaveError(gm.ui, {
+          code: err?.code || "unknown",
+          message: "Skóre se nepodařilo uložit do online žebříčku.",
+        });
+      });
+    gm.api.submitMatch?.(
       gm.currentPlayer,
       gameName,
       betAmount,
@@ -132,7 +165,7 @@ export function processGameResult(
   gm.ui.updateMiniProfile(gm.currentPlayer, newBalance);
   document.dispatchEvent(new CustomEvent("balanceChanged", { detail: { balance: newBalance } }));
 
-  const gameConfig = GAME_CONFIG[gm.activeGameId] || GAME_CONFIG[1];
+  const gameConfig = GAME_CONFIG[gm.activeGameId] || GAME_CONFIG[2];
   const targetId = RESULT_BOX_MAP[gameConfig.resultBox] || "game-result-classic";
   const targetResBox = document.getElementById(targetId) || document.getElementById("game-result-classic");
 

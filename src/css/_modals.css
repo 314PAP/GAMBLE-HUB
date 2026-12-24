@@ -130,3 +130,18 @@
   pointer-events: none;
 }
 
+#game-result-mines,
+#game-result-crash,
+#game-result-blackjack,
+#game-result-wheel {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  width: max-content;
+  max-width: 94%;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+

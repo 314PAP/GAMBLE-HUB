@@ -149,12 +149,15 @@ export class GuessingGame {
         }
 
         // Pause for 1.5 seconds so player can clearly see the outcome
+        const isRoulette = min === 0 && max >= 35;
         gsap.delayedCall(1.5, () => {
           this.isPlaying = false;
           if (isWin) {
-            sound.playGuessReveal?.();
+            if (isRoulette) sound.playRouletteWin?.();
+            else sound.playGuessReveal?.();
           } else {
-            sound.playLoss();
+            if (isRoulette) sound.playRouletteLoss?.();
+            else sound.playGuessLoss?.();
           }
           onComplete({
             isWin,
@@ -166,6 +169,7 @@ export class GuessingGame {
     });
 
     // Create a sequential glowing wave across the buttons that progressively slows down
+    const isRoulette = min === 0 && max >= 35;
     for (let step = 0; step < totalSteps; step++) {
       const targetBtn =
         step === totalSteps - 1
@@ -182,9 +186,12 @@ export class GuessingGame {
             targetBtn.classList.add("winning");
           }
           if (step === totalSteps - 1) {
-            sound.play8BitSelect();
+            if (isRoulette) sound.playRouletteLand?.();
+            else sound.play8BitSelect?.();
+          } else if (isRoulette) {
+            sound.playRouletteTick?.(step / totalSteps);
           } else {
-            sound.playClick();
+            sound.playGuessStep?.(step);
           }
         },
       });

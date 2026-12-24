@@ -34,7 +34,10 @@ export function getVipLevelInfo(xp = 0) {
       next = VIP_LEVELS[i + 1] || null;
     }
   }
-  return { ...current, xp, nextLevel: next };
+  const progress = next
+    ? Math.max(0, Math.min(100, Math.round(((xp - current.minXp) / (next.minXp - current.minXp)) * 100)))
+    : 100;
+  return { ...current, xp, progress, nextLevel: next };
 }
 
 export function getPlayerVip(username) {

@@ -1,4 +1,12 @@
 .hilo-card-face {
+  container-type: inline-size;
+  height: min(92cqh, 132cqw, 300px);
+  width: auto;
+  max-width: 88cqw;
+  max-height: 92cqh;
+  aspect-ratio: 2 / 3;
+  font-size: clamp(1.5rem, 38cqi, 4.6rem);
+  line-height: 1;
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 100%),
     rgba(5, 5, 10, 0.85);

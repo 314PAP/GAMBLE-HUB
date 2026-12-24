@@ -61,7 +61,7 @@ export class WheelGame {
       .map((mult, i) => {
         const angle = i * step + step / 2;
         const cls = mult === 0 ? "wheel-seg-zero" : mult >= 5 ? "wheel-seg-high" : "wheel-seg-win";
-        return `<span class="wheel-label ${cls}" style="transform: rotate(${angle}deg) translateY(-70px)">${mult}×</span>`;
+        return `<span class="wheel-label ${cls}" style="transform: rotate(${angle}deg) translateY(-33cqi)">${mult}×</span>`;
       })
       .join("");
   }
@@ -79,7 +79,8 @@ export class WheelGame {
     const nextRotation = this.currentRotation + extraSpins + ((targetAngle - (this.currentRotation % 360) + 360) % 360);
     this.currentRotation = nextRotation;
 
-    sound.playSpin?.();
+    if (sound.playWheelStart) sound.playWheelStart();
+    else sound.playSpin?.();
 
     const spinner = document.getElementById("wheel-spinner");
     const wrapper = spinner?.closest(".wheel-wrapper");
@@ -108,6 +109,8 @@ export class WheelGame {
     this.isSpinning = false;
     const winAmount = Math.round(bet * multiplier);
     const isWin = winAmount > 0;
+    if (isWin) sound.playWheelWin?.();
+    else sound.playWheelLoss?.();
     const resultText = isWin
       ? `Kolo štěstí: ${multiplier}× (+${formatLargeNumber(winAmount)})`
       : `Kolo štěstí: 0× (Prohra)`;

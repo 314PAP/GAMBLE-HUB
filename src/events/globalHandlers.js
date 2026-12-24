@@ -189,10 +189,10 @@ export class GlobalEventHandlers {
     };
 
     window.spustitHru = (gameId) => {
-      const state = DISPLAY_STATES[gameId] || DISPLAY_STATES[1];
+      const state = DISPLAY_STATES[gameId] || DISPLAY_STATES[2];
 
       // Skrýt všechny herní sekce
-      ["classic-inputs", "dice-area", "slots-area", "hilo-area", "mines-area"].forEach((id) => {
+      ["classic-inputs", "dice-area", "slots-area", "hilo-area", "mines-area", "crash-area", "blackjack-area", "wheel-area"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
           el.classList.add("hidden");
@@ -220,6 +220,34 @@ export class GlobalEventHandlers {
       }
       if (state.hilo) {
         const el = document.getElementById("hilo-area");
+        if (el) {
+          el.classList.remove("hidden");
+          el.classList.add("flex");
+        }
+      }
+      if (state.mines) {
+        const el = document.getElementById("mines-area");
+        if (el) {
+          el.classList.remove("hidden");
+          el.classList.add("flex");
+        }
+      }
+      if (state.crash) {
+        const el = document.getElementById("crash-area");
+        if (el) {
+          el.classList.remove("hidden");
+          el.classList.add("flex");
+        }
+      }
+      if (state.blackjack) {
+        const el = document.getElementById("blackjack-area");
+        if (el) {
+          el.classList.remove("hidden");
+          el.classList.add("flex");
+        }
+      }
+      if (state.wheel) {
+        const el = document.getElementById("wheel-area");
         if (el) {
           el.classList.remove("hidden");
           el.classList.add("flex");

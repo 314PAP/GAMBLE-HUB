@@ -28,6 +28,25 @@
   transition: all 0.15s ease;
 }
 
+.btn-sm {
+  padding: clamp(0.28rem, 0.8vw, 0.42rem) clamp(0.32rem, 1.2vw, 0.6rem);
+  font-size: clamp(0.6rem, 2.2vw, 0.76rem);
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  min-height: 0;
+}
+
+@media (max-height: 620px) {
+  .btn {
+    padding: 0.34rem 0.55rem;
+    font-size: clamp(0.64rem, 1.8vw, 0.82rem);
+  }
+  .btn-sm {
+    padding: 0.22rem 0.32rem;
+    font-size: clamp(0.56rem, 1.7vw, 0.7rem);
+  }
+}
+
 .btn:hover {
   transform: translateY(-2px);
   filter: brightness(1.2);

@@ -47,10 +47,27 @@ if (import.meta.env.DEV) {
 window._globalHandlersInstance = new GlobalEventHandlers(db, api, ui, gm);
 
 document.addEventListener('DOMContentLoaded', () => {
-    ui.showScreen('screen-splash');
-    setTimeout(() => {
-      ui.showScreen('screen-login');
-    }, 2000);
+    const startSplash = () => {
+      ui.showScreen('screen-splash');
+      setTimeout(() => {
+        ui.showScreen('screen-login');
+      }, 2000);
+    };
+
+    if (document.fonts && typeof document.fonts.load === 'function') {
+      let started = false;
+      const runOnce = () => {
+        if (started) return;
+        started = true;
+        startSplash();
+      };
+      Promise.race([
+        document.fonts.load('900 2rem Orbitron'),
+        new Promise((resolve) => setTimeout(resolve, 200)),
+      ]).then(runOnce, runOnce);
+    } else {
+      startSplash();
+    }
 
    ui.renderLeaderboard();
    (async () => {

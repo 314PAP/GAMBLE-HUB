@@ -1,5 +1,4 @@
 import { sound } from "../sound.js";
-import { playCashOut } from "../soundEffects.js";
 import { formatLargeNumber } from "../utils.js";
 
 /**
@@ -30,6 +29,7 @@ export class CrashGame {
     this.crashPoint = 1.0;
     this._timerId = null;
     this._startTime = 0;
+    this._lastTickSoundMs = 0;
     this._onCrash = null;
   }
 
@@ -58,8 +58,10 @@ export class CrashGame {
     this.crashPoint = generateCrashPoint();
     this._onCrash = onCrash;
     this._startTime = Date.now();
+    this._lastTickSoundMs = 0;
 
-    sound.playClick();
+    if (sound.playCrashLaunch) sound.playCrashLaunch();
+    else sound.playClick();
     this._updateDisplay("1.00×", "climbing", 0);
     this._updateStatus("🚀 Letíme! Klikni na VYBRAT před pádem!");
     this._syncButtons();
@@ -78,6 +80,11 @@ export class CrashGame {
     }
 
     this.currentMultiplier = nextMult;
+    const now = Date.now();
+    if (now - this._lastTickSoundMs >= 260) {
+      this._lastTickSoundMs = now;
+      sound.playCrashTick?.(nextMult);
+    }
     const pct = Math.min(100, (Math.log(nextMult) / Math.log(10)) * 100);
     this._updateDisplay(`${nextMult.toFixed(2)}×`, "climbing", pct);
     this._syncButtons();
@@ -87,7 +94,8 @@ export class CrashGame {
     this.cleanup();
     this.isActive = false;
     this.currentMultiplier = this.crashPoint;
-    sound.playLoss();
+    if (sound.playCrashBoom) sound.playCrashBoom();
+    else sound.playLoss();
     this._updateDisplay(`💥 ${this.crashPoint.toFixed(2)}×`, "crashed", 100);
     this._updateStatus(`💥 CRASH na ${this.crashPoint.toFixed(2)}×!`);
     this._syncButtons();
@@ -115,7 +123,6 @@ export class CrashGame {
     const mult = this.currentMultiplier;
     const winAmount = Math.floor(this.currentBet * mult);
     sound.playCrashCashout?.();
-    playCashOut();
     this._updateDisplay(`✅ ${mult.toFixed(2)}×`, "cashed-out", 100);
     this._updateStatus(`✅ Vybráno na ${mult.toFixed(2)}× — Výhra ${formatLargeNumber(winAmount)}!`);
     this._syncButtons();

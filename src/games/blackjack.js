@@ -88,7 +88,8 @@ export class BlackjackGame {
     this.hideDealerHole = true;
     this.lastOutcome = null;
 
-    sound.playCard();
+    if (sound.playBlackjackDeal) sound.playBlackjackDeal();
+    else sound.playCard();
     this.render();
 
     const playerBJ = isBlackjack(this.playerHand);
@@ -99,12 +100,19 @@ export class BlackjackGame {
       this.isRoundActive = false;
       this.render();
       if (playerBJ && dealerBJ) {
-        this._settle(this.bet, true, "Remíza (Blackjack vs Blackjack) — sázka vrácena");
+        sound.playBlackjackPush?.();
+        this.lastOutcome = { isPush: true, isWin: true, text: "Remíza (Blackjack vs Blackjack)" };
+        this._settle(this.bet, true, "Remíza (Blackjack vs Blackjack) — sázka vrácena", false);
       } else if (playerBJ) {
-        this._settle(Math.floor(this.bet * 2.5), true, "BLACKJACK! Výhra 2.5×");
+        sound.playBlackjackNatural?.();
+        this.lastOutcome = { isPush: false, isWin: true, text: "BLACKJACK! Výhra 2.5×" };
+        this._settle(Math.floor(this.bet * 2.5), true, "BLACKJACK! Výhra 2.5×", true);
       } else {
-        this._settle(0, false, "Krupiér má Blackjack!");
+        sound.playBlackjackBust?.();
+        this.lastOutcome = { isPush: false, isWin: false, text: "Krupiér má Blackjack!" };
+        this._settle(0, false, "Krupiér má Blackjack!", false);
       }
+      this.render();
       return true;
     }
 
@@ -115,14 +123,17 @@ export class BlackjackGame {
   hit() {
     if (!this.isRoundActive) return false;
     this.playerHand.push(this.deck.pop());
-    sound.playCard();
+    if (sound.playBlackjackHit) sound.playBlackjackHit();
+    else sound.playCard();
 
     const val = handValue(this.playerHand);
     if (val > 21) {
+      sound.playBlackjackBust?.();
       this.hideDealerHole = false;
       this.isRoundActive = false;
+      this.lastOutcome = { isPush: false, isWin: false, text: `Přestřeleno (${val})!` };
       this.render();
-      this._settle(0, false, `Přestřeleno (${val})!`);
+      this._settle(0, false, `Přestřeleno (${val})!`, false);
       return true;
     }
 
@@ -135,77 +146,85 @@ export class BlackjackGame {
     if (!this.isRoundActive) return false;
     this.hideDealerHole = false;
     this.isRoundActive = false;
+    sound.playBlackjackStand?.();
 
     while (handValue(this.dealerHand) < 17) {
       this.dealerHand.push(this.deck.pop());
     }
 
-    this.render();
-
     const pVal = handValue(this.playerHand);
     const dVal = handValue(this.dealerHand);
 
     if (dVal > 21 || pVal > dVal) {
-      this._settle(this.bet * 2, true, `Výhra! (${pVal} vs ${dVal})`);
+      sound.playBlackjackWin?.();
+      this.lastOutcome = { isPush: false, isWin: true, text: `Výhra! (${pVal} vs ${dVal})` };
+      this.render();
+      this._settle(this.bet * 2, true, `Výhra! (${pVal} vs ${dVal})`, false);
     } else if (pVal === dVal) {
-      this._settle(this.bet, true, `Remíza (${pVal} vs ${dVal}) — sázka vrácena`);
+      sound.playBlackjackPush?.();
+      this.lastOutcome = { isPush: true, isWin: true, text: `Remíza (${pVal} vs ${dVal})` };
+      this.render();
+      this._settle(this.bet, true, `Remíza (${pVal} vs ${dVal}) — sázka vrácena`, false);
     } else {
-      this._settle(0, false, `Prohra (${pVal} vs ${dVal})`);
+      sound.playBlackjackBust?.();
+      this.lastOutcome = { isPush: false, isWin: false, text: `Prohra (${pVal} vs ${dVal})` };
+      this.render();
+      this._settle(0, false, `Prohra (${pVal} vs ${dVal})`, false);
     }
     return true;
   }
 
   doubleDown() {
     if (!this.isRoundActive || this.playerHand.length !== 2) return false;
-    const user = this.gm.currentPlayer || this.gm.ui?.aktualniHrac;
+    const user = this.gm?.currentPlayer || this.gm?.ui?.aktualniHrac;
     if (!user) return false;
-    const balance = this.gm.db.getBalance
-      ? this.gm.db.getBalance(user)
-      : this.gm.db.getUserBalance(user);
+    const balance = this.gm.db.getPlayerBalance
+      ? this.gm.db.getPlayerBalance(user)
+      : this.gm.db.getBalance
+        ? this.gm.db.getBalance(user)
+        : this.gm.db.getUserBalance(user);
     if (balance < this.bet) {
-      this.gm.ui.showAlert("Nedostatek peněz", "Pro Double nemáš dostatek mincí.", "warning");
+      this.gm.ui.showAlert("warning", "Nedostatek peněz", "Pro Double nemáš dostatek mincí.");
       return false;
     }
 
-    const newBalance = this.gm.db.updateBalance
-      ? this.gm.db.updateBalance(user, -this.bet)
-      : (this.gm.db.updateUserBalance(user, -this.bet), this.gm.db.getUserBalance(user));
+    const nextBalance = balance - this.bet;
+    if (this.gm.db.updatePlayerBalance) {
+      this.gm.db.updatePlayerBalance(user, nextBalance);
+    } else if (this.gm.db.updateBalance) {
+      this.gm.db.updateBalance(user, -this.bet);
+    } else {
+      this.gm.db.updateUserBalance(user, -this.bet);
+    }
     if (this.gm.ui.updateMiniProfile) {
-      this.gm.ui.updateMiniProfile(user, newBalance);
+      this.gm.ui.updateMiniProfile(user, nextBalance);
     } else if (this.gm.ui.updateBalanceDisplay) {
-      this.gm.ui.updateBalanceDisplay(newBalance);
+      this.gm.ui.updateBalanceDisplay(nextBalance);
     }
     this.bet *= 2;
 
     this.playerHand.push(this.deck.pop());
-    sound.playCard();
+    if (sound.playBlackjackDouble) sound.playBlackjackDouble();
+    else sound.playCard();
 
     const pVal = handValue(this.playerHand);
     if (pVal > 21) {
+      sound.playBlackjackBust?.();
       this.hideDealerHole = false;
       this.isRoundActive = false;
+      this.lastOutcome = { isPush: false, isWin: false, text: `Double přestřeleno (${pVal})!` };
       this.render();
-      this._settle(0, false, `Double přestřeleno (${pVal})!`);
+      this._settle(0, false, `Double přestřeleno (${pVal})!`, false);
       return true;
     }
 
     return this.stand();
   }
 
-  _settle(winAmount, isWin, text) {
+  _settle(winAmount, isWin, text, isJackpot = false) {
     this._updateButtons();
-    if (this.gm.processGameResult) {
-      this.gm.processGameResult(
-        {
-          isWin,
-          winAmount,
-          resultText: text,
-          gameName: "Blackjack",
-          bet: this.bet,
-          isBroke: false,
-        },
-        "resBoxBlackjack"
-      );
+    if (this.gm?.processGameResult) {
+      this.gm.processGameResult(isWin, winAmount, "Blackjack", text, isJackpot, this.bet);
     }
   }
 

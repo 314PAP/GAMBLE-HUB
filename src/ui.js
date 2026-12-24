@@ -74,7 +74,7 @@ export class GameUI {
   }
 
   // Displays SweetAlert toast/alert
-  showAlert(type, title, text) {
+  showAlert(type, title, text, duration = 2000) {
     Swal.fire({
       toast: true,
       position: "top-end",
@@ -84,7 +84,7 @@ export class GameUI {
       background: "#12121c",
       color: "#f8fafc",
       showConfirmButton: false,
-      timer: 2000,
+      timer: duration,
       timerProgressBar: true,
       customClass: {
         popup: "swal-custom-popup",
@@ -104,8 +104,8 @@ export class GameUI {
   updateMiniProfile(username, balance) {
     renderHubVip(username);
     renderHubMissions(username, () => {
-      if (this.gameManager?.aktualniHrac === username) {
-        this.updateMiniProfile(username, this.db.getBalance(username));
+      if (this.gameManager?.currentPlayer === username) {
+        this.updateMiniProfile(username, this.db.getPlayerBalance(username));
       }
     });
     const hubName = document.getElementById("hub-player-name");

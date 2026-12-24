@@ -4,14 +4,14 @@
         aria-labelledby="game-title"
       >
         <header
-          class="flex flex-col bg-black rounded-xl px-3 py-1 gap-1 shrink-0"
+          class="flex flex-col bg-black rounded-xl px-2 sm:px-3 py-1 gap-0.5 shrink-0"
           role="region"
           aria-label="Herní lišta"
         >
-          <div class="flex items-center justify-between w-full gap-2">
+          <div class="flex items-center justify-between w-full gap-1.5 min-w-0">
             <div id="game-title" class="game-title" aria-hidden="true">AUTOMAT</div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <div class="text-sm truncate text-neon-gold text-glow-gold">
+            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+              <div class="text-xs sm:text-sm truncate max-w-[64px] text-neon-gold text-glow-gold hidden min-[380px]:block">
                 <span id="game-player-name"></span>
               </div>
               <button
@@ -183,26 +183,15 @@
         <article id="hilo-area" class="game-container hidden" aria-labelledby="hilo-title">
           <h3 id="hilo-title" class="sr-only">HI-LOW</h3>
           <div
-            class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center"
+            class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center p-1"
+            role="region"
+            aria-label="HI-LOW hra"
           >
             <div
-              class="flex-1 flex flex-col justify-center items-center w-full min-h-0 py-2"
-              role="region"
-              aria-label="HI-LOW hra"
+              id="hilo-current-card"
+              class="hilo-card-face flex items-center justify-center select-none"
             >
-              <div
-                id="hilo-current-card"
-                class="hilo-card-face flex items-center justify-center h-full max-h-[42svh] aspect-[2/3] text-[clamp(36px,9vh,72px)] select-none"
-              >
-                5
-              </div>
-            </div>
-            <div
-              id="hilo-streak-info"
-              class="text-xs font-bold tracking-wider mb-1 text-text-secondary"
-              aria-live="polite"
-            >
-              Vyšší: 1.71× | Nižší: 2.14×
+              5
             </div>
             <div
               id="game-result-hilo"
@@ -211,9 +200,16 @@
               aria-live="polite"
             ></div>
           </div>
-          <div class="game-actions pt-1 shrink-0">
+          <div class="game-actions pt-0.5 shrink-0 flex flex-col items-center gap-1">
             <div
-              class="hilo-btns flex justify-center gap-2 mb-2"
+              id="hilo-streak-info"
+              class="text-[clamp(0.65rem,2.4vw,0.78rem)] font-bold tracking-wider text-text-secondary text-center px-1"
+              aria-live="polite"
+            >
+              Vyšší: 1.71× | Nižší: 2.14×
+            </div>
+            <div
+              class="hilo-btns flex justify-center gap-2 mb-0.5 w-full max-w-[360px] mx-auto"
               role="region"
               aria-label="Ovládání HI-LOW"
             >
@@ -236,70 +232,70 @@
 
         <article id="mines-area" class="game-container hidden" aria-labelledby="mines-title">
           <h3 id="mines-title" class="sr-only">Miny 5×5</h3>
+          <div class="flex items-center justify-center gap-1.5 py-0.5 shrink-0" role="group" aria-label="Počet min">
+            <span class="text-[clamp(0.62rem,2.2vw,0.78rem)] text-text-secondary font-semibold mr-0.5">Počet min:</span>
+            <button
+              type="button"
+              class="btn-bet mines-count-btn px-2 py-0.5 text-[clamp(0.55rem,2vw,0.7rem)]"
+              data-mines-count="1"
+              onclick="setMinesCount(1)"
+            >
+              1
+            </button>
+            <button
+              type="button"
+              class="btn-bet mines-count-btn active px-2 py-0.5 text-[clamp(0.55rem,2vw,0.7rem)]"
+              data-mines-count="3"
+              onclick="setMinesCount(3)"
+            >
+              3
+            </button>
+            <button
+              type="button"
+              class="btn-bet mines-count-btn px-2 py-0.5 text-[clamp(0.55rem,2vw,0.7rem)]"
+              data-mines-count="5"
+              onclick="setMinesCount(5)"
+            >
+              5
+            </button>
+            <button
+              type="button"
+              class="btn-bet mines-count-btn px-2 py-0.5 text-[clamp(0.55rem,2vw,0.7rem)]"
+              data-mines-count="10"
+              onclick="setMinesCount(10)"
+            >
+              10
+            </button>
+          </div>
           <div
-            class="game-main flex flex-col flex-1 min-h-0 overflow-y-auto items-center justify-center gap-1.5 py-1"
+            class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center p-1"
           >
-            <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label="Počet min">
-              <span class="text-xs text-text-secondary font-semibold mr-1">Počet min:</span>
-              <button
-                type="button"
-                class="btn-bet mines-count-btn px-2.5 py-1 text-xs"
-                data-mines-count="1"
-                onclick="setMinesCount(1)"
-              >
-                1
-              </button>
-              <button
-                type="button"
-                class="btn-bet mines-count-btn active px-2.5 py-1 text-xs"
-                data-mines-count="3"
-                onclick="setMinesCount(3)"
-              >
-                3
-              </button>
-              <button
-                type="button"
-                class="btn-bet mines-count-btn px-2.5 py-1 text-xs"
-                data-mines-count="5"
-                onclick="setMinesCount(5)"
-              >
-                5
-              </button>
-              <button
-                type="button"
-                class="btn-bet mines-count-btn px-2.5 py-1 text-xs"
-                data-mines-count="10"
-                onclick="setMinesCount(10)"
-              >
-                10
-              </button>
-            </div>
             <div id="mines-grid" class="mines-grid" role="grid" aria-label="Herní pole min"></div>
             <div
-              id="mines-status-info"
-              class="text-xs font-bold tracking-wider text-text-secondary text-center"
-              aria-live="polite"
-            >
-              Počet min: 3 | První krok: 1.09×
-            </div>
-            <div
               id="game-result-mines"
-              class="game-result mb-1 hidden"
+              class="game-result status-box hidden text-center text-xs px-3 py-1 rounded-lg font-bold"
               role="status"
               aria-live="polite"
             ></div>
           </div>
-          <div class="game-actions pt-1 shrink-0">
-            <div class="flex justify-center gap-2 mb-2">
+          <div class="game-actions pt-0.5 shrink-0 flex flex-col items-center gap-1">
+            <div
+              id="mines-status-info"
+              class="text-[clamp(0.62rem,2.2vw,0.76rem)] font-bold tracking-wider text-text-secondary text-center"
+              aria-live="polite"
+            >
+              Počet min: 3 | První krok: 1.09×
+            </div>
+            <div class="flex justify-center gap-2 w-full max-w-[260px]">
               <button
-                class="btn btn-primary w-full max-w-[240px]"
+                class="btn btn-primary w-full"
                 id="btn-mines-start"
                 onclick="startMines()"
               >
                 ▶ START HRY
               </button>
               <button
-                class="btn btn-gold w-full max-w-[240px] hidden"
+                class="btn btn-gold w-full hidden"
                 id="btn-mines-cashout"
                 onclick="cashOutMines()"
                 disabled
@@ -312,27 +308,29 @@
 
         <article id="crash-area" class="game-container hidden" aria-labelledby="crash-title">
           <h3 id="crash-title" class="sr-only">Crash</h3>
-          <div class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center">
-            <div class="crash-display mb-3">
+          <div class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center p-1">
+            <div class="crash-display">
               <div id="crash-multiplier" class="crash-multiplier" aria-live="polite">1.00×</div>
               <div class="crash-bar-track">
                 <div id="crash-bar-fill" class="crash-bar-fill"></div>
               </div>
             </div>
             <div
-              id="crash-status-info"
-              class="text-center text-xs text-text-secondary font-bold mb-2 min-h-[1.25rem]"
-              aria-live="polite"
-            >
-              Vsaď si a klikni na START — vyber výhru dřív, než raketa spadne!
-            </div>
-            <div
-              class="status-box hidden text-center text-sm mb-3 px-4 py-2 rounded-lg font-bold"
+              class="status-box hidden text-center text-xs px-3 py-1 rounded-lg font-bold"
               id="game-result-crash"
               role="status"
               aria-live="polite"
             ></div>
-            <div class="flex gap-2.5 w-full max-w-[300px]" role="group" aria-label="Crash ovládání">
+          </div>
+          <div class="game-actions pt-0.5 shrink-0 flex flex-col items-center gap-1.5">
+            <div
+              id="crash-status-info"
+              class="text-center text-[clamp(0.62rem,2.2vw,0.76rem)] text-text-secondary font-bold max-w-[360px] px-1"
+              aria-live="polite"
+            >
+              Vsaď si a klikni na START — vyber výhru dřív, než raketa spadne!
+            </div>
+            <div class="flex gap-2 w-full max-w-[340px]" role="group" aria-label="Crash ovládání">
               <button
                 class="btn btn-primary flex-1"
                 id="btn-crash-start"
@@ -354,12 +352,12 @@
 
         <article id="blackjack-area" class="game-container hidden" aria-labelledby="blackjack-title">
           <h3 id="blackjack-title" class="sr-only">Blackjack</h3>
-          <div class="game-main flex flex-col flex-1 min-h-0 overflow-y-auto items-center justify-center gap-3 py-2">
+          <div class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center p-1">
             <div class="bj-table">
               <div class="bj-hand-section">
                 <div class="bj-hand-header">
                   <span>Krupiér</span>
-                  <span id="bj-dealer-score" class="bj-score">?</span>
+                  <span id="bj-dealer-score" class="bj-score">0</span>
                 </div>
                 <div id="bj-dealer-hand" class="bj-hand" aria-label="Karty krupiéra"></div>
               </div>
@@ -371,17 +369,32 @@
                 <div id="bj-player-hand" class="bj-hand" aria-label="Karty hráče"></div>
               </div>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full max-w-[360px]" role="group" aria-label="Blackjack ovládání">
-              <button class="btn btn-primary py-2 px-3 text-xs" id="btn-bj-deal" onclick="startBlackjack()">
+            <div
+              id="game-result-blackjack"
+              class="status-box hidden text-center text-xs px-3 py-1 rounded-lg font-bold"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </div>
+          <div class="game-actions pt-0.5 shrink-0 flex flex-col items-center gap-1">
+            <div
+              id="bj-status-info"
+              class="text-[clamp(0.62rem,2.2vw,0.76rem)] text-text-muted text-center max-w-[390px] px-1"
+              aria-live="polite"
+            >
+              Vsaď si a klikni na ROZDAT
+            </div>
+            <div class="grid grid-cols-2 min-[420px]:grid-cols-4 gap-1 w-full max-w-[400px]" role="group" aria-label="Blackjack ovládání">
+              <button class="btn btn-sm btn-primary whitespace-nowrap" id="btn-bj-deal" onclick="startBlackjack()">
                 🃏 ROZDAT
               </button>
-              <button class="btn btn-info py-2 px-3 text-xs" id="btn-bj-hit" onclick="hitBlackjack()" disabled>
+              <button class="btn btn-sm btn-info whitespace-nowrap" id="btn-bj-hit" onclick="hitBlackjack()" disabled>
                 HIT
               </button>
-              <button class="btn btn-gold py-2 px-3 text-xs" id="btn-bj-stand" onclick="standBlackjack()" disabled>
+              <button class="btn btn-sm btn-gold whitespace-nowrap" id="btn-bj-stand" onclick="standBlackjack()" disabled>
                 STAND
               </button>
-              <button class="btn btn-neon py-2 px-3 text-xs" id="btn-bj-double" onclick="doubleBlackjack()" disabled>
+              <button class="btn btn-sm btn-neon whitespace-nowrap" id="btn-bj-double" onclick="doubleBlackjack()" disabled>
                 2× DOUBLE
               </button>
             </div>
@@ -390,19 +403,27 @@
 
         <article id="wheel-area" class="game-container hidden" aria-labelledby="wheel-title">
           <h3 id="wheel-title" class="sr-only">Kolo štěstí</h3>
-          <div class="game-main flex flex-col flex-1 min-h-0 overflow-y-auto items-center justify-center gap-3 py-2">
+          <div class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center">
             <div class="wheel-wrapper">
               <div class="wheel-pointer" aria-hidden="true"></div>
               <div id="wheel-spinner" class="wheel-spinner">
                 <div id="wheel-labels" class="wheel-labels"></div>
               </div>
             </div>
-            <div class="flex gap-2" role="group" aria-label="Úroveň rizika">
-              <button type="button" class="btn btn-sm wheel-risk-btn" data-risk="low" onclick="setWheelRisk('low')">Nízké</button>
-              <button type="button" class="btn btn-sm wheel-risk-btn active" data-risk="medium" onclick="setWheelRisk('medium')">Střední</button>
-              <button type="button" class="btn btn-sm wheel-risk-btn" data-risk="high" onclick="setWheelRisk('high')">Vysoké</button>
+            <div
+              id="game-result-wheel"
+              class="status-box hidden text-center text-xs px-3 py-1 rounded-lg font-bold"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </div>
+          <div class="game-actions pt-1 pb-0.5 shrink-0 flex flex-col items-center gap-1.5">
+            <div class="grid grid-cols-3 gap-1.5 w-full max-w-[320px] mx-auto" role="group" aria-label="Úroveň rizika">
+              <button type="button" class="btn btn-sm wheel-risk-btn whitespace-nowrap" data-risk="low" onclick="setWheelRisk('low')">Nízké</button>
+              <button type="button" class="btn btn-sm wheel-risk-btn active whitespace-nowrap" data-risk="medium" onclick="setWheelRisk('medium')">Střední</button>
+              <button type="button" class="btn btn-sm wheel-risk-btn whitespace-nowrap" data-risk="high" onclick="setWheelRisk('high')">Vysoké</button>
             </div>
-            <button id="btn-wheel-spin" class="btn btn-gold w-full max-w-[240px]" onclick="spinWheel()">
+            <button id="btn-wheel-spin" class="btn btn-gold w-full max-w-[320px]" onclick="spinWheel()">
               🎡 ROZTOČIT KOLO
             </button>
           </div>
@@ -410,94 +431,25 @@
 
         <article id="classic-inputs" class="game-container hidden" aria-labelledby="classic-title">
           <h3 id="classic-title" class="sr-only">Výběr čísla</h3>
-          <div
-            class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center"
+          <p
+            class="text-center text-[#ff9f1c] font-['Press_Start_2P',monospace] text-[clamp(9px,2.4vw,12px)] py-0.5 shrink-0 text-glow-orange uppercase tracking-wider"
           >
-            <p
-              class="text-center text-[#ff9f1c] font-['Press_Start_2P',monospace] text-[clamp(10px,2.5vw,13px)] mb-1 text-glow-orange uppercase tracking-wider"
-            >
-              Vyber si číslo: <span class="sr-only">Kliknutím vyberte číslo 0-36</span>
-            </p>
+            Vyber si číslo: <span class="sr-only">Kliknutím vyberte číslo 0-35</span>
+          </p>
+          <div
+            class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center p-1"
+            role="region"
+            aria-label="Ruleta výřez"
+          >
             <div
-              class="flex-1 flex justify-center items-center w-full min-h-0 py-1"
-              role="region"
-              aria-label="Ruleta výřez"
+              class="roulette-frame flex items-center justify-center p-1.5"
+              role="group"
+              aria-label="Výběr čísla"
             >
               <div
-                class="roulette-frame flex items-center justify-center h-full max-h-[38svh] aspect-square p-1.5 min-h-0"
-                role="group"
-                aria-label="Výběr čísla"
-              >
-                <div
-                  id="game-number-buttons"
-                  class="w-full h-full grid grid-cols-6 gap-0.5 sm:gap-1 p-1 items-center justify-center min-h-0"
-                ></div>
-              </div>
-            </div>
-            <div
-              id="roulette-side-bets"
-              class="hidden w-full max-w-[360px] flex-col gap-1 mb-1 px-1 shrink-0"
-              role="group"
-              aria-label="Vedlejší sázky rulety"
-            >
-              <div class="grid grid-cols-4 gap-1">
-                <button
-                  class="roulette-side-btn btn btn-red py-1 text-[10px] sm:text-xs"
-                  onclick="vsaditRuletaVedlejsi('red')"
-                >
-                  Červená 2x
-                </button>
-                <button
-                  class="roulette-side-btn btn py-1 text-[10px] sm:text-xs border border-white/30 bg-black/70 text-white"
-                  onclick="vsaditRuletaVedlejsi('black')"
-                >
-                  Černá 2x
-                </button>
-                <button
-                  class="roulette-side-btn btn btn-info py-1 text-[10px] sm:text-xs"
-                  onclick="vsaditRuletaVedlejsi('even')"
-                >
-                  Sudá 2x
-                </button>
-                <button
-                  class="roulette-side-btn btn btn-purple py-1 text-[10px] sm:text-xs"
-                  onclick="vsaditRuletaVedlejsi('odd')"
-                >
-                  Lichá 2x
-                </button>
-              </div>
-              <div class="grid grid-cols-5 gap-1">
-                <button
-                  class="roulette-side-btn btn btn-primary py-1 text-[10px]"
-                  onclick="vsaditRuletaVedlejsi('low')"
-                >
-                  1-18
-                </button>
-                <button
-                  class="roulette-side-btn btn btn-primary py-1 text-[10px]"
-                  onclick="vsaditRuletaVedlejsi('high')"
-                >
-                  19-35
-                </button>
-                <button
-                  class="roulette-side-btn btn btn-gold py-1 text-[10px]"
-                  onclick="vsaditRuletaVedlejsi('dozen1')"
-                >
-                  1-12 (3x)
-                </button>
-                <button
-                  class="roulette-side-btn btn btn-gold py-1 text-[10px]"
-                  onclick="vsaditRuletaVedlejsi('dozen2')"
-                >
-                  13-24 (3x)
-                </button>
-                <button
-                  class="roulette-side-btn btn btn-gold py-1 text-[10px]"
-                  onclick="vsaditRuletaVedlejsi('dozen3')"
-                >
-                  25-35 (3x)
-                </button>
-              </div>
+                id="game-number-buttons"
+                class="w-full h-full grid grid-cols-6 gap-0.5 sm:gap-1 p-0.5 items-center justify-center min-h-0"
+              ></div>
             </div>
             <div
               id="game-result-classic"
@@ -506,33 +458,98 @@
               aria-live="polite"
             ></div>
           </div>
+          <div class="game-actions pt-0.5 shrink-0 flex flex-col items-center">
+            <div
+              id="roulette-side-bets"
+              class="hidden w-full max-w-[400px] flex-col gap-1 px-0.5"
+              role="group"
+              aria-label="Vedlejší sázky rulety"
+            >
+              <div class="grid grid-cols-4 gap-1">
+                <button
+                  class="roulette-side-btn btn btn-sm btn-red flex-col gap-0 leading-none py-1 px-0.5 text-[clamp(0.5rem,2vw,0.68rem)]"
+                  onclick="vsaditRuletaVedlejsi('red')"
+                >
+                  <span>Červená</span><span class="opacity-80 text-[0.85em]">2×</span>
+                </button>
+                <button
+                  class="roulette-side-btn btn btn-sm flex-col gap-0 leading-none py-1 px-0.5 text-[clamp(0.5rem,2vw,0.68rem)] border border-white/30 bg-black/70 text-white"
+                  onclick="vsaditRuletaVedlejsi('black')"
+                >
+                  <span>Černá</span><span class="opacity-80 text-[0.85em]">2×</span>
+                </button>
+                <button
+                  class="roulette-side-btn btn btn-sm btn-info flex-col gap-0 leading-none py-1 px-0.5 text-[clamp(0.5rem,2vw,0.68rem)]"
+                  onclick="vsaditRuletaVedlejsi('even')"
+                >
+                  <span>Sudá</span><span class="opacity-80 text-[0.85em]">2×</span>
+                </button>
+                <button
+                  class="roulette-side-btn btn btn-sm btn-purple flex-col gap-0 leading-none py-1 px-0.5 text-[clamp(0.5rem,2vw,0.68rem)]"
+                  onclick="vsaditRuletaVedlejsi('odd')"
+                >
+                  <span>Lichá</span><span class="opacity-80 text-[0.85em]">2×</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-5 gap-1">
+                <button
+                  class="roulette-side-btn btn btn-sm btn-primary flex-col gap-0 leading-none py-1 px-0.5 text-[clamp(0.48rem,1.9vw,0.64rem)]"
+                  onclick="vsaditRuletaVedlejsi('low')"
+                >
+                  <span>1–18</span><span class="opacity-80 text-[0.85em]">2×</span>
+                </button>
+                <button
+                  class="roulette-side-btn btn btn-sm btn-primary flex-col gap-0 leading-none py-1 px-0.5 text-[clamp(0.48rem,1.9vw,0.64rem)]"
+                  onclick="vsaditRuletaVedlejsi('high')"
+                >
+                  <span>19–35</span><span class="opacity-80 text-[0.85em]">2×</span>
+                </button>
+                <button
+                  class="roulette-side-btn btn btn-sm btn-gold flex-col gap-0 leading-none py-1 px-0.5 text-[clamp(0.48rem,1.9vw,0.64rem)]"
+                  onclick="vsaditRuletaVedlejsi('dozen1')"
+                >
+                  <span>1–12</span><span class="opacity-80 text-[0.85em]">3×</span>
+                </button>
+                <button
+                  class="roulette-side-btn btn btn-sm btn-gold flex-col gap-0 leading-none py-1 px-0.5 text-[clamp(0.48rem,1.9vw,0.64rem)]"
+                  onclick="vsaditRuletaVedlejsi('dozen2')"
+                >
+                  <span>13–24</span><span class="opacity-80 text-[0.85em]">3×</span>
+                </button>
+                <button
+                  class="roulette-side-btn btn btn-sm btn-gold flex-col gap-0 leading-none py-1 px-0.5 text-[clamp(0.48rem,1.9vw,0.64rem)]"
+                  onclick="vsaditRuletaVedlejsi('dozen3')"
+                >
+                  <span>25–35</span><span class="opacity-80 text-[0.85em]">3×</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article id="dice-area" class="game-container hidden" aria-labelledby="dice-title">
           <h3 id="dice-title" class="sr-only">Kostka</h3>
-          <div
-            class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center"
+          <p
+            class="text-center text-[#ff9f1c] font-['Press_Start_2P',monospace] text-[clamp(9px,2.4vw,12px)] py-0.5 shrink-0 text-glow-orange uppercase tracking-wider"
           >
-            <p
-              class="text-center text-[#ff9f1c] font-['Press_Start_2P',monospace] text-xs mb-2 text-glow-orange uppercase tracking-wider"
+            Vyber číslo:
+          </p>
+          <div
+            class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center p-1"
+          >
+            <div
+              id="dice-frame"
+              class="dice-frame flex items-center justify-center relative backdrop-blur-md overflow-hidden select-none"
+              role="region"
+              aria-label="Zobrazení kostky"
             >
-              Vyber číslo:
-            </p>
-            <div class="flex-1 flex justify-center items-center w-full min-h-0 py-2">
-              <div
-                id="dice-frame"
-                class="dice-frame flex items-center justify-center relative backdrop-blur-md overflow-hidden h-full max-h-[30svh] aspect-square select-none"
-                role="region"
-                aria-label="Zobrazení kostky"
+              <span
+                id="dice-display"
+                class="dice-display"
+                aria-live="polite"
+                aria-atomic="true"
+                >?</span
               >
-                <span
-                  id="dice-display"
-                  class="dice-display text-[clamp(2.5rem,7vh,4.5rem)]"
-                  aria-live="polite"
-                  aria-atomic="true"
-                  >?</span
-                >
-              </div>
             </div>
             <div
               id="game-result-dice"
@@ -541,49 +558,49 @@
               aria-live="polite"
             ></div>
           </div>
-          <div class="game-actions pb-1 shrink-0">
+          <div class="game-actions pt-0.5 pb-0.5 shrink-0">
             <div
-              class="dice-numbers-grid grid grid-cols-3 gap-2 justify-center max-w-[240px] mx-auto"
+              class="dice-numbers-grid grid grid-cols-3 gap-1.5 justify-center w-full max-w-[300px] mx-auto"
               role="region"
               aria-label="Ovládání Kostky"
             >
               <button
-                class="btn dice-num-btn py-1.5 px-2 text-sm font-bold w-full"
+                class="btn btn-sm dice-num-btn py-1.5 px-2 text-sm font-bold w-full"
                 data-num="1"
                 aria-label="Sázet na 1"
               >
                 1
               </button>
               <button
-                class="btn dice-num-btn py-1.5 px-2 text-sm font-bold w-full"
+                class="btn btn-sm dice-num-btn py-1.5 px-2 text-sm font-bold w-full"
                 data-num="2"
                 aria-label="Sázet na 2"
               >
                 2
               </button>
               <button
-                class="btn dice-num-btn py-1.5 px-2 text-sm font-bold w-full"
+                class="btn btn-sm dice-num-btn py-1.5 px-2 text-sm font-bold w-full"
                 data-num="3"
                 aria-label="Sázet na 3"
               >
                 3
               </button>
               <button
-                class="btn dice-num-btn py-1.5 px-2 text-sm font-bold w-full"
+                class="btn btn-sm dice-num-btn py-1.5 px-2 text-sm font-bold w-full"
                 data-num="4"
                 aria-label="Sázet na 4"
               >
                 4
               </button>
               <button
-                class="btn dice-num-btn py-1.5 px-2 text-sm font-bold w-full"
+                class="btn btn-sm dice-num-btn py-1.5 px-2 text-sm font-bold w-full"
                 data-num="5"
                 aria-label="Sázet na 5"
               >
                 5
               </button>
               <button
-                class="btn dice-num-btn py-1.5 px-2 text-sm font-bold w-full"
+                class="btn btn-sm dice-num-btn py-1.5 px-2 text-sm font-bold w-full"
                 data-num="6"
                 aria-label="Sázet na 6"
               >

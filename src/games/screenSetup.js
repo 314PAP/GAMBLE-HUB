@@ -17,13 +17,13 @@ export function setupGameScreen(gm, gameId) {
   });
 
   const betArea = document.getElementById("bet-area");
-  if (betArea) betArea.classList.add("grid");
+  if (betArea) betArea.classList.remove("hidden");
 
   document.querySelectorAll(".slot-cell").forEach((c) => c.classList.remove("win-active"));
 
   const titleEl = document.getElementById("game-title");
   const cfg = GAME_CONFIG[gameId];
-  const state = DISPLAY_STATES[gameId] || DISPLAY_STATES[1];
+  const state = DISPLAY_STATES[gameId] || DISPLAY_STATES[2];
 
   if (state.classic) {
     document.getElementById("classic-inputs")?.classList.remove("hidden");

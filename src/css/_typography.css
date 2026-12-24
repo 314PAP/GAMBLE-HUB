@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Outfit:wght@300;400;500;600;700&display=swap");
+/* Fonts (Orbitron & Outfit) are preconnected and loaded via <link> in index.html <head> */
 
 /* === H1 – hlavní nadpis (použito na login obrazovce) === */
 h1 {
@@ -20,11 +20,19 @@ h1 {
   filter: drop-shadow(0 0 10px var(--neon-gold-glow));
 }
 
+.splash-logo-container {
+  filter: drop-shadow(0 0 12px var(--neon-gold-glow));
+  transform: translateZ(0);
+}
+
 .splash-logo-title {
+  display: inline-block;
   font-family: "Orbitron", sans-serif;
   font-weight: 900;
   font-size: clamp(1.8rem, 6vw, 2.8rem);
+  line-height: 1.15;
   letter-spacing: clamp(3px, 1vw, 6px);
+  padding: 0.1em 0.15em;
   background: linear-gradient(
     110deg,
     var(--neon-pink) 0%,
@@ -35,20 +43,24 @@ h1 {
     var(--neon-cyan) 100%
   );
   background-size: 200% 100%;
+  background-position: 100% 0;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-box-decoration-break: clone;
   text-transform: uppercase;
+  filter: none;
+  will-change: background-position;
   animation: logoShine 2.5s ease-in-out infinite;
-  filter: drop-shadow(0 0 12px var(--neon-gold-glow));
 }
 
 @keyframes logoShine {
-  0% {
+  0%,
+  100% {
     background-position: 100% 0;
   }
-  100% {
-    background-position: -100% 0;
+  50% {
+    background-position: 0% 0;
   }
 }
 

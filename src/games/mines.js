@@ -1,7 +1,6 @@
 import gsap from "gsap";
 
 import { sound } from "../sound";
-import { playCashOut } from "../soundEffects.js";
 import { formatLargeNumber } from "../utils";
 
 export const MINES_GRID_SIZE = 25;
@@ -38,6 +37,7 @@ export class MinesGame {
     if (this.isActive) return false;
     if (!ALLOWED_MINE_COUNTS.includes(count)) return false;
     this.minesCount = count;
+    sound.playMinesSelect?.();
     this.updateStatusUI();
     return true;
   }
@@ -97,7 +97,8 @@ export class MinesGame {
 
     if (this.minePositions.has(index)) {
       // Hit a mine -> loss
-      sound.playLoss();
+      if (sound.playExplosion) sound.playExplosion();
+      else sound.playLoss();
       this.isActive = false;
       const bet = this.betAmount;
       const revealedCount = this.revealedIndices.size;
@@ -113,9 +114,10 @@ export class MinesGame {
     }
 
     // Safe tile
-    sound.playMinesCashout?.();
     this.revealedIndices.add(index);
     const safeCount = this.revealedIndices.size;
+    if (sound.playDiamond) sound.playDiamond(safeCount);
+    else sound.playMinesCashout?.();
     this.currentMultiplier = this.calculateMultiplier(safeCount, this.minesCount);
     const maxSafe = this.gridSize - this.minesCount;
 
@@ -157,7 +159,6 @@ export class MinesGame {
     const count = this.revealedIndices.size;
     this.isActive = false;
     sound.playMinesCashout?.();
-    playCashOut();
     this.renderBoard(true);
     this.updateStatusUI();
     return {

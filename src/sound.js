@@ -1,6 +1,7 @@
 // Hybrid sound engine: Web Audio API synthesized sounds + file-based audio assets + music playback
 // Preserves all existing synthesized effects while adding support for 8-bit sound files and BGM.
 import { SOUND_ASSETS, BGM_TRACKS } from './soundIndex.js';
+import { attachGameSounds } from './gameSounds.js';
 
 class SoundManager {
   constructor() {
@@ -373,138 +374,10 @@ class SoundManager {
     });
   }
 
-  playDiamond() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    this.playTone(880, 'sine', 0.08, 0.28);
-    setTimeout(() => this.playTone(1320, 'sine', 0.1, 0.28), 55);
-  }
-
-  playExplosion() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    this.playTone(110, 'sawtooth', 0.28, 0.32);
-    setTimeout(() => this.playTone(65, 'triangle', 0.3, 0.3), 60);
-  }
-
-  playCrashTick() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    this.playTone(520, 'sine', 0.03, 0.22);
-  }
-
   playCard() {
     this.playCardFlip();
-  }
-
-  playCoinBurst() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    [987.77, 1318.51, 1567.98].forEach((freq, i) => {
-      setTimeout(() => this.playTone(freq, 'sine', 0.08, 0.26), i * 45);
-    });
-  }
-
-  playJackpotFanfare() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((freq, i) => {
-      setTimeout(() => this.playTone(freq, 'triangle', 0.18, 0.3), i * 70);
-    });
-  }
-
-  // ─── Unique per-game sounds (normalized loudness) ─────────────────────────
-
-  playWheelTick() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    this.playTone(960, 'triangle', 0.025, 0.24);
-  }
-
-  playWheelWin() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    [587.33, 739.99, 880, 1174.66].forEach((freq, i) => {
-      setTimeout(() => this.playTone(freq, 'triangle', 0.14, 0.28), i * 65);
-    });
-  }
-
-  playGuessReveal() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    this.playTone(660, 'sine', 0.07, 0.26);
-    setTimeout(() => this.playTone(990, 'sine', 0.12, 0.28), 60);
-  }
-
-  playDiceShake() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    [240, 310, 270].forEach((freq, i) => {
-      setTimeout(() => this.playTone(freq, 'triangle', 0.04, 0.26), i * 45);
-    });
-  }
-
-  playDiceWin() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    [523.25, 659.25, 1046.5].forEach((freq, i) => {
-      setTimeout(() => this.playTone(freq, 'triangle', 0.1, 0.28), i * 55);
-    });
-  }
-
-  playHiloCashout() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    [587.33, 739.99, 987.77].forEach((freq, i) => {
-      setTimeout(() => this.playTone(freq, 'sine', 0.1, 0.28), i * 55);
-    });
-  }
-
-  playBlackjackStand() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    this.playTone(440, 'sine', 0.06, 0.26);
-    setTimeout(() => this.playTone(554.37, 'sine', 0.08, 0.26), 50);
-  }
-
-  playHiloStreak() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    [659.25, 830.61, 987.77].forEach((freq, i) => {
-      setTimeout(() => this.playTone(freq, 'sine', 0.09, 0.28), i * 50);
-    });
-  }
-
-  playCrashCashout() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    [523.25, 783.99, 1046.5].forEach((freq, i) => {
-      setTimeout(() => this.playTone(freq, 'sawtooth', 0.09, 0.24), i * 45);
-    });
-  }
-
-  playMinesCashout() {
-    if (this.sfxMuted) return;
-    this.initContext();
-    if (!this.ctx) return;
-    [783.99, 987.77, 1174.66, 1567.98].forEach((freq, i) => {
-      setTimeout(() => this.playTone(freq, 'sine', 0.1, 0.28), i * 45);
-    });
   }
 }
 
 export const sound = new SoundManager();
+attachGameSounds(sound, SOUND_ASSETS);

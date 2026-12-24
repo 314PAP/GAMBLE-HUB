@@ -33,7 +33,8 @@ export class DiceGame {
       btn.classList.toggle("selected", parseInt(btn.dataset.num) === num);
     });
 
-    sound.playClick();
+    if (sound.playDiceSelect) sound.playDiceSelect();
+    else sound.playClick();
   }
 
   clearSelection() {
@@ -64,6 +65,8 @@ export class DiceGame {
           frame.classList.add("win");
           setTimeout(() => frame.classList.remove("win"), 2000);
           sound.playDiceWin?.();
+        } else {
+          sound.playDiceLoss?.();
         }
 
         this.isPlaying = false;

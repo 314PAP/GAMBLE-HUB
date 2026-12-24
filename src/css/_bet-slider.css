@@ -148,3 +148,27 @@
     -1px -1px 0 rgba(0, 0, 0, 0.95);
   user-select: none;
 }
+
+@media (max-height: 620px) {
+  .bet-slider-root {
+    padding: 1px 0;
+  }
+
+  .bet-slider-root .bet-slider-arrow {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bet-slider-track {
+    height: 24px;
+  }
+
+  .bet-slider-thumb {
+    width: 14px;
+    height: calc(100% + 6px);
+  }
+
+  .bet-slider-value {
+    font-size: 0.78rem;
+  }
+}

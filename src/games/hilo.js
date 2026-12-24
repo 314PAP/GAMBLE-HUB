@@ -1,7 +1,6 @@
 import gsap from "gsap";
 
 import { sound } from "../sound";
-import { playCashOut } from "../soundEffects.js";
 import { formatLargeNumber } from "../utils";
 
 /**
@@ -132,8 +131,8 @@ export class HiloGame {
     }
 
     if (isWin) {
-      sound.playHiloStreak?.();
       this.streak += 1;
+      sound.playHiloStreak?.(this.streak);
       this.currentMultiplier = Math.round(this.currentMultiplier * stepMultiplier * 100) / 100;
       this.isStreakActive = true;
       const potentialWin = Math.round(this.streakBet * this.currentMultiplier);
@@ -149,7 +148,8 @@ export class HiloGame {
         resultText: `${originalNumber}→${nextNumber}`,
       });
     } else {
-      sound.playLoss();
+      if (sound.playHiloLoss) sound.playHiloLoss();
+      else sound.playLoss();
       const bet = this.streakBet || betAmount;
       const lostStreak = this.streak;
       this.resetStreak();
@@ -172,7 +172,6 @@ export class HiloGame {
     const bet = this.streakBet;
     this.resetStreak();
     sound.playHiloCashout?.();
-    playCashOut();
     return {
       isWin: true,
       winAmount,
@@ -189,7 +188,8 @@ export class HiloGame {
     if (stepMultiplier <= 0) return;
 
     this.isAnimating = true;
-    sound.playCardFlip();
+    if (sound.playHiloFlip) sound.playHiloFlip();
+    else sound.playCardFlip();
 
     // Next card: 1–10, always different from current
     let nextNumber;

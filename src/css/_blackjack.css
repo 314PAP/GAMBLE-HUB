@@ -2,10 +2,11 @@
 .bj-table {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  width: 100%;
-  max-width: 360px;
-  padding: 14px 16px;
+  justify-content: space-evenly;
+  gap: clamp(4px, 3cqh, 14px);
+  width: min(96cqw, 420px);
+  max-height: 96cqh;
+  padding: clamp(6px, 3cqh, 16px) clamp(8px, 3cqw, 16px);
   border-radius: 16px;
   background: radial-gradient(circle at 50% 30%, rgba(16, 48, 52, 0.55), rgba(8, 12, 24, 0.88));
   border: 1px solid rgba(0, 240, 255, 0.22);
@@ -15,7 +16,7 @@
 .bj-hand-section {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: clamp(3px, 1.8cqh, 8px);
 }
 
 .bj-hand-header {
@@ -23,7 +24,7 @@
   align-items: center;
   justify-content: space-between;
   font-family: "Orbitron", sans-serif;
-  font-size: 0.75rem;
+  font-size: clamp(0.6rem, min(5.5cqh, 2.8cqw), 0.82rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -31,37 +32,42 @@
 }
 
 .bj-score {
-  padding: 2px 8px;
+  padding: 1px 8px;
   border-radius: 999px;
   background: rgba(0, 240, 255, 0.12);
   border: 1px solid rgba(0, 240, 255, 0.3);
   color: var(--neon-cyan);
-  font-size: 0.75rem;
+  font-size: clamp(0.6rem, min(5.5cqh, 2.8cqw), 0.82rem);
 }
 
 .bj-hand {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
-  gap: 8px;
-  min-height: 82px;
+  align-items: center;
+  gap: clamp(3px, 1.4cqw, 8px);
+  min-height: clamp(36px, 28cqh, 90px);
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .bj-card {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 58px;
-  height: 82px;
-  padding: 0 8px;
-  border-radius: 10px;
+  flex: 0 1 auto;
+  min-width: clamp(28px, 11cqw, 60px);
+  height: clamp(36px, 28cqh, 90px);
+  padding: 0 clamp(3px, 1.2cqw, 8px);
+  border-radius: clamp(5px, 1.8cqw, 10px);
   border: 1.5px solid rgba(0, 240, 255, 0.45);
   background: linear-gradient(160deg, rgba(22, 32, 60, 0.96), rgba(10, 14, 28, 0.98));
   color: var(--text-primary);
   font-family: "Orbitron", sans-serif;
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: clamp(0.68rem, min(8cqh, 3.8cqw), 1.2rem);
   letter-spacing: 0.02em;
+  white-space: nowrap;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 

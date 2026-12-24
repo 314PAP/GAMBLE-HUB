@@ -120,3 +120,29 @@
   - Added `#fairness-modal` in `src/partials/modals.html` and `otevriFairnessModal` / `obnovitFairnessSeed` in `src/events/uiHandlers.js` using `src/fairness.js`.
   - Verified `animateWinResult` in `src/ui/resultAnimations.js` displays only the single-round win amount (`+winAmount`), never the total balance.
   - Added E2E tests for Blackjack, Wheel of Fortune, and Guessing 1–5 in `tests/e2e/gameplay.spec.ts`.
+- [x] **Step 27 — Audit, Unique Per-Game Audio & Proportional Responsiveness (Slots Preserved):**
+  - Added missing `playTone()` and noise helper in new `src/gameSounds.js` (extracted from `src/sound.js`, bringing `src/sound.js` back under 400 lines) with distinct audio palettes for Guessing 1–5, Roulette, Dice, Hi-Lo, Mines, Crash, Blackjack, and Wheel of Fortune. Slots (`src/games/slots.js`, `src/css/_slot.css`, and slot sounds) left completely untouched.
+  - Fixed `sound.isMuted` method check bug in `src/soundEffects.js`.
+  - Fixed live runtime bugs: `new BlackjackGame(this)` + positional `_settle` call, Dice bet-check order before `_startRound`, nonexistent `updateBalance`/`getBalance`/`updateBalanceDisplay` calls in `resultProcessor.js` and `ui.js`, and missing area hides in `globalHandlers.js`.
+  - Fixed root viewport clipping bug (`min-height: 100dvh` → `height: 100%`) in `_arcade-ui.css`, added `#blackjack-area`/`#wheel-area` to `_layout.css`, fixed Wheel label positioning (`-70px` → `-33cqi` container query), and applied fluid `clamp()` sizing across all non-slot games and bet buttons.
+  - Verified GitHub Pages workflow, `vercel.json`, `vite.config.js`, `src/soundIndex.js`, and `src/api.js` remain intact.
+- [x] **Step 28 — Container-Query Proportional Responsiveness & Landscape Layout (All 9 Viewports Verified):**
+  - Replaced `dvh`-based size guesses with `container-type: size` on every non-slot `.game-main` and pinned action buttons, prompts, and mode selectors into `.game-actions` / top bars outside `.game-main` (`src/partials/screen-game.html`, `_layout.css`, `_wheel.css`, `_mines.css`, `_crash.css`, `_blackjack.css`, `_dice.css`, `_hilo.css`, `_number-buttons.css`).
+  - Added real `.btn-sm` modifier in `_buttons.css` and switched Wheel risk buttons from `flex-wrap` to a crisp `grid-cols-3` row with full `.wheel-pointer` top clearance.
+  - Removed `sm:min-h-[500px]` on `<main>` (`index.html`), switched Hub nav to symmetric 2-column grid (4-column in landscape), added 2-column landscape layout (`@media (max-height: 500px) and (orientation: landscape)`) in `src/css/main.css`, locked Mines grid to 5 equal rows, removed double frame around Hádanka 1–5 chrome wheel, floated result overlays cleanly in `_modals.css`, and fixed `Lv.1 undefined%` VIP badge progress calculation in `src/vip.js`.
+  - Fixed `#bet-area` stray `.grid` class and `DISPLAY_STATES[1]` fallback in `src/games/screenSetup.js`.
+  - Slots (`src/games/slots.js`, `src/css/_slot.css`, `#slots-area` reels), GitHub Pages workflow, `vercel.json`, `vite.config.js`, `src/api.js`, `firestore.rules`, and `src/soundIndex.js` left untouched.
+  - Verified with Playwright across 9 viewports (`320×568`, `360×640`, `390×844`, `412×915`, `844×390`, `768×1024`, `1280×720`, `1366×768`, `1920×1080`) and all 9 games with zero clipping or overflow.
+- [x] **Step 29 — Firebase Score Saving Fix for GitHub Pages:**
+  - Added `VITE_FIREBASE_ANON_AUTH=true` to both `"Create .env from secrets"` and `"Build"` `env:` in `.github/workflows/pages.yml` (kept as the single Pages workflow).
+  - Verified `src/api.js` and `firestore.rules` require only player `username` + anonymous Firebase Auth (zero Google sign-in dependency).
+  - Updated `src/api.js` (`_ensureAuth`, `lastAuthError`, `formatScoreSaveError`, structured `{ ok, code, message }` results from `submitScore`/`submitMatch`), `src/games/resultProcessor.js` (`notifyScoreSaveError` throttled warning toast), and `src/ui.js` (optional `duration` parameter on `showAlert`) so write failures display a clear Czech alert instead of failing silently in console.
+  - Added unit tests in `tests/api.test.js`.
+- [x] **Step 30 — Eliminate White Unstyled Flash (FOUC) on Reload/Restart:**
+  - Added `theme-color`, `color-scheme: dark`, and layer-ordered critical dark inline styles (`@layer theme, base, components, utilities`) in `index.html` `<head>` hiding inactive `.screen`, `.modal`, and `.hidden` elements immediately before `main.css` loads.
+  - Switched initial `.active` class in `index.html` from `#screen-login` to `#screen-splash` so the login screen never flashes prior to splash initialization.
+  - Added `background: #030008` and `color-scheme: dark` to `html` in `src/css/_reset.css`.
+- [x] **Step 31 — Fix GAMBLE HUB Splash Title Glitch Before Animation:**
+  - Moved `Orbitron`/`Outfit` Google Fonts loading from CSS `@import` into preconnected `<link>` tags in `index.html` `<head>`.
+  - Started `#screen-splash` at `opacity: 0` in critical inline `@layer base` CSS and waited briefly (max 200 ms) for `Orbitron` before calling `ui.showScreen('screen-splash')` in `src/main.js` so the title never flashes unstyled, snaps font, or blinks `1 → 0 → 1`.
+  - Moved `drop-shadow` from `.splash-logo-title` onto `.splash-logo-container`, added `padding`/`line-height: 1.15`/`filter: none`/`will-change: background-position`, and smoothed `@keyframes logoShine` in `src/css/_typography.css` to eliminate the Chromium `background-clip: text` artifact.

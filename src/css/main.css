@@ -31,7 +31,94 @@
   @import "./_arcade-ui.css";
 }
 
-/* Custom utilities */
-@layer utilities {
-  /* Hidden utility is provided by Tailwind v4 - no need for custom definition */
+/* Landscape phone optimization (e.g. 844x390, 667x375):
+   widen frame and split game stage (left) from header/bet/footer (right) */
+@media (max-height: 500px) and (orientation: landscape) {
+  main.container {
+    max-width: min(98vw, 900px);
+    padding: 4px 8px;
+  }
+
+  #screen-game.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(250px, 0.85fr);
+    grid-template-rows: auto 1fr auto auto;
+    column-gap: 10px;
+    row-gap: 6px;
+    align-items: stretch;
+    padding: 2px 0;
+  }
+
+  #screen-game > header {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 4px 8px;
+  }
+
+  #screen-game > header .game-title {
+    font-size: clamp(11px, 1.9vw, 15px);
+    letter-spacing: 0.4px;
+  }
+
+  #screen-game > header #game-player-name {
+    display: none;
+  }
+
+  #screen-game > .game-container:not(.hidden) {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: 0;
+  }
+
+  #screen-game > #bet-area {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    align-self: center;
+    margin: 0;
+  }
+
+  #screen-game > #game-result {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  #screen-game > [aria-label="Akce během hry"] {
+    grid-column: 2;
+    grid-row: 4;
+    padding-bottom: 0;
+  }
+
+  #screen-hub {
+    padding: 4px 6px;
+  }
+
+  #screen-hub #hub-missions-widget {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+
+  #screen-hub #hub-missions-widget .text-xs {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  #screen-hub nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    align-content: center;
+  }
+
+  #screen-hub nav .col-span-2 {
+    grid-column: span 4;
+  }
+
+  #screen-hub nav .btn {
+    padding: 8px 6px;
+    font-size: 0.7rem;
+  }
 }

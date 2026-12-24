@@ -1,7 +1,11 @@
 import { sound } from "./sound.js";
 
+function isSoundMuted() {
+  return typeof sound.isMuted === "function" ? sound.isMuted() : Boolean(sound.isMuted);
+}
+
 function safeTone(freq, type, duration, volume) {
-  if (sound.isMuted || typeof sound.playTone !== "function") return;
+  if (isSoundMuted() || typeof sound.playTone !== "function") return;
   sound.playTone(freq, type, duration, volume);
 }
 
@@ -9,7 +13,7 @@ function safeTone(freq, type, duration, volume) {
  * Play a crisp metallic coin-drop sound when placing or changing a bet.
  */
 export function playCoinDrop() {
-  if (sound.isMuted || typeof sound.playTone !== "function") return;
+  if (isSoundMuted() || typeof sound.playTone !== "function") return;
   safeTone(1318.5, "sine", 0.06, 0.09); // E6
   setTimeout(() => safeTone(1760, "sine", 0.09, 0.08), 45); // A6
 }
@@ -25,7 +29,7 @@ export function playWheelTick() {
  * Play a celebratory arcade chord when unlocking an achievement or daily mission.
  */
 export function playAchievementUnlock() {
-  if (sound.isMuted || typeof sound.playTone !== "function") return;
+  if (isSoundMuted() || typeof sound.playTone !== "function") return;
   const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
   notes.forEach((freq, i) => {
     setTimeout(() => safeTone(freq, "triangle", 0.14, 0.11), i * 65);
@@ -36,7 +40,7 @@ export function playAchievementUnlock() {
  * Play an ascending fanfare when leveling up VIP rank.
  */
 export function playLevelUp() {
-  if (sound.isMuted || typeof sound.playTone !== "function") return;
+  if (isSoundMuted() || typeof sound.playTone !== "function") return;
   const notes = [440, 554.37, 659.25, 880, 1108.73]; // A4 -> C#6
   notes.forEach((freq, i) => {
     setTimeout(() => safeTone(freq, "sine", 0.16, 0.12), i * 75);
@@ -47,7 +51,7 @@ export function playLevelUp() {
  * Play a cash-register style chime when cashing out in Crash, Mines, or Hi-Lo.
  */
 export function playCashOut() {
-  if (sound.isMuted || typeof sound.playTone !== "function") return;
+  if (isSoundMuted() || typeof sound.playTone !== "function") return;
   safeTone(987.77, "sine", 0.07, 0.11); // B5
   setTimeout(() => safeTone(1318.51, "sine", 0.15, 0.12), 60); // E6
   setTimeout(() => safeTone(1567.98, "triangle", 0.18, 0.1), 130); // G6
@@ -57,7 +61,7 @@ export function playCashOut() {
  * Play a subtle descending tone on a near-miss or minor loss.
  */
 export function playNearMiss() {
-  if (sound.isMuted || typeof sound.playTone !== "function") return;
+  if (isSoundMuted() || typeof sound.playTone !== "function") return;
   safeTone(392, "sawtooth", 0.1, 0.06); // G4
   setTimeout(() => safeTone(311.13, "sawtooth", 0.14, 0.06), 80); // D#4
 }
@@ -66,7 +70,7 @@ export function playNearMiss() {
  * Soft wooden rattle for Dice roll.
  */
 export function playDiceSoft() {
-  if (sound.isMuted || typeof sound.playTone !== "function") return;
+  if (isSoundMuted() || typeof sound.playTone !== "function") return;
   safeTone(280, "triangle", 0.035, 0.05);
   setTimeout(() => safeTone(360, "triangle", 0.035, 0.045), 55);
 }

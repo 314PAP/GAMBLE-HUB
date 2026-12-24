@@ -8,7 +8,7 @@
 |------|-------|-----------------------|----------------|--------------|
 | `src/main.js` | ~285 | `window.onload`, `initApp`, theme/visit setup | App bootstrap, splash screen, visit tracking, theme init | `db.js`, `api.js`, `ui.js`, `games.js`, `sound.js`, `globalHandlers.js`, `swRegister.js` |
 | `src/swRegister.js` | ~95 | `initServiceWorker`, `showUpdateNotification` | Service Worker registration & update reload banner | — |
-| `src/games.js` | ~342 | `GameManager` | Bet orchestration, UI lock, game routing (re-exports `config.js`) | `db.js`, `api.js`, `ui.js`, `sound.js`, `games/*`, `ui/BetSlider.js` |
+| `src/games.js` | ~409 | `GameManager` | Bet orchestration, UI lock, game routing (re-exports `config.js`) | `db.js`, `api.js`, `ui.js`, `sound.js`, `games/*`, `ui/BetSlider.js` |
 | `src/ui.js` | ~345 | `GameUI` | Screen switching, modals, alerts, profile/stats/leaderboard coordination | `db.js`, `ui/*`, `animations/*`, `utils.js` |
 | `src/events/globalHandlers.js` | ~355 | `GlobalEventHandlers` | Binds auth, economy & game `window.*` handlers for HTML `onclick` | `main.js`, `games.js`, `ui.js`, `sound.js`, `uiHandlers.js` |
 | `src/events/uiHandlers.js` | ~95 | `registerUiHandlers` | Binds modal, explorer, info, data import/export, audio & theme handlers | `sound.js` |
@@ -26,8 +26,10 @@
 ## Audio
 | File | Lines | Key Classes / Exports | Responsibility | Dependencies |
 |------|-------|-----------------------|----------------|--------------|
-| `src/sound.js` | ~377 | `SoundManager` | Web Audio API synth + file-based SFX & BGM playback | `soundIndex.js`, `db.js` |
-| `src/soundIndex.js` | ~41 | `SOUND_ASSETS`, `BGM_TRACKS` | Audio asset registry | — |
+| `src/sound.js` | ~385 | `SoundManager` | Web Audio API synth + file-based SFX & BGM playback (Slots preserved) | `soundIndex.js`, `gameSounds.js`, `db.js` |
+| `src/gameSounds.js` | ~225 | `attachGameSounds` | `playTone`, noise helper, and unique synthesized SFX per non-slot game | — |
+| `src/soundEffects.js` | ~99 | `playCoinDrop`, `playCashOut`, etc. | Shared UI/feedback SFX helpers (supports `isMuted()` & test boolean) | `sound.js` |
+| `src/soundIndex.js` | ~42 | `SOUND_ASSETS`, `BGM_TRACKS` | Audio asset registry (uses `import.meta.env.BASE_URL`) | — |
 
 ## Games (`src/games/`)
 | File | Lines | Key Classes / Exports | Responsibility | Dependencies |

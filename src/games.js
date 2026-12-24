@@ -13,14 +13,6 @@ import { setupGameScreen } from './games/screenSetup.js';
 
 export { DISPLAY_STATES, GAME_CONFIG };
 
-const gameModules = {
-  3: () => import('./games/dice.js'),
-  5: () => import('./games/slots.js'),
-  6: () => import('./games/hilo.js'),
-  7: () => import('./games/mines.js'),
-  8: () => import('./games/crash.js'),
-};
-
 export class GameManager {
   constructor(db, ui, api) {
     this.db = db;
@@ -87,7 +79,7 @@ export class GameManager {
         this.dice = new diceModule.DiceGame();
         this.mines = new minesModule.MinesGame();
         this.crash = new crashModule.CrashGame();
-        this.blackjack = new blackjackModule.BlackjackGame();
+        this.blackjack = new blackjackModule.BlackjackGame(this);
         this.wheel = new wheelModule.WheelGame();
         
         this._gameModulesLoaded = true;
@@ -212,11 +204,11 @@ export class GameManager {
     const modulesLoaded = await this._ensureGameModules();
     if (!modulesLoaded) return;
     
-    if (!this._startRound()) return;
     if (this.dice.selectedNumber === null) {
       this.ui.showAlert('warning', 'Vyber číslo', 'Nejprve klikni na kostku, na kterou vsadíš!');
       return;
     }
+    if (!this._startRound()) return;
 
     this.lockGameControls(true);
     animateBetButtonsGlow();
@@ -340,58 +332,28 @@ export class GameManager {
     this.processGameResult(true, res.winAmount, "Crash", res.resultText, res.multiplier >= 5, res.bet);
   }
 
-  // Play Blackjack game
+  // Play Blackjack game (settlement happens inside BlackjackGame._settle)
   async startBlackjack() {
     const modulesLoaded = await this._ensureGameModules();
     if (!modulesLoaded) return;
     if (this.blackjack.isRoundActive) return;
     if (!this._startRound()) return;
-    const res = this.blackjack.start(this.activeBet);
-    if (res) {
-      this._handleBlackjackResult(res);
-    }
+    this.blackjack.start(this.activeBet);
   }
 
   hitBlackjack() {
     if (!this.blackjack || !this.blackjack.isRoundActive) return;
-    const res = this.blackjack.hit();
-    if (res) {
-      this._handleBlackjackResult(res);
-    }
+    this.blackjack.hit();
   }
 
   standBlackjack() {
     if (!this.blackjack || !this.blackjack.isRoundActive) return;
-    const res = this.blackjack.stand();
-    if (res) {
-      this._handleBlackjackResult(res);
-    }
+    this.blackjack.stand();
   }
 
   doubleBlackjack() {
     if (!this.blackjack || !this.blackjack.isRoundActive) return;
-    const balance = this.db.getPlayerBalance(this.currentPlayer);
-    if (balance < this.blackjack.bet) {
-      this.ui.showAlert('Nedostatek mincí pro Double!', 'error');
-      return;
-    }
-    this.db.updateBalance(this.currentPlayer, balance - this.blackjack.bet);
-    this.ui.updateBalanceDisplay(this.currentPlayer);
-    const res = this.blackjack.doubleDown();
-    if (res) {
-      this._handleBlackjackResult(res);
-    }
-  }
-
-  _handleBlackjackResult(res) {
-    this.processGameResult(
-      res.isWin,
-      res.winAmount,
-      "Blackjack",
-      res.resultText,
-      res.isBlackjack,
-      res.bet
-    );
+    this.blackjack.doubleDown();
   }
 
   // Play Wheel of Fortune game
