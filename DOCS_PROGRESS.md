@@ -150,3 +150,10 @@
   - Fixed `tests/api.test.js` (`createTestApi` helper) so CI builds with Firebase `.env` secrets call `_initAuth()` only once (`6/6` passing both locally and with simulated CI env vars).
   - Silenced expected local-only Firebase warning and removed startup `console.debug` spam in `src/api.js`, `src/main.js`, `src/ui/Leaderboard.js`, and `vite.config.js`.
   - Removed 4 duplicate `#fairness-modal` blocks from `src/partials/modals.html` (515 → 383 lines) and set `chunkSizeWarningLimit: 600` in `vite.config.js`.
+- [x] **Step 33 — Arcade Visual FX & Non-Slot Game Polish (Slots & Deployment Preserved):**
+  - Enhanced global cabinet atmosphere (`src/css/_arcade-ui.css`, `src/css/_buttons.css`) with animated cyber grid drift, ambient neon spotlights, sweeping cabinet glass sheen, glossy button/card hover sweeps, cabinet win/jackpot/loss strobe animations, `.arcade-shockwave` overlay, `tabular-nums`, and crisp `focus-visible` outlines.
+  - Added `spawnShockwaveRing()` and `triggerCabinetStrobe()` in `src/arcadeEffects.js` and wired them into `src/games/resultProcessor.js` for win, jackpot (double ring + 32-coin shower), loss, and hot streak events.
+  - Added slot-machine win counter roll-up and vibrant neon confetti/jackpot particle bursts in `src/ui/resultAnimations.js`.
+  - Upgraded visuals and animations across all non-slot games (`_wheel.css` marquee bulb rim & pointer tick, `_mines.css` 3D bevel/pop/blast, `_crash.css` radar grid/climb pulse/shimmer bar/impact shake, `_blackjack.css` emerald velvet felt/gold stitch/deal pop/hidden card shimmer, `_dice.css` dual-color win strobe, `_hilo.css` holographic foil sweep, `_number-buttons.css` specular chrome wheel segments & hub pulse).
+  - Preserved Slots (`src/games/slots.js`, `src/css/_slot.css`, `#slots-area`), Firebase (`src/api.js`, `firestore.rules`), GitHub Pages (`.github/workflows/pages.yml` with `VITE_FIREBASE_ANON_AUTH=true`), `vercel.json`, and container-query responsive layouts across devices.
+

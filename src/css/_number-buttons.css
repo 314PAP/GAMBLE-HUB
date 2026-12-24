@@ -74,9 +74,16 @@
 @keyframes numWinPulse {
   0% {
     filter: brightness(1);
+    box-shadow:
+      0 0 12px rgba(57, 255, 20, 0.6),
+      inset 0 0 14px rgba(57, 255, 20, 0.4);
   }
   100% {
-    filter: brightness(1.4);
+    filter: brightness(1.5);
+    box-shadow:
+      0 0 26px rgba(57, 255, 20, 1),
+      0 0 40px rgba(255, 215, 0, 0.5),
+      inset 0 0 20px rgba(57, 255, 20, 0.65);
   }
 }
 
@@ -118,10 +125,10 @@
   backdrop-filter: blur(6px);
 }
 
-.guess-chrome-wheel .chrome-seg-1 { border-radius: 90% 14px 14px 14px; background: rgba(255, 59, 92, 0.25); border-color: #ff3b5c; color: #ff8fa3; box-shadow: 0 0 14px rgba(255, 59, 92, 0.35); }
-.guess-chrome-wheel .chrome-seg-2 { border-radius: 14px 90% 14px 14px; background: rgba(0, 230, 118, 0.22); border-color: #00e676; color: #69f0ae; box-shadow: 0 0 14px rgba(0, 230, 118, 0.35); }
-.guess-chrome-wheel .chrome-seg-3 { border-radius: 14px 14px 14px 90%; background: rgba(255, 215, 0, 0.22); border-color: #ffd700; color: #ffe57f; box-shadow: 0 0 14px rgba(255, 215, 0, 0.35); }
-.guess-chrome-wheel .chrome-seg-4 { border-radius: 14px 14px 90% 14px; background: rgba(188, 19, 254, 0.24); border-color: #bc13fe; color: #ea80fc; box-shadow: 0 0 14px rgba(188, 19, 254, 0.35); }
+.guess-chrome-wheel .chrome-seg-1 { border-radius: 90% 14px 14px 14px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 59, 92, 0.34) 48%, rgba(120, 10, 30, 0.42) 100%); border-color: #ff3b5c; color: #ff9eb0; box-shadow: 0 0 18px rgba(255, 59, 92, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.22); }
+.guess-chrome-wheel .chrome-seg-2 { border-radius: 14px 90% 14px 14px; background: linear-gradient(225deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 230, 118, 0.3) 48%, rgba(0, 90, 48, 0.42) 100%); border-color: #00e676; color: #80f5bd; box-shadow: 0 0 18px rgba(0, 230, 118, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.22); }
+.guess-chrome-wheel .chrome-seg-3 { border-radius: 14px 14px 14px 90%; background: linear-gradient(45deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 215, 0, 0.3) 48%, rgba(120, 82, 0, 0.42) 100%); border-color: #ffd700; color: #ffec99; box-shadow: 0 0 18px rgba(255, 215, 0, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.22); }
+.guess-chrome-wheel .chrome-seg-4 { border-radius: 14px 14px 90% 14px; background: linear-gradient(315deg, rgba(255, 255, 255, 0.22) 0%, rgba(188, 19, 254, 0.34) 48%, rgba(75, 0, 115, 0.44) 100%); border-color: #bc13fe; color: #ef9aff; box-shadow: 0 0 18px rgba(188, 19, 254, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.22); }
 
 .guess-chrome-wheel .chrome-center {
   position: absolute;
@@ -132,8 +139,18 @@
   height: 38%;
   border-radius: 50%;
   z-index: 5;
-  background: radial-gradient(circle at 30% 30%, rgba(0, 243, 255, 0.55), rgba(10, 25, 60, 0.95));
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.42), rgba(0, 243, 255, 0.6) 32%, rgba(10, 25, 60, 0.96) 100%);
   border: 2px solid #00f3ff;
   color: #fff;
-  box-shadow: 0 0 22px rgba(0, 243, 255, 0.65), inset 0 0 12px rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 24px rgba(0, 243, 255, 0.72), inset 0 0 14px rgba(255, 255, 255, 0.35);
+  animation: chromeHubPulse 2.1s ease-in-out infinite alternate;
+}
+
+@keyframes chromeHubPulse {
+  from {
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.6), inset 0 0 12px rgba(255, 255, 255, 0.3);
+  }
+  to {
+    box-shadow: 0 0 34px rgba(0, 243, 255, 0.95), 0 0 50px rgba(188, 19, 254, 0.35), inset 0 0 18px rgba(255, 255, 255, 0.48);
+  }
 }

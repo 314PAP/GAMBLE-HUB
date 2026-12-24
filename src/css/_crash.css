@@ -1,17 +1,33 @@
 /* Crash game display & multiplier meter */
 .crash-display {
+  position: relative;
+  overflow: hidden;
   width: min(94cqw, 380px);
   max-height: 92cqh;
   padding: clamp(10px, 14cqh, 34px) clamp(12px, 5cqw, 28px);
   border-radius: 16px;
-  background: rgba(10, 10, 22, 0.85);
-  border: 1px solid rgba(0, 240, 255, 0.35);
-  box-shadow: inset 0 0 24px rgba(0, 240, 255, 0.08), 0 0 20px rgba(0, 0, 0, 0.5);
+  background:
+    linear-gradient(to right, rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 50% 45%, rgba(0, 180, 255, 0.12), rgba(10, 10, 22, 0.92));
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+  border: 1.5px solid rgba(0, 240, 255, 0.45);
+  box-shadow: inset 0 0 28px rgba(0, 240, 255, 0.12), 0 0 24px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: clamp(6px, 8cqh, 16px);
+  animation: crashGridScroll 6s linear infinite;
+}
+
+@keyframes crashGridScroll {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: -24px 24px, -24px 24px, 0 0;
+  }
 }
 
 .crash-multiplier {
@@ -20,44 +36,75 @@
   line-height: 1.1;
   font-weight: 900;
   color: var(--neon-cyan);
-  text-shadow: 0 0 14px var(--neon-cyan-glow);
+  text-shadow: 0 0 16px var(--neon-cyan-glow);
   letter-spacing: 0.04em;
   transition: color 0.15s ease, transform 0.15s ease;
 }
 
 .crash-multiplier.climbing {
   color: var(--neon-gold);
-  text-shadow: 0 0 18px var(--neon-gold-glow);
+  text-shadow: 0 0 20px var(--neon-gold-glow), 0 0 42px rgba(255, 140, 0, 0.65);
+  animation: crashClimbPulse 0.45s ease-in-out infinite alternate;
 }
 
 .crash-multiplier.crashed {
   color: #ff4d6d;
-  text-shadow: 0 0 18px rgba(255, 77, 109, 0.75);
+  text-shadow: 0 0 22px rgba(255, 77, 109, 0.9), 0 0 40px rgba(255, 0, 127, 0.65);
+  animation: crashImpactShake 0.4s ease-out;
 }
 
 .crash-multiplier.cashed-out {
   color: var(--neon-green);
-  text-shadow: 0 0 18px var(--neon-green-glow);
+  text-shadow: 0 0 22px var(--neon-green-glow), 0 0 38px rgba(57, 255, 20, 0.55);
+}
+
+@keyframes crashClimbPulse {
+  from {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  to {
+    transform: scale(1.06);
+    filter: brightness(1.28);
+  }
+}
+
+@keyframes crashImpactShake {
+  0% { transform: scale(1.22); }
+  25% { transform: translate(-5px, 2px) scale(1.1); }
+  50% { transform: translate(5px, -2px) scale(1.05); }
+  75% { transform: translate(-3px, 1px); }
+  100% { transform: scale(1); }
 }
 
 .crash-bar-track {
   width: 100%;
-  height: 8px;
+  height: 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
 .crash-bar-fill {
   height: 100%;
   width: 0%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-gold));
-  box-shadow: 0 0 10px var(--neon-cyan-glow);
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-gold), #ff8c00, var(--neon-cyan));
+  background-size: 200% 100%;
+  box-shadow: 0 0 14px var(--neon-gold-glow);
   transition: width 0.06s linear;
+  animation: crashBarShimmer 1.1s linear infinite;
+}
+
+@keyframes crashBarShimmer {
+  from { background-position: 200% 0; }
+  to { background-position: 0% 0; }
 }
 
 .crash-bar-fill.crashed {
   background: linear-gradient(90deg, #ff4d6d, #ff007f);
-  box-shadow: 0 0 10px rgba(255, 77, 109, 0.75);
+  box-shadow: 0 0 14px rgba(255, 77, 109, 0.85);
+  animation: none;
 }
+

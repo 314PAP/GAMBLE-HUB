@@ -108,6 +108,7 @@
   }
 
   #screen-hub nav {
+    display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 5px;
     align-content: center;
@@ -120,5 +121,6 @@
   #screen-hub nav .btn {
     padding: 8px 6px;
     font-size: 0.7rem;
+    min-height: 0;
   }
 }

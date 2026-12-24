@@ -12,10 +12,12 @@ import { formatLargeNumber } from "../utils.js";
 export function triggerWinConfetti(ui, isJackpot) {
   cancelWinConfetti(ui);
 
+  const neonColors = ["#ffd700", "#ff007f", "#00f0ff", "#39ff14", "#bd00ff"];
+
   if (isJackpot) {
-    const duration = 2500;
+    const duration = 2600;
     const animationEnd = Date.now() + duration;
-    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1000 };
+    const defaults = { startVelocity: 34, spread: 360, ticks: 65, zIndex: 1000, colors: neonColors };
 
     ui._confettiInterval = setInterval(() => {
       const timeLeft = animationEnd - Date.now();
@@ -24,7 +26,7 @@ export function triggerWinConfetti(ui, isJackpot) {
         return;
       }
 
-      const particleCount = Math.max(1, Math.floor(50 * (timeLeft / duration)));
+      const particleCount = Math.max(1, Math.floor(55 * (timeLeft / duration)));
       confetti({
         ...defaults,
         particleCount,
@@ -35,12 +37,13 @@ export function triggerWinConfetti(ui, isJackpot) {
         particleCount,
         origin: { x: Math.random() * 0.3 + 0.7, y: Math.random() - 0.2 },
       });
-    }, 250);
+    }, 230);
   } else {
     confetti({
-      particleCount: 80,
-      spread: 70,
+      particleCount: 90,
+      spread: 78,
       origin: { y: 0.7 },
+      colors: neonColors,
     });
   }
 }
@@ -75,12 +78,30 @@ export function animateWinResult(
   resBox.classList.remove("visibility-hidden");
   resBox.innerHTML = `
     <span class="font-['Orbitron',sans-serif] text-neon-gold text-2xl sm:text-3xl font-black tracking-[0.14em] text-glow-gold flex items-center justify-center gap-2 drop-shadow-[0_0_16px_rgba(255,215,0,0.85)]">
-      <span>+${formatLargeNumber(winAmount)}</span>
+      <span class="win-amount-rollup tabular-nums">+${formatLargeNumber(winAmount)}</span>
       <svg class="coin-icon-svg w-[1.05em] h-[1.05em] shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="url(#goldGradient)"/><text x="12" y="17" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a2e">$</text></svg>
       ${isJackpot ? "🔥" : ""}
     </span>
     <small class="font-['Orbitron',sans-serif] block mt-1 text-xs sm:text-sm font-bold tracking-[0.16em] uppercase leading-snug text-glow-orange drop-shadow-[0_0_10px_rgba(0,0,0,0.95)]" style="color:${resultColor}">${DOMPurify.sanitize(resultText)}</small>
   `;
+
+  // Slot-machine win counter roll-up
+  const amountEl = resBox.querySelector(".win-amount-rollup");
+  if (amountEl && winAmount > 0) {
+    const counter = { val: 0 };
+    const finalLabel = `+${formatLargeNumber(winAmount)}`;
+    gsap.to(counter, {
+      val: winAmount,
+      duration: isJackpot ? 0.85 : 0.45,
+      ease: "power2.out",
+      onUpdate: () => {
+        amountEl.textContent = `+${formatLargeNumber(Math.round(counter.val))}`;
+      },
+      onComplete: () => {
+        amountEl.textContent = finalLabel;
+      },
+    });
+  }
 
   gsap.set(resBox, { opacity: 0, scale: 0.8, y: 20 });
   const multiplierEl = resBox.querySelector(".hilo-result-multiplier");
@@ -115,28 +136,30 @@ export function animateWinResult(
     );
   }
 
-  // Spawn floating arcade coin particles around the win banner
+  // Spawn floating arcade coin & sparkle particles around the win banner
   const parent = resBox.parentElement;
   if (parent) {
-    const icons = ["🪙", "✨", "💎", "🪙", "⭐"];
+    const icons = isJackpot
+      ? ["🪙", "✨", "💎", "🔥", "⭐", "💰", "🌟", "✨", "💎", "🪙"]
+      : ["🪙", "✨", "💎", "🪙", "⭐"];
+    const half = (icons.length - 1) / 2;
     icons.forEach((icon, i) => {
       const p = document.createElement("span");
       p.textContent = icon;
       p.setAttribute("aria-hidden", "true");
-      p.style.cssText =
-        "position:fixed;left:50%;top:45%;pointer-events:none;z-index:1200;font-size:1.25rem;";
+      p.style.cssText = `position:fixed;left:50%;top:45%;pointer-events:none;z-index:1200;font-size:${isJackpot ? "1.4rem" : "1.25rem"};`;
       document.body.appendChild(p);
-      const dx = (i - 2) * 36 + (Math.random() * 20 - 10);
-      const dy = -70 - Math.random() * 50;
+      const dx = (i - half) * (isJackpot ? 34 : 36) + (Math.random() * 26 - 13);
+      const dy = -(isJackpot ? 95 : 70) - Math.random() * (isJackpot ? 75 : 50);
       gsap.fromTo(
         p,
         { x: 0, y: 0, scale: 0.5, opacity: 1 },
         {
           x: dx,
           y: dy,
-          scale: 1.25,
+          scale: isJackpot ? 1.4 : 1.25,
           opacity: 0,
-          duration: 0.9 + Math.random() * 0.3,
+          duration: (isJackpot ? 1.1 : 0.9) + Math.random() * 0.3,
           ease: "power2.out",
           onComplete: () => p.remove(),
         },

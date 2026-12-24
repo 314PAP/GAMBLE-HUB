@@ -15,18 +15,139 @@ body {
   min-height: 0;
 }
 
-/* 1. Subtle animated Cyber Grid background */
+/* 1. Animated Cyber Grid + Casino Ambient Spotlights */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: -1;
+  z-index: -2;
   background-image:
-    linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 240, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(189, 0, 255, 0.045) 1px, transparent 1px);
   background-size: 36px 36px;
-  mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 85%);
+  mask-image: radial-gradient(circle at 50% 40%, black 35%, transparent 90%);
+  animation: cyberGridDrift 18s linear infinite;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 0, 127, 0.16), transparent 36%),
+    radial-gradient(circle at 82% 28%, rgba(0, 240, 255, 0.15), transparent 38%),
+    radial-gradient(circle at 50% 88%, rgba(255, 215, 0, 0.1), transparent 40%);
+  animation: casinoSpotlights 10s ease-in-out infinite alternate;
+}
+
+@keyframes cyberGridDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 36px 36px;
+  }
+}
+
+@keyframes casinoSpotlights {
+  0% {
+    opacity: 0.7;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.06) translate3d(0, -1%, 0);
+  }
+}
+
+/* Subtle diagonal glass sheen sweeping across the cabinet frame */
+main.container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: inherit;
+  background: linear-gradient(
+    125deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.045) 48%,
+    rgba(0, 240, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.03) 52%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  animation: cabinetGlassSweep 9s ease-in-out infinite;
+}
+
+@keyframes cabinetGlassSweep {
+  0%,
+  72% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Cabinet Win & Jackpot Strobe (triggered from resultProcessor.js) */
+main.container.cabinet-win-strobe {
+  animation: cabinetWinStrobe 0.75s ease-out;
+}
+
+main.container.cabinet-jackpot-strobe {
+  animation: cabinetJackpotStrobe 1.4s ease-out;
+}
+
+main.container.cabinet-loss-pulse {
+  animation: cabinetLossPulse 0.45s ease-out;
+}
+
+@keyframes cabinetWinStrobe {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  20%,
+  60% {
+    filter: brightness(1.18) saturate(1.25);
+    box-shadow: 0 0 28px rgba(57, 255, 20, 0.85), 0 0 60px rgba(255, 215, 0, 0.5), inset 0 0 28px rgba(57, 255, 20, 0.25);
+  }
+  40% {
+    filter: brightness(1.06);
+  }
+}
+
+@keyframes cabinetJackpotStrobe {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  15%,
+  45%,
+  75% {
+    filter: brightness(1.28) saturate(1.4);
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.95), 0 0 85px rgba(255, 0, 127, 0.7), inset 0 0 40px rgba(255, 215, 0, 0.35);
+  }
+  30%,
+  60% {
+    filter: brightness(1.15) hue-rotate(15deg);
+    box-shadow: 0 0 38px rgba(0, 240, 255, 0.95), 0 0 75px rgba(189, 0, 255, 0.75), inset 0 0 35px rgba(0, 240, 255, 0.3);
+  }
+}
+
+@keyframes cabinetLossPulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  35% {
+    filter: brightness(0.92);
+    box-shadow: 0 0 30px rgba(255, 0, 127, 0.75), inset 0 0 28px rgba(255, 42, 100, 0.3);
+  }
 }
 
 /* 2. Compact responsive game screen layout */
@@ -95,17 +216,19 @@ body::before {
 .hot-streak-active {
   border-color: var(--neon-gold) !important;
   box-shadow:
-    0 0 12px rgba(255, 215, 0, 0.65),
-    0 0 24px rgba(255, 107, 0, 0.45);
-  animation: hotStreakPulse 1.2s ease-in-out infinite alternate;
+    0 0 12px rgba(255, 215, 0, 0.75),
+    0 0 28px rgba(255, 107, 0, 0.55);
+  animation: hotStreakPulse 0.9s ease-in-out infinite alternate;
 }
 
 @keyframes hotStreakPulse {
   from {
-    filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.6));
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.65));
+    transform: scale(1);
   }
   to {
-    filter: drop-shadow(0 0 12px rgba(255, 107, 0, 0.95));
+    filter: drop-shadow(0 0 14px rgba(255, 107, 0, 1));
+    transform: scale(1.04);
   }
 }
 
@@ -179,24 +302,112 @@ body::before {
 
 /* 6. Polished glassmorphism for header bar, game cards, and modals */
 .game-header-bar {
-  background: linear-gradient(135deg, rgba(14, 18, 36, 0.92), rgba(8, 10, 22, 0.96));
-  border: 1px solid rgba(0, 240, 255, 0.22);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: linear-gradient(135deg, rgba(16, 20, 42, 0.94), rgba(8, 10, 22, 0.96));
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.5),
+    0 0 16px rgba(0, 240, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(10px);
 }
 
 #screen-hub nav button,
 #screen-hub .game-card-btn {
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+#screen-hub nav button::after,
+#screen-hub .game-card-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 75%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.45s ease;
 }
 
 #screen-hub nav button:hover,
 #screen-hub .game-card-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 240, 255, 0.2);
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(1.18);
+  box-shadow: 0 8px 24px rgba(0, 240, 255, 0.28), 0 0 14px rgba(255, 215, 0, 0.18);
+}
+
+#screen-hub nav button:hover::after,
+#screen-hub .game-card-btn:hover::after {
+  transform: translateX(110%);
+}
+
+#screen-hub nav button:active,
+#screen-hub .game-card-btn:active {
+  transform: scale(0.96);
+}
+
+#screen-hub nav button:first-child {
+  box-shadow:
+    0 0 26px rgba(255, 215, 0, 0.45),
+    0 4px 16px rgba(0, 0, 0, 0.5),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.35),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.5);
+  animation: hubJackpotCardGlow 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes hubJackpotCardGlow {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.18);
+    box-shadow:
+      0 0 34px rgba(255, 215, 0, 0.7),
+      0 0 16px rgba(255, 140, 0, 0.4),
+      inset 2px 2px 0 rgba(255, 255, 255, 0.45);
+  }
 }
 
 .modal-content {
   backdrop-filter: blur(14px);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 240, 255, 0.18);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 240, 255, 0.22);
+}
+
+/* 7. Arcade Shockwave Ring Overlay */
+.arcade-shockwave {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+  margin-top: -30px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1240;
+  border: 4px solid var(--neon-gold);
+  box-shadow: 0 0 28px var(--neon-gold-glow), inset 0 0 20px var(--neon-gold-glow);
+}
+
+/* 8. Tabular numerals across dynamic score readouts */
+#hub-player-money,
+#game-player-money,
+.crash-multiplier,
+.bj-score,
+.dice-display {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 9. Crisp keyboard focus rings */
+.btn:focus-visible,
+.mines-tile:focus-visible,
+.btn-num:focus-visible,
+.bet-btn:focus-visible {
+  outline: 2px solid var(--neon-gold);
+  outline-offset: 2px;
 }

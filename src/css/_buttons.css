@@ -3,6 +3,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   gap: clamp(0.25rem, 1vw, 0.5rem);
   border: 2px solid rgba(255, 255, 255, 0.3);
   border-radius: 4px;
@@ -25,7 +26,41 @@
     0 4px 10px rgba(0, 0, 0, 0.5),
     inset 2px 2px 0px rgba(255, 255, 255, 0.25),
     inset -2px -2px 0px rgba(0, 0, 0, 0.5);
-  transition: all 0.15s ease;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 72%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.45s ease;
+}
+
+.btn:not(:disabled):hover::after {
+  transform: translateX(115%);
+}
+
+.btn-gold::after,
+.btn-success::after {
+  animation: btnIdleGlint 5.5s ease-in-out infinite;
+}
+
+@keyframes btnIdleGlint {
+  0%,
+  80% {
+    transform: translateX(-115%);
+  }
+  100% {
+    transform: translateX(115%);
+  }
 }
 
 .btn-sm {
@@ -49,15 +84,15 @@
 
 .btn:hover {
   transform: translateY(-2px);
-  filter: brightness(1.2);
+  filter: brightness(1.22);
   box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.6),
-    inset 2px 2px 0px rgba(255, 255, 255, 0.4),
+    0 6px 16px rgba(0, 0, 0, 0.6),
+    inset 2px 2px 0px rgba(255, 255, 255, 0.42),
     inset -2px -2px 0px rgba(0, 0, 0, 0.5);
 }
 
 .btn:active {
-  transform: translateY(2px);
+  transform: translateY(2px) scale(0.97);
   filter: brightness(0.95);
   box-shadow:
     0 1px 4px rgba(0, 0, 0, 0.6),

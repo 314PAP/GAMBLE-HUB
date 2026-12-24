@@ -3,6 +3,8 @@ import { playAchievementUnlock, playLevelUp } from "../soundEffects.js";
 import {
   spawnCoinShower,
   spawnFloatingText,
+  spawnShockwaveRing,
+  triggerCabinetStrobe,
   triggerCameraShake,
   triggerScreenFlash,
 } from "../arcadeEffects.js";
@@ -124,6 +126,7 @@ export function processGameResult(
   ].filter(Boolean);
   moneyBadges.forEach((el) => el.classList.toggle("hot-streak-active", streakInfo.isHot));
   if (streakInfo.isHot) {
+    spawnShockwaveRing("var(--neon-orange)", 6, 0.45);
     spawnFloatingText(`🔥 HOT STREAK ×${streakInfo.count}!`, {
       color: "var(--neon-orange)",
       yOffset: -140,
@@ -175,14 +178,19 @@ export function processGameResult(
     broadcastBigWin(gm.currentPlayer, gameName, winAmount, isJackpot);
 
     if (isJackpot) {
+      triggerCabinetStrobe("jackpot");
+      spawnShockwaveRing("#ffd700", 11, 0.75);
+      setTimeout(() => spawnShockwaveRing("#ff007f", 9, 0.65), 140);
       triggerScreenFlash("rgba(255, 215, 0, 0.45)", 0.55);
       triggerCameraShake(10, 0.45);
-      spawnCoinShower(26);
+      spawnCoinShower(32);
       spawnFloatingText(`🔥 JACKPOT +${formatLargeNumber(winAmount)} 🪙`, {
         color: "var(--neon-gold)",
         fontSize: "1.5rem",
       });
     } else {
+      triggerCabinetStrobe("win");
+      spawnShockwaveRing("#39ff14", 7, 0.55);
       triggerScreenFlash("rgba(0, 255, 136, 0.22)", 0.35);
       spawnFloatingText(`+${formatLargeNumber(winAmount)} 🪙`, {
         color: "var(--neon-green)",
@@ -190,6 +198,7 @@ export function processGameResult(
     }
   } else {
     gm.ui.animateLossBalance(newBalance);
+    triggerCabinetStrobe("loss");
     triggerScreenFlash("rgba(255, 42, 133, 0.22)", 0.35);
   }
 

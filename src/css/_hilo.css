@@ -24,25 +24,51 @@
   transform-style: preserve-3d;
   backface-visibility: hidden;
   box-shadow:
-    0 0 25px rgba(255, 120, 0, 0.4),
-    0 8px 25px rgba(0, 0, 0, 0.7),
-    inset 3px 3px 0px rgba(255, 255, 255, 0.25),
+    0 0 28px rgba(255, 120, 0, 0.48),
+    0 8px 25px rgba(0, 0, 0, 0.72),
+    inset 3px 3px 0px rgba(255, 255, 255, 0.28),
     inset -3px -3px 0px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
   image-rendering: pixelated;
 }
 
+.hilo-card-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.16) 46%,
+    rgba(0, 240, 255, 0.14) 52%,
+    rgba(255, 0, 127, 0.1) 58%,
+    transparent 74%
+  );
+  transform: translateX(-120%);
+  animation: hiloFoilSweep 4.5s ease-in-out infinite;
+}
+
+@keyframes hiloFoilSweep {
+  0%, 58% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
 .hilo-card-pop {
-  animation: hilo8BitPop 0.35s ease-out;
+  animation: hilo8BitPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes hilo8BitPop {
   0% {
-    transform: scale(0.9);
-    filter: brightness(1.8);
+    transform: scale(0.86);
+    filter: brightness(2);
+    box-shadow: 0 0 55px rgba(255, 215, 0, 0.95);
   }
   50% {
-    transform: scale(1.15);
-    filter: brightness(1.4);
+    transform: scale(1.14);
+    filter: brightness(1.45);
+    box-shadow: 0 0 42px rgba(255, 140, 0, 0.85);
   }
   100% {
     transform: scale(1);

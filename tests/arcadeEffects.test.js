@@ -5,6 +5,8 @@ import {
   triggerCameraShake,
   spawnCoinShower,
   animateBetChip,
+  spawnShockwaveRing,
+  triggerCabinetStrobe,
 } from "../src/arcadeEffects.js";
 import {
   playCoinDrop,
@@ -17,19 +19,26 @@ import {
 import { sound } from "../src/sound.js";
 
 describe("arcadeEffects", () => {
+  let mockCabinet;
+
   beforeEach(() => {
     const mockEl = () => ({
       style: {},
+      className: "",
+      offsetWidth: 0,
+      classList: { add: vi.fn(), remove: vi.fn(), toggle: vi.fn() },
       setAttribute: vi.fn(),
       remove: vi.fn(),
       textContent: "",
     });
+    mockCabinet = mockEl();
     globalThis.document = {
       body: {
         appendChild: vi.fn(),
       },
       createElement: vi.fn(() => mockEl()),
       getElementById: vi.fn(() => mockEl()),
+      querySelector: vi.fn(() => mockCabinet),
     };
   });
 
@@ -57,6 +66,22 @@ describe("arcadeEffects", () => {
   it("animateBetChip handles null and valid elements", () => {
     expect(() => animateBetChip(null)).not.toThrow();
     expect(() => animateBetChip({ style: {} })).not.toThrow();
+  });
+
+  it("spawnShockwaveRing appends an expanding shockwave element", () => {
+    spawnShockwaveRing("#ffd700", 8, 0.4);
+    expect(document.createElement).toHaveBeenCalledWith("div");
+    expect(document.body.appendChild).toHaveBeenCalledTimes(1);
+  });
+
+  it("triggerCabinetStrobe toggles strobe class for win, jackpot, and loss", () => {
+    triggerCabinetStrobe("jackpot");
+    expect(mockCabinet.classList.remove).toHaveBeenCalledWith(
+      "cabinet-win-strobe",
+      "cabinet-jackpot-strobe",
+      "cabinet-loss-pulse",
+    );
+    expect(mockCabinet.classList.add).toHaveBeenCalledWith("cabinet-jackpot-strobe");
   });
 });
 

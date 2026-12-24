@@ -174,3 +174,69 @@ export function animateBetChip(element) {
     { scale: 1, duration: 0.25, ease: "back.out(2.5)" },
   );
 }
+
+/**
+ * Spawn an expanding neon shockwave ring centered on the viewport.
+ * @param {string} [color]
+ * @param {number} [maxScale]
+ * @param {number} [duration]
+ */
+export function spawnShockwaveRing(
+  color = "var(--neon-gold)",
+  maxScale = 9,
+  duration = 0.65,
+) {
+  if (typeof document === "undefined" || !document.body) return;
+
+  const ring = document.createElement("div");
+  ring.className = "arcade-shockwave";
+  ring.setAttribute("aria-hidden", "true");
+  ring.style.borderColor = color;
+  ring.style.boxShadow = `0 0 28px ${color}, inset 0 0 20px ${color}`;
+  document.body.appendChild(ring);
+
+  gsap.fromTo(
+    ring,
+    { scale: 0.4, opacity: 0.95 },
+    {
+      scale: maxScale,
+      opacity: 0,
+      duration,
+      ease: "power2.out",
+      onComplete: () => ring.remove(),
+    },
+  );
+}
+
+let cabinetStrobeTimer = null;
+
+/**
+ * Flash the main arcade cabinet border for wins, jackpots, or losses.
+ * @param {"win"|"jackpot"|"loss"} [mode]
+ */
+export function triggerCabinetStrobe(mode = "win") {
+  if (typeof document === "undefined" || typeof document.querySelector !== "function") return;
+  const cabinet = document.querySelector("main.container");
+  if (!cabinet?.classList) return;
+
+  const classes = ["cabinet-win-strobe", "cabinet-jackpot-strobe", "cabinet-loss-pulse"];
+  cabinet.classList.remove(...classes);
+
+  // Force reflow so rapid consecutive rounds re-trigger CSS animations cleanly
+  void cabinet.offsetWidth;
+
+  const classMap = {
+    jackpot: { cls: "cabinet-jackpot-strobe", ms: 1450 },
+    loss: { cls: "cabinet-loss-pulse", ms: 500 },
+    win: { cls: "cabinet-win-strobe", ms: 800 },
+  };
+  const cfg = classMap[mode] || classMap.win;
+  cabinet.classList.add(cfg.cls);
+
+  if (cabinetStrobeTimer) clearTimeout(cabinetStrobeTimer);
+  cabinetStrobeTimer = setTimeout(() => {
+    cabinet.classList.remove(cfg.cls);
+    cabinetStrobeTimer = null;
+  }, cfg.ms);
+}
+
