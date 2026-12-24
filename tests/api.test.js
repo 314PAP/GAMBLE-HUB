@@ -58,16 +58,23 @@ describe('Firebase score submission & error feedback', () => {
   });
 
   describe('API.submitScore', () => {
+    function createTestApi() {
+      const api = new API({ getLeaderboard: () => [] });
+      if (!api.isOnline) {
+        api.isOnline = true;
+        api.firestore = {};
+        api.app = {};
+        api.authReady = api._initAuth();
+      }
+      return api;
+    }
+
     it('submits score with only username and anonymous auth uid (no Google sign-in)', async () => {
       mockSignInAnonymously.mockResolvedValue({ user: { uid: 'anon-123' } });
       mockGetDoc.mockResolvedValue({ exists: () => false });
       mockSetDoc.mockResolvedValue(undefined);
 
-      const api = new API({ getLeaderboard: () => [] });
-      api.isOnline = true;
-      api.firestore = {};
-      api.app = {};
-      api.authReady = api._initAuth();
+      const api = createTestApi();
 
       const res = await api.submitScore('PlayerOne', 1200);
 
@@ -85,11 +92,7 @@ describe('Firebase score submission & error feedback', () => {
       vi.stubEnv('VITE_FIREBASE_ANON_AUTH', '');
       const consoleErr = vi.spyOn(console, 'error').mockImplementation(() => {});
 
-      const api = new API({ getLeaderboard: () => [] });
-      api.isOnline = true;
-      api.firestore = {};
-      api.app = {};
-      api.authReady = api._initAuth();
+      const api = createTestApi();
 
       const res = await api.submitScore('PlayerOne', 1200);
 
@@ -105,11 +108,7 @@ describe('Firebase score submission & error feedback', () => {
       mockSetDoc.mockRejectedValue({ code: 'permission-denied', message: 'Missing permissions' });
       const consoleErr = vi.spyOn(console, 'error').mockImplementation(() => {});
 
-      const api = new API({ getLeaderboard: () => [] });
-      api.isOnline = true;
-      api.firestore = {};
-      api.app = {};
-      api.authReady = api._initAuth();
+      const api = createTestApi();
 
       const res = await api.submitScore('PlayerOne', 1200);
 
@@ -120,6 +119,7 @@ describe('Firebase score submission & error feedback', () => {
     });
 
     it('skips silently when balance is <= 500 or offline', async () => {
+      mockSignInAnonymously.mockResolvedValue({ user: { uid: 'anon-123' } });
       const api = new API({ getLeaderboard: () => [] });
       api.isOnline = true;
       expect(await api.submitScore('PlayerOne', 500)).toEqual({ ok: true, skipped: true });

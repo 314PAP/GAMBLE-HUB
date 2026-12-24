@@ -8,12 +8,10 @@ export class LeaderboardManager {
   async render() {
     const container = document.getElementById("leaderboard-content");
     if (!container) return;
-    if (import.meta.env.DEV) console.debug('[Leaderboard] render() called, isOnline=', this.ui.api.isOnline);
     container.innerHTML = `<span class="text-neon-gold text-lg italic" aria-hidden="true">🔄 Načítám žebříček...</span>`;
 
     try {
       const scores = await this.ui.api.getGlobalLeaderboard();
-      if (import.meta.env.DEV) console.debug('[Leaderboard] scores length=', scores.length);
       const isOnline = this.ui.api.isOnline;
 
       const badge = isOnline

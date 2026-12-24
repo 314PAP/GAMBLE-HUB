@@ -16,7 +16,6 @@ function htmlPartialsPlugin() {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const base = env.VITE_BASE || '/';
-  console.debug(`[Vite] mode=${mode} VITE_BASE=${env.VITE_BASE} base=${base}`);
   return {
     base,
     plugins: [htmlPartialsPlugin()],
@@ -29,6 +28,7 @@ export default defineConfig(({ mode }) => {
       outDir: 'dist',
       assetsDir: 'assets',
       sourcemap: true,
+      chunkSizeWarningLimit: 600,
       rollupOptions: {
         output: {
           manualChunks: {

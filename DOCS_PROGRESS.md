@@ -146,3 +146,7 @@
   - Moved `Orbitron`/`Outfit` Google Fonts loading from CSS `@import` into preconnected `<link>` tags in `index.html` `<head>`.
   - Started `#screen-splash` at `opacity: 0` in critical inline `@layer base` CSS and waited briefly (max 200 ms) for `Orbitron` before calling `ui.showScreen('screen-splash')` in `src/main.js` so the title never flashes unstyled, snaps font, or blinks `1 → 0 → 1`.
   - Moved `drop-shadow` from `.splash-logo-title` onto `.splash-logo-container`, added `padding`/`line-height: 1.15`/`filter: none`/`will-change: background-position`, and smoothed `@keyframes logoShine` in `src/css/_typography.css` to eliminate the Chromium `background-clip: text` artifact.
+- [x] **Step 32 — Clean Console Warnings, Debug Logs & Duplicate `#fairness-modal`:**
+  - Fixed `tests/api.test.js` (`createTestApi` helper) so CI builds with Firebase `.env` secrets call `_initAuth()` only once (`6/6` passing both locally and with simulated CI env vars).
+  - Silenced expected local-only Firebase warning and removed startup `console.debug` spam in `src/api.js`, `src/main.js`, `src/ui/Leaderboard.js`, and `vite.config.js`.
+  - Removed 4 duplicate `#fairness-modal` blocks from `src/partials/modals.html` (515 → 383 lines) and set `chunkSizeWarningLimit: 600` in `vite.config.js`.
