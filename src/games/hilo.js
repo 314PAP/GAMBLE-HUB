@@ -94,7 +94,7 @@ export class HiloGame {
         const potentialWin = Math.round(this.streakBet * this.currentMultiplier);
         cashoutBtn.classList.remove("hidden");
         cashoutBtn.disabled = false;
-        cashoutBtn.textContent = `💰 VYBRAT (${formatLargeNumber(potentialWin)})`;
+        cashoutBtn.textContent = `VYBRAT (${formatLargeNumber(potentialWin)})`;
       } else {
         cashoutBtn.classList.add("hidden");
         cashoutBtn.disabled = true;

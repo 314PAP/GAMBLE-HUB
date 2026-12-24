@@ -30,7 +30,42 @@ export function registerUiHandlers(db, ui, gm) {
     ui.seradHistorii(columnName);
   };
 
+  window.closeHeaderMenus = () => {
+    ["hub-header-menu", "game-header-menu"].forEach((id) => {
+      const menu = document.getElementById(id);
+      if (menu) menu.classList.remove("open");
+    });
+    ["hub-menu-toggle", "game-menu-toggle"].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+  };
+
+  window.toggleHeaderMenu = (menuId) => {
+    const targetMenu = document.getElementById(menuId);
+    if (!targetMenu) return;
+    const willOpen = !targetMenu.classList.contains("open");
+    window.closeHeaderMenus();
+    if (willOpen) {
+      targetMenu.classList.add("open");
+      const toggleId = menuId === "hub-header-menu" ? "hub-menu-toggle" : "game-menu-toggle";
+      document.getElementById(toggleId)?.setAttribute("aria-expanded", "true");
+    }
+  };
+
+  document.addEventListener("click", (event) => {
+    if (!event.target?.closest?.(".header-menu-wrap")) {
+      window.closeHeaderMenus();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      window.closeHeaderMenus();
+    }
+  });
+
   window.toggleInfoPanel = () => {
+    window.closeHeaderMenus();
     ui.toggleInfoPanel(gm.activeGameId);
   };
   window.zavriInfoPanel = () => {

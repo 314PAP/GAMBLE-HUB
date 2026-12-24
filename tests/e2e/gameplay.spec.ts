@@ -17,7 +17,8 @@ test.describe('GAMBLE HUB - Gameplay & Modals', () => {
     const balance = page.locator('#hub-player-money');
     await expect(balance).toHaveText('500');
 
-    // Claim daily bonus (+250 on Day 1)
+    // Open collapsible Hub menu and claim daily bonus (+250 on Day 1)
+    await page.click('#hub-menu-toggle');
     await page.click('#hub-daily-bonus-btn');
     await expect(balance).toHaveText('750');
 

@@ -315,16 +315,19 @@ export class GameUI {
 
   updateDailyBonusButton(username) {
     const btn = document.getElementById("hub-daily-bonus-btn");
+    const dot = document.getElementById("hub-bonus-dot");
     if (!btn || !username || typeof this.db.getDailyBonusStatus !== "function") return;
     const status = this.db.getDailyBonusStatus(username);
     if (status.available) {
       btn.classList.remove("opacity-40");
-      btn.classList.add("animate-pulse");
+      btn.classList.add("is-bonus-ready");
       btn.title = `Denní bonus (+${status.nextAmount}, den ${status.nextStreak})`;
+      if (dot) dot.classList.remove("hidden");
     } else {
       btn.classList.add("opacity-40");
-      btn.classList.remove("animate-pulse");
+      btn.classList.remove("is-bonus-ready");
       btn.title = `Denní bonus už dnes vyzvednut (série: ${status.streak})`;
+      if (dot) dot.classList.add("hidden");
     }
   }
 

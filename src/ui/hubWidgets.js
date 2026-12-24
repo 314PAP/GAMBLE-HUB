@@ -30,16 +30,16 @@ export function renderHubMissions(username) {
     .map((m) => {
       const pct = Math.min(100, Math.round((m.progress / m.target) * 100));
       const status = m.completed
-        ? `<span class="text-[10px] text-neon-green font-bold">✓ +${formatLargeNumber(m.reward)}</span>`
-        : `<span class="text-[10px] text-text-muted">${m.progress}/${m.target}</span>`;
-      return `<div class="flex items-center justify-between gap-2 text-xs bg-black/40 border border-white/10 rounded-lg px-2.5 py-1">
+        ? `<span class="text-[clamp(9px,2.3vw,11px)] text-neon-green font-bold">✓ +${formatLargeNumber(m.reward)}</span>`
+        : `<span class="text-[clamp(9px,2.3vw,11px)] text-text-muted">${m.progress}/${m.target}</span>`;
+      return `<div class="flex items-center justify-between gap-2 text-[clamp(9.5px,2.6vw,12px)] bg-black/40 border border-white/10 rounded-lg px-2 py-[clamp(2px,0.5dvh,5px)]">
         <div class="min-w-0 flex-1">
-          <div class="text-text-primary leading-tight">${escapeHtml(m.title)}</div>
-          <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden mt-1">
+          <div class="text-text-primary leading-tight truncate">${escapeHtml(m.title)}</div>
+          <div class="w-full h-[3px] bg-white/10 rounded-full overflow-hidden mt-[2px]">
             <div class="h-full bg-neon-cyan transition-all" style="width:${pct}%"></div>
           </div>
         </div>
-        <span class="shrink-0">${status}</span>
+        <span class="shrink-0 tabular-nums">${status}</span>
       </div>`;
     })
     .join("");

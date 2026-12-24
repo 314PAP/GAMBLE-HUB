@@ -156,4 +156,10 @@
   - Added slot-machine win counter roll-up and vibrant neon confetti/jackpot particle bursts in `src/ui/resultAnimations.js`.
   - Upgraded visuals and animations across all non-slot games (`_wheel.css` marquee bulb rim & pointer tick, `_mines.css` 3D bevel/pop/blast, `_crash.css` radar grid/climb pulse/shimmer bar/impact shake, `_blackjack.css` emerald velvet felt/gold stitch/deal pop/hidden card shimmer, `_dice.css` dual-color win strobe, `_hilo.css` holographic foil sweep, `_number-buttons.css` specular chrome wheel segments & hub pulse).
   - Preserved Slots (`src/games/slots.js`, `src/css/_slot.css`, `#slots-area`), Firebase (`src/api.js`, `firestore.rules`), GitHub Pages (`.github/workflows/pages.yml` with `VITE_FIREBASE_ANON_AUTH=true`), `vercel.json`, and container-query responsive layouts across devices.
+- [x] **Step 34 — Collapsible Header Menus, Emoji-Free Action Buttons & Mobile Proportional Sizing:**
+  - Created `src/css/_header-menu.css` and moved Hub (`#hub-daily-bonus-btn`, `#hub-sound-toggle`, `#hub-music-toggle`) and Game (`#btn-game-info`, `#global-sound-toggle`, `#global-music-toggle`, `#global-theme-toggle`) utility buttons into clean collapsible dropdown menus (`#hub-menu-toggle` / `#game-menu-toggle`) with outside-click and `Escape` closing (`src/events/uiHandlers.js`) and green bonus-ready dot indicator (`src/ui.js`).
+  - Removed boxy/white Android emoji icons (`🃏`, `💰`, `▶`, `🚀`, `🎡`) from non-slot game buttons in `src/partials/screen-game.html`, `src/games/crash.js`, `src/games/mines.js`, and `src/games/hilo.js`.
+  - Replaced `rem`-dependent heights/paddings/fonts with `clamp(px, vw/dvh, px)` across `.btn`, `.bet-btn`, `.mines-count-btn`, `.game-title`, Hub mission cards (`src/ui/hubWidgets.js`), and Hub game stack (`index.html`), plus added `text-size-adjust: 100%` in `src/css/_reset.css` so mobile Chrome text zoom can no longer distort buttons or clip titles/icons.
+  - Updated `tests/e2e/gameplay.spec.ts` to open `#hub-menu-toggle` before clicking `#hub-daily-bonus-btn`.
+
 

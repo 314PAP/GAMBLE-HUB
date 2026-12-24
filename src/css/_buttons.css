@@ -13,8 +13,9 @@
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: clamp(0.5rem, 1.5vw, 0.75rem) clamp(0.75rem, 2vw, 1rem);
-  font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+  padding: clamp(7px, 2vw, 11px) clamp(10px, 2.6vw, 16px);
+  font-size: clamp(10.5px, 2.8vw, 14px);
+  line-height: 1.1;
   color: var(--neon-gold);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
   background:
@@ -64,21 +65,21 @@
 }
 
 .btn-sm {
-  padding: clamp(0.28rem, 0.8vw, 0.42rem) clamp(0.32rem, 1.2vw, 0.6rem);
-  font-size: clamp(0.6rem, 2.2vw, 0.76rem);
+  padding: clamp(5px, 1.3vw, 7px) clamp(5px, 1.6vw, 10px);
+  font-size: clamp(9.5px, 2.5vw, 12px);
   letter-spacing: 0.03em;
-  line-height: 1.15;
+  line-height: 1.1;
   min-height: 0;
 }
 
 @media (max-height: 620px) {
   .btn {
-    padding: 0.34rem 0.55rem;
-    font-size: clamp(0.64rem, 1.8vw, 0.82rem);
+    padding: 5px 9px;
+    font-size: clamp(10px, 2.3vw, 13px);
   }
   .btn-sm {
-    padding: 0.22rem 0.32rem;
-    font-size: clamp(0.56rem, 1.7vw, 0.7rem);
+    padding: 4px 6px;
+    font-size: clamp(9px, 2vw, 11px);
   }
 }
 

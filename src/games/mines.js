@@ -253,9 +253,9 @@ export class MinesGame {
       cashoutBtn.disabled = !canCashOut;
       if (canCashOut) {
         const potential = Math.round(this.betAmount * this.currentMultiplier);
-        cashoutBtn.textContent = `💰 VYBRAT (${formatLargeNumber(potential)})`;
+        cashoutBtn.textContent = `VYBRAT (${formatLargeNumber(potential)})`;
       } else {
-        cashoutBtn.textContent = "💰 VYBRAT";
+        cashoutBtn.textContent = "VYBRAT";
       }
     }
   }

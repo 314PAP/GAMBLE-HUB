@@ -216,22 +216,25 @@
         class="screen flex flex-col h-full min-h-0 overflow-y-auto bg-black p-2"
       >
         <header
-          class="game-header-bar bg-black rounded-xl mb-1.5 px-3 py-1.5 shrink-0"
+          class="game-header-bar bg-black rounded-xl mb-1 px-2 sm:px-3 py-1 shrink-0 relative z-30 overflow-visible"
           role="region"
           aria-label="Herní lišta"
         >
-          <div class="flex items-center justify-between w-full gap-2 min-w-0 shrink">
-            <div class="text-sm truncate text-neon-gold flex items-center gap-2">
+          <div class="flex items-center justify-between w-full gap-1.5 min-w-0">
+            <div class="text-neon-gold flex items-center gap-1 min-w-0 shrink-0">
               <span id="hub-player-name" class="sr-only">Jméno hráče</span>
-              <span id="hub-vip-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-neon-gold/15 border border-neon-gold/40 text-neon-gold shrink-0"></span>
+              <span
+                id="hub-vip-badge"
+                class="hub-vip-chip font-bold rounded-full bg-neon-gold/15 border border-neon-gold/40 text-neon-gold whitespace-nowrap shrink-0"
+              ></span>
             </div>
             <div
-              class="text-base sm:text-lg font-bold whitespace-nowrap text-neon-green text-glow-green"
+              class="hub-balance-text font-bold whitespace-nowrap text-neon-green text-glow-green min-w-0"
             >
-              <span class="score-display flex items-center gap-1.5"
-                ><span id="hub-player-money"></span
-                ><svg
-                  class="coin-icon-svg w-[1.1em] h-[1.1em]"
+              <span class="score-display flex items-center justify-center gap-1">
+                <span id="hub-player-money"></span>
+                <svg
+                  class="coin-icon-svg w-[1.05em] h-[1.05em] shrink-0"
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
@@ -246,73 +249,88 @@
                   >
                     $
                   </text>
-                </svg></span
-              >
+                </svg>
+              </span>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
+            <div class="header-menu-wrap">
               <button
-                class="w-[28px] h-[28px] flex items-center justify-center rounded-md shrink-0 border border-neon-gold/60 bg-neon-gold/15 text-xs transition-opacity"
-                id="hub-daily-bonus-btn"
-                onclick="vyzvednoutDenniBonus()"
-                title="Denní bonus"
-                aria-label="Vyzvednout denní bonus"
+                type="button"
+                class="header-menu-toggle"
+                id="hub-menu-toggle"
+                onclick="toggleHeaderMenu('hub-header-menu')"
+                aria-expanded="false"
+                aria-controls="hub-header-menu"
+                aria-label="Otevřít menu nastavení"
+                title="Menu"
               >
-                🎁
-              </button>
-              <button
-                class="sound-toggle-btn w-[28px] h-[28px] flex items-center justify-center rounded-md shrink-0"
-                id="hub-sound-toggle"
-                onclick="toggleMuteState()"
-                title="Zvuk"
-                aria-label="Přepnout zvuk"
-              >
-                <svg
-                  class="w-[58%] h-[58%]"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="6" x2="20" y2="6" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="18" x2="20" y2="18" />
                 </svg>
+                <span id="hub-bonus-dot" class="header-menu-dot hidden" aria-hidden="true"></span>
               </button>
-              <button
-                class="music-toggle-btn w-[28px] h-[28px] flex items-center justify-center rounded-md shrink-0"
-                id="hub-music-toggle"
-                onclick="toggleMusicState()"
-                title="Hudba"
-                aria-label="Přepnout hudbu na pozadí"
-              >
-                <svg
-                  class="w-[58%] h-[58%]"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
+              <div id="hub-header-menu" class="header-menu-dropdown" role="menu" aria-label="Akce a nastavení">
+                <button
+                  type="button"
+                  class="header-menu-item"
+                  id="hub-daily-bonus-btn"
+                  role="menuitem"
+                  onclick="closeHeaderMenus(); vyzvednoutDenniBonus()"
+                  title="Denní bonus"
+                  aria-label="Vyzvednout denní bonus"
                 >
-                  <path d="M9 18V5l12-2v13" />
-                  <circle cx="6" cy="18" r="3" />
-                  <circle cx="18" cy="16" r="3" />
-                </svg>
-              </button>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="8" width="18" height="4" rx="1" />
+                    <path d="M12 8v13" />
+                    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+                    <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+                  </svg>
+                  <span>Denní bonus</span>
+                </button>
+                <button
+                  type="button"
+                  class="header-menu-item"
+                  id="hub-sound-toggle"
+                  role="menuitem"
+                  onclick="toggleMuteState()"
+                  title="Zvuk"
+                  aria-label="Přepnout zvuk"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                  <span>Zvuk</span>
+                </button>
+                <button
+                  type="button"
+                  class="header-menu-item"
+                  id="hub-music-toggle"
+                  role="menuitem"
+                  onclick="toggleMusicState()"
+                  title="Hudba"
+                  aria-label="Přepnout hudbu na pozadí"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                  </svg>
+                  <span>Hudba</span>
+                </button>
+              </div>
             </div>
           </div>
         </header>
         <div
           id="hub-live-ticker"
-          class="hidden text-[11px] text-neon-gold bg-black/60 border border-neon-gold/30 rounded-lg px-2.5 py-1 mb-1.5 truncate shrink-0"
+          class="hidden text-[clamp(9.5px,2.5vw,11px)] text-neon-gold bg-black/60 border border-neon-gold/30 rounded-lg px-2 py-0.5 mb-1 truncate shrink-0"
           aria-live="polite"
         ></div>
         <div
           id="hub-missions-widget"
-          class="flex flex-col gap-1 mb-2 shrink-0 relative z-10"
+          class="flex flex-col gap-1 mb-1.5 shrink-0 relative z-10"
           aria-label="Denní mise"
         ></div>
         <div
@@ -328,58 +346,58 @@
         </div>
         <nav
           aria-label="Výběr hry"
-          class="flex flex-col gap-1.5 sm:gap-2 py-1 px-0.5 overflow-y-auto flex-1 min-h-0"
+          class="hub-games-nav flex flex-col gap-[clamp(4px,0.85dvh,8px)] py-0.5 px-0.5 overflow-y-auto flex-1 min-h-0"
         >
           <button
-            class="btn btn-gold w-full flex-1 min-h-[38px] max-h-[72px] py-2 text-xs sm:text-sm whitespace-nowrap col-span-2"
+            class="btn btn-gold w-full flex-1 col-span-2 whitespace-nowrap"
             onclick="spustitHru(5)"
           >
             AUTOMAT
           </button>
           <button
-            class="btn btn-danger w-full flex-1 min-h-[36px] max-h-[64px] py-1.5 text-xs sm:text-sm whitespace-nowrap"
+            class="btn btn-danger w-full flex-1 whitespace-nowrap"
             onclick="spustitHru(6)"
           >
             HI-LOW
           </button>
           <button
-            class="btn btn-red w-full flex-1 min-h-[36px] max-h-[64px] py-1.5 text-xs sm:text-sm whitespace-nowrap"
+            class="btn btn-red w-full flex-1 whitespace-nowrap"
             onclick="spustitHru(4)"
           >
             Ruleta 0-35
           </button>
           <button
-            class="btn btn-primary w-full flex-1 min-h-[36px] max-h-[64px] py-1.5 text-xs sm:text-sm whitespace-nowrap"
+            class="btn btn-primary w-full flex-1 whitespace-nowrap"
             onclick="spustitHru(2)"
           >
             Hádanka 1-5
           </button>
           <button
-            class="btn btn-purple w-full flex-1 min-h-[36px] max-h-[64px] py-1.5 text-xs sm:text-sm whitespace-nowrap"
+            class="btn btn-purple w-full flex-1 whitespace-nowrap"
             onclick="spustitHru(3)"
           >
             Kostka 1-6
           </button>
           <button
-            class="btn btn-info w-full flex-1 min-h-[36px] max-h-[64px] py-1.5 text-xs sm:text-sm whitespace-nowrap"
+            class="btn btn-info w-full flex-1 whitespace-nowrap"
             onclick="spustitHru(7)"
           >
             Miny 5×5
           </button>
           <button
-            class="btn btn-gold w-full flex-1 min-h-[36px] max-h-[64px] py-1.5 text-xs sm:text-sm whitespace-nowrap"
+            class="btn btn-gold w-full flex-1 whitespace-nowrap"
             onclick="spustitHru(8)"
           >
             Crash
           </button>
           <button
-            class="btn btn-neon w-full flex-1 min-h-[36px] max-h-[64px] py-1.5 text-xs sm:text-sm whitespace-nowrap"
+            class="btn btn-neon w-full flex-1 whitespace-nowrap"
             onclick="spustitHru(9)"
           >
             Blackjack
           </button>
           <button
-            class="btn btn-info w-full flex-1 min-h-[36px] max-h-[64px] py-1.5 text-xs sm:text-sm whitespace-nowrap"
+            class="btn btn-info w-full flex-1 whitespace-nowrap"
             onclick="spustitHru(10)"
           >
             Kolo štěstí
@@ -387,7 +405,7 @@
         </nav>
         <button
           id="btn-logout"
-          class="btn btn-danger w-full py-2 text-xs sm:text-sm mt-1.5 shrink-0"
+          class="btn btn-danger w-full mt-1 shrink-0 hub-logout-btn"
           onclick="odhlasitSe()"
         >
           Opustit hernu

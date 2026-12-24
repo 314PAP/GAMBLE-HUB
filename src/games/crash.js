@@ -170,9 +170,9 @@ export class CrashGame {
       cashoutBtn.disabled = !this.isActive;
       if (this.isActive) {
         const pot = Math.floor(this.currentBet * this.currentMultiplier);
-        cashoutBtn.textContent = `💰 VYBRAT (${formatLargeNumber(pot)})`;
+        cashoutBtn.textContent = `VYBRAT (${formatLargeNumber(pot)})`;
       } else {
-        cashoutBtn.textContent = "💰 VYBRAT";
+        cashoutBtn.textContent = "VYBRAT";
       }
     }
   }
