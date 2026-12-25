@@ -186,4 +186,11 @@
   - Added unit test in `tests/arcadeEffects.test.js` covering `trackArcadeOverlay` & `clearArcadeOverlays`.
   - Verified live in Chromium across `915×412`, `915×360` (tight landscape), and `412×915` (portrait) on Hub and all 9 games — zero console errors, zero overflow/clipping, zero lingering overlays after a live Ruleta win and return to Hub.
   - Verified `compile_applet`, `lint_applet`, and `npm run test` (30/30 files, 206/206 tests).
+- [x] **Step 39 — Mobile Fixes (Blackjack Fit, Mines Toast, Hádanka Circle, Hi-Low Neon Purple):**
+  - Fixed **Blackjack** card clipping on mobile (`src/css/_blackjack.css`, `src/partials/screen-game.html`): made `.bj-hand-section` and `.bj-hand` flex proportionally (`flex: 1 1 0; min-height: 0; container-type: size;`), sized `.bj-card` from `.bj-hand` height (`min(94cqh, 96px)`) with `aspect-ratio: 5 / 7` and removed `container-type: inline-size` from `.bj-card` to prevent flex width collapse; enabled 4-column control bar from `340px`. Both dealer and player cards now fit cleanly on `320×568`, `360×640`, `390×844`, and `915×412`.
+  - Fixed **Miny 5×5** grid shrinking on start (`src/partials/screen-game.html`, `src/css/_mines.css`, `src/games/mines.js`): moved `#mines-status-info` out of `.game-actions` into `#mines-area .game-main` as a floating translucent neon pill (`.mines-status-toast`) that appears briefly above the grid (`_showStatusToast`, auto-hides after `2.4s`) without shifting or shrinking the 5×5 board.
+  - Fixed **Hádanka 1–5** oval distortion on narrow displays (`src/css/_layout.css`, `src/css/_number-buttons.css`): locked `.roulette-frame:has(.guess-chrome-wheel)` to strict 1:1 `width`/`height: min(90cqw, 90cqh, 300px)` (`flex: 0 0 auto`) and enforced `aspect-ratio: 1 / 1` on `.guess-chrome-wheel` (`ovalDiff: 0`, `centerDiff: 0` on `320×568`, `360×640`, `390×844`, `915×412`).
+  - Redesigned **Hi-Low** card (`src/css/_hilo.css`, `src/css/_game-fx-cards.css`) from yellow/orange to luminous **neon purple/violet/magenta** (including matching streak bar gradient and foil sweep) so the gold win banner reads with high contrast.
+  - Verified `compile_applet`, `lint_applet`, `npm run test` (30/30 files, 206/206 tests), and live Chromium mobile checks (`issues: []`).
+
 

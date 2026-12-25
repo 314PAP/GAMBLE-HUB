@@ -21,6 +21,7 @@ export class MinesGame {
     this.isActive = false;
     this.betAmount = 0;
     this.currentMultiplier = 1;
+    this._statusTimer = null;
   }
 
   init() {
@@ -231,20 +232,18 @@ export class MinesGame {
     const nextMult = this.calculateMultiplier(this.revealedIndices.size + 1, this.minesCount);
 
     if (statusEl) {
+      let text = "";
+      let isGold = false;
       if (this.isActive && this.revealedIndices.size > 0) {
         const potential = Math.round(this.betAmount * this.currentMultiplier);
-        statusEl.textContent = `Odkryto: ${this.revealedIndices.size} | Násobitel: ${this.currentMultiplier}× | Další: ${nextMult}× | Výhra: ${formatLargeNumber(potential)}`;
-        statusEl.classList.add("text-neon-gold");
-        statusEl.classList.remove("text-text-secondary");
+        text = `Odkryto: ${this.revealedIndices.size} | ${this.currentMultiplier}× | Další: ${nextMult}× | Výhra: ${formatLargeNumber(potential)}`;
+        isGold = true;
       } else if (this.isActive) {
-        statusEl.textContent = `Vyber bezpečné pole! Další krok: ${nextMult}× (${this.minesCount} min)`;
-        statusEl.classList.remove("text-neon-gold");
-        statusEl.classList.add("text-text-secondary");
+        text = `Vyber bezpečné pole! Další krok: ${nextMult}× (${this.minesCount} min)`;
       } else {
-        statusEl.textContent = `Počet min: ${this.minesCount} | První krok: ${this.calculateMultiplier(1, this.minesCount)}×`;
-        statusEl.classList.remove("text-neon-gold");
-        statusEl.classList.add("text-text-secondary");
+        text = `Počet min: ${this.minesCount} | První krok: ${this.calculateMultiplier(1, this.minesCount)}×`;
       }
+      this._showStatusToast(statusEl, text, isGold);
     }
 
     if (startBtn) {
@@ -263,5 +262,17 @@ export class MinesGame {
         cashoutBtn.textContent = "VYBRAT";
       }
     }
+  }
+
+  _showStatusToast(statusEl, text, isGold = false, durationMs = 2400) {
+    statusEl.textContent = text;
+    statusEl.classList.toggle("text-neon-gold", isGold);
+    statusEl.classList.toggle("text-text-secondary", !isGold);
+    statusEl.classList.add("is-visible");
+    if (this._statusTimer) clearTimeout(this._statusTimer);
+    this._statusTimer = setTimeout(() => {
+      statusEl.classList.remove("is-visible");
+      this._statusTimer = null;
+    }, durationMs);
   }
 }

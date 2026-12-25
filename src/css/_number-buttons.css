@@ -98,7 +98,7 @@
 
 /* Chrome-style glowing glass wheel for Hádanka 1-5 */
 .guess-chrome-wheel {
-  container-type: inline-size;
+  container-type: size;
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -108,6 +108,8 @@
   height: 100%;
   max-width: 100%;
   max-height: 100%;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
   margin: 0 auto;
   padding: clamp(5px, 3.2cqi, 10px);
   border-radius: 50%;

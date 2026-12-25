@@ -4,10 +4,11 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(4px, 2.2cqh, 10px);
+  gap: clamp(2px, 1.4cqh, 8px);
   width: min(96cqw, 420px);
+  height: min(98cqh, 350px);
   max-height: 98cqh;
-  padding: clamp(8px, 3cqh, 14px) clamp(10px, 3.2cqw, 16px);
+  padding: clamp(6px, 2.2cqh, 12px) clamp(8px, 3cqw, 16px);
   border-radius: 20px;
   background:
     radial-gradient(ellipse at 50% 48%, rgba(16, 185, 129, 0.24) 0%, rgba(6, 62, 54, 0.56) 46%, rgba(4, 18, 24, 0.94) 84%, rgba(3, 6, 14, 0.98) 100%);
@@ -34,15 +35,18 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: clamp(4px, 1.8cqh, 8px);
+  flex: 1 1 0;
+  min-height: 0;
+  gap: clamp(2px, 1cqh, 6px);
 }
 
 .bj-hand-header {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-family: "Orbitron", sans-serif;
-  font-size: clamp(0.6rem, min(5cqh, 2.7cqw), 0.8rem);
+  font-size: clamp(0.58rem, min(4.2cqh, 2.7cqw), 0.78rem);
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -50,21 +54,22 @@
 }
 
 .bj-score {
-  padding: 1px 9px;
+  padding: 1px 8px;
   border-radius: 999px;
   background: rgba(0, 240, 255, 0.12);
   border: 1px solid rgba(0, 240, 255, 0.38);
   color: var(--neon-cyan);
-  font-size: clamp(0.6rem, min(5cqh, 2.7cqw), 0.8rem);
+  font-size: clamp(0.58rem, min(4.2cqh, 2.7cqw), 0.78rem);
   font-variant-numeric: tabular-nums;
 }
 
 .bj-center-line {
   position: relative;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: clamp(18px, 8cqh, 28px);
+  min-height: clamp(16px, 5.5cqh, 24px);
   z-index: 1;
 }
 
@@ -82,12 +87,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: clamp(28px, 10cqw, 40px);
-  height: clamp(22px, 8cqh, 28px);
+  min-width: clamp(26px, 10cqw, 40px);
+  height: clamp(18px, 6cqh, 26px);
   padding: 0 8px;
   border-radius: 999px;
   font-family: "Orbitron", monospace;
-  font-size: clamp(9px, 2.4cqw, 11px);
+  font-size: clamp(8.5px, 2.4cqw, 11px);
   font-weight: 900;
   color: #161022;
   background: radial-gradient(circle at 35% 30%, #fff3b0, #ffd700 58%, #d97706);
@@ -96,31 +101,34 @@
 }
 
 .bj-hand {
+  container-type: size;
   display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
   flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
-  gap: clamp(5px, 2cqw, 10px);
-  min-height: clamp(58px, 31cqh, 100px);
-  padding: 2px 4px;
+  gap: clamp(4px, 2cqw, 10px);
+  padding: 2px;
   overflow: visible;
 }
 
 .bj-hand.is-fanned .bj-card + .bj-card {
-  margin-left: clamp(-22px, -5cqw, -12px);
+  margin-left: clamp(-24px, -6cqw, -12px);
 }
 
 .bj-card {
-  container-type: inline-size;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  height: clamp(58px, 30cqh, 98px);
+  height: min(94cqh, 96px);
+  max-height: 100%;
   width: auto;
   aspect-ratio: 5 / 7;
-  border-radius: 8px;
+  border-radius: clamp(5px, 10cqh, 8px);
   border: 1.5px solid rgba(0, 240, 255, 0.6);
   background:
     radial-gradient(circle at 50% 45%, rgba(0, 240, 255, 0.1), transparent 70%),
@@ -141,7 +149,7 @@
   flex-direction: column;
   align-items: center;
   line-height: 0.9;
-  font-size: clamp(9px, 24cqi, 13px);
+  font-size: clamp(7.5px, 14cqh, 13px);
   font-weight: 900;
 }
 
@@ -161,7 +169,7 @@
 }
 
 .bj-suit-center {
-  font-size: clamp(18px, 50cqi, 32px);
+  font-size: clamp(14px, 32cqh, 30px);
   line-height: 1;
   filter: drop-shadow(0 0 8px currentColor);
   opacity: 0.92;
@@ -204,7 +212,7 @@
 }
 
 .bj-card-back-emblem {
-  font-size: clamp(16px, 44cqi, 28px);
+  font-size: clamp(12px, 28cqh, 26px);
   text-shadow: 0 0 12px #00f3ff, 0 0 22px #bc13fe;
   animation: bjEmblemPulse 2s ease-in-out infinite alternate;
 }
