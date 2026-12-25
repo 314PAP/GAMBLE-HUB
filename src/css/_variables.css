@@ -44,6 +44,19 @@
   /* === Dice button dimensions === */
   --dice-btn-min: clamp(44px, 10vw, 52px);
   --dice-btn-h: clamp(40px, 9vw, 48px);
+
+  /* === Shared neon purple playing card theme (Hi-Low & Blackjack) === */
+  --card-purple-bg:
+    radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.26), transparent 68%),
+    linear-gradient(155deg, rgba(44, 16, 86, 0.97) 0%, rgba(16, 8, 34, 0.99) 100%);
+  --card-purple-border: rgba(192, 132, 252, 0.92);
+  --card-purple-inner-border: rgba(216, 180, 254, 0.24);
+  --card-purple-text: #e9d5ff;
+  --card-purple-shadow:
+    0 0 28px rgba(168, 85, 247, 0.52),
+    0 12px 30px rgba(0, 0, 0, 0.78),
+    inset 0 0 24px rgba(192, 132, 252, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 /* === CYAN THEME ===

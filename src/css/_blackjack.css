@@ -128,19 +128,28 @@
   max-height: 100%;
   width: auto;
   aspect-ratio: 5 / 7;
-  border-radius: clamp(5px, 10cqh, 8px);
-  border: 1.5px solid rgba(0, 240, 255, 0.6);
-  background:
-    radial-gradient(circle at 50% 45%, rgba(0, 240, 255, 0.1), transparent 70%),
-    linear-gradient(155deg, rgba(24, 34, 62, 0.98), rgba(8, 12, 24, 0.99));
-  color: #e0f2fe;
+  border-radius: clamp(6px, 10cqh, 9px);
+  border: 2px solid var(--card-purple-border);
+  background: var(--card-purple-bg);
+  color: var(--card-purple-text);
   font-family: "Orbitron", sans-serif;
-  font-weight: 800;
+  font-weight: 900;
   box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.62),
-    0 0 10px rgba(0, 240, 255, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 6px 16px rgba(0, 0, 0, 0.68),
+    0 0 16px rgba(168, 85, 247, 0.38),
+    inset 0 0 14px rgba(192, 132, 252, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  overflow: hidden;
   animation: bjCardDealIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bj-card::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: clamp(3px, 6cqh, 5px);
+  border: 1px solid var(--card-purple-inner-border);
+  pointer-events: none;
 }
 
 .bj-corner {
@@ -148,31 +157,35 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  line-height: 0.9;
-  font-size: clamp(7.5px, 14cqh, 13px);
+  gap: clamp(2px, 3cqh, 3.5px);
+  line-height: 1;
+  font-size: clamp(6.5px, 11.5cqh, 11px);
   font-weight: 900;
+  letter-spacing: -0.02em;
+  opacity: 0.94;
 }
 
 .bj-corner small {
-  font-size: 0.85em;
+  font-size: 0.78em;
+  line-height: 1;
 }
 
 .bj-corner.top {
-  top: 6%;
+  top: 8%;
   left: 9%;
 }
 
 .bj-corner.bottom {
-  bottom: 6%;
+  bottom: 8%;
   right: 9%;
   transform: rotate(180deg);
 }
 
 .bj-suit-center {
-  font-size: clamp(14px, 32cqh, 30px);
+  font-size: clamp(13px, 26cqh, 24px);
   line-height: 1;
-  filter: drop-shadow(0 0 8px currentColor);
-  opacity: 0.92;
+  text-shadow: 0 0 12px rgba(216, 180, 254, 0.85), 0 3px 8px rgba(0, 0, 0, 0.75);
+  opacity: 0.96;
 }
 
 @keyframes bjCardDealIn {
@@ -186,29 +199,17 @@
   }
 }
 
-.bj-card-red {
-  color: #ff5c8a;
-  border-color: rgba(255, 92, 138, 0.7);
-  background:
-    radial-gradient(circle at 50% 45%, rgba(255, 42, 122, 0.14), transparent 70%),
-    linear-gradient(155deg, rgba(42, 16, 36, 0.98), rgba(14, 8, 22, 0.99));
-  box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.62),
-    0 0 12px rgba(255, 42, 122, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
 .bj-card-hidden {
   background:
-    repeating-linear-gradient(45deg, rgba(0, 243, 255, 0.12) 0 4px, transparent 4px 8px),
-    repeating-linear-gradient(-45deg, rgba(188, 19, 254, 0.16) 0 4px, transparent 4px 8px),
-    linear-gradient(145deg, #1b0f3b, #0c1836);
-  border-color: rgba(188, 19, 254, 0.85);
-  color: var(--neon-cyan);
+    repeating-linear-gradient(45deg, rgba(192, 132, 252, 0.14) 0 4px, transparent 4px 8px),
+    repeating-linear-gradient(-45deg, rgba(139, 92, 246, 0.2) 0 4px, transparent 4px 8px),
+    linear-gradient(155deg, #241046, #0d0720);
+  border-color: rgba(192, 132, 252, 0.78);
+  color: #d8b4fe;
   box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.65),
-    0 0 16px rgba(188, 19, 254, 0.35),
-    inset 0 0 12px rgba(0, 240, 255, 0.2);
+    0 6px 16px rgba(0, 0, 0, 0.68),
+    0 0 16px rgba(168, 85, 247, 0.34),
+    inset 0 0 12px rgba(192, 132, 252, 0.2);
 }
 
 .bj-card-back-emblem {

@@ -245,8 +245,7 @@ export class BlackjackGame {
       if (isHidden) {
         return '<div class="bj-card bj-card-hidden" aria-label="Skrytá karta"><span class="bj-card-back-emblem" aria-hidden="true">✦</span></div>';
       }
-      const isRed = card.suit === "♥" || card.suit === "♦";
-      return `<div class="bj-card ${isRed ? "bj-card-red" : ""}" aria-label="${card.rank}${card.suit}"><span class="bj-corner top">${card.rank}<small>${card.suit}</small></span><span class="bj-suit-center" aria-hidden="true">${card.suit}</span><span class="bj-corner bottom" aria-hidden="true">${card.rank}<small>${card.suit}</small></span></div>`;
+      return `<div class="bj-card" aria-label="${card.rank}${card.suit}"><span class="bj-corner top">${card.rank}<small>${card.suit}</small></span><span class="bj-suit-center" aria-hidden="true">${card.suit}</span><span class="bj-corner bottom" aria-hidden="true">${card.rank}<small>${card.suit}</small></span></div>`;
     };
 
     const dealerEl = document.getElementById("bj-dealer-hand");

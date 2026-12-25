@@ -192,5 +192,10 @@
   - Fixed **Hádanka 1–5** oval distortion on narrow displays (`src/css/_layout.css`, `src/css/_number-buttons.css`): locked `.roulette-frame:has(.guess-chrome-wheel)` to strict 1:1 `width`/`height: min(90cqw, 90cqh, 300px)` (`flex: 0 0 auto`) and enforced `aspect-ratio: 1 / 1` on `.guess-chrome-wheel` (`ovalDiff: 0`, `centerDiff: 0` on `320×568`, `360×640`, `390×844`, `915×412`).
   - Redesigned **Hi-Low** card (`src/css/_hilo.css`, `src/css/_game-fx-cards.css`) from yellow/orange to luminous **neon purple/violet/magenta** (including matching streak bar gradient and foil sweep) so the gold win banner reads with high contrast.
   - Verified `compile_applet`, `lint_applet`, `npm run test` (30/30 files, 206/206 tests), and live Chromium mobile checks (`issues: []`).
+- [x] **Step 40 — Unified Neon Purple Blackjack Cards & Corner Spacing Fix:**
+  - Extracted shared neon purple playing card design tokens (`--card-purple-bg`, `--card-purple-border`, `--card-purple-inner-border`, `--card-purple-text`, `--card-purple-shadow`) into `src/css/_variables.css` and reused them in both `src/css/_hilo.css` and `src/css/_blackjack.css` to eliminate duplication.
+  - Restyled all face-up **Blackjack** cards to match the Hi-Low neon purple deck with subtle inner hairline frame (`::before`) and harmonized purple card back (`.bj-card-hidden`), removing the pale white/blue vs pink mismatch and `.bj-card-red` class (`src/games/blackjack.js`, `src/css/_blackjack.css`).
+  - Fixed corner rank-to-suit crowding (`.bj-corner`): added explicit flex `gap: clamp(2px, 3cqh, 3.5px)`, `line-height: 1`, refined corner/center font scaling, and `overflow: hidden` so ranks (`10`, `A`, `7`, `4`) and suits (`♠`, `♥`, `♦`, `♣`) have clear separation at `320×568`, `390×844`, and `915×412`.
+  - Verified `compile_applet`, `lint_applet`, `npm run test` (30/30 files, 206/206 tests), and live Chromium screenshots across `390×844`, `320×568`, and `915×412` (`hasRedClass: 0`, clean rank-to-suit gap `1.8–2.1px`, zero clipping).
 
 

@@ -48,21 +48,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.26), transparent 68%),
-    linear-gradient(155deg, rgba(44, 16, 86, 0.97) 0%, rgba(16, 8, 34, 0.99) 100%);
-  border: 2.5px solid rgba(192, 132, 252, 0.92);
+  background: var(--card-purple-bg);
+  border: 2.5px solid var(--card-purple-border);
   border-radius: 14px;
-  color: #e9d5ff;
+  color: var(--card-purple-text);
   font-family: "Orbitron", sans-serif;
   font-weight: 900;
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  box-shadow:
-    0 0 28px rgba(168, 85, 247, 0.52),
-    0 12px 30px rgba(0, 0, 0, 0.78),
-    inset 0 0 24px rgba(192, 132, 252, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: var(--card-purple-shadow);
   position: relative;
   overflow: hidden;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
@@ -108,7 +102,7 @@
   position: absolute;
   inset: 6px;
   border-radius: 9px;
-  border: 1px solid rgba(216, 180, 254, 0.24);
+  border: 1px solid var(--card-purple-inner-border);
   pointer-events: none;
 }
 
