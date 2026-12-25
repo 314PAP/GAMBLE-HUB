@@ -197,5 +197,13 @@
   - Restyled all face-up **Blackjack** cards to match the Hi-Low neon purple deck with subtle inner hairline frame (`::before`) and harmonized purple card back (`.bj-card-hidden`), removing the pale white/blue vs pink mismatch and `.bj-card-red` class (`src/games/blackjack.js`, `src/css/_blackjack.css`).
   - Fixed corner rank-to-suit crowding (`.bj-corner`): added explicit flex `gap: clamp(2px, 3cqh, 3.5px)`, `line-height: 1`, refined corner/center font scaling, and `overflow: hidden` so ranks (`10`, `A`, `7`, `4`) and suits (`♠`, `♥`, `♦`, `♣`) have clear separation at `320×568`, `390×844`, and `915×412`.
   - Verified `compile_applet`, `lint_applet`, `npm run test` (30/30 files, 206/206 tests), and live Chromium screenshots across `390×844`, `320×568`, and `915×412` (`hasRedClass: 0`, clean rank-to-suit gap `1.8–2.1px`, zero clipping).
+- [x] **Step 41 — Reliable Live In-App Update Button (`version.json` + Waiting SW):**
+  - Updated `scripts/bump-version.js` to stamp a unique `buildId` (`${version}-${Date.now()}`) into `public/sw.js` `CACHE_NAME` and write `public/version.json` on every `npm run build`.
+  - Updated `public/sw.js`: removed automatic `self.skipWaiting()` during `install` so new workers wait for player confirmation instead of reloading mid-game, and bypassed cache (`cache: 'no-store'`) for `version.json`.
+  - Excluded `version.json` from the SPA rewrite in `vercel.json`.
+  - Rebuilt `src/swRegister.js`: polls `./version.json` and SW updates every 60s (plus on `visibilitychange` and `online`), detects already-waiting workers on load, renders a persistent accessible neon banner (`role="status"`, **`AKTUALIZOVAT`** button, **`✕`** dismiss scoped to that `buildId` — no 30s auto-hide), waits for `controllerchange` after `SKIP_WAITING` before reloading, and only reloads on `controllerchange` when the player clicked Update.
+  - Added responsive neon banner styles (`.sw-update-banner`, `.sw-update-btn`, `.sw-update-close`) in `src/css/_header-menu.css` with compact landscape sizing and `prefers-reduced-motion` support.
+  - Added `tests/swRegister.test.js` (6 unit tests covering polling, baseline, dismiss semantics, `SKIP_WAITING` flow, and cache-clear fallback).
+
 
 

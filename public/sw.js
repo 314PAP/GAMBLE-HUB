@@ -7,7 +7,7 @@ const STATIC_ASSETS = [
   './offline.html',
 ];
 
-// Install - cache static assets
+// Install - cache static assets and wait for user-triggered update (SKIP_WAITING)
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -16,7 +16,6 @@ self.addEventListener('install', (event) => {
       });
     })
   );
-  self.skipWaiting();
 });
 
 // Activate - clean old caches and take control
@@ -35,12 +34,17 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch - cache first, fallback to network, then offline page
+// Fetch - always network-fresh for version.json and navigations (offline fallback)
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
   if (request.method !== 'GET' || url.origin !== self.location.origin) {
+    return;
+  }
+
+  if (url.pathname.endsWith('/version.json') || url.pathname === '/version.json') {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
     return;
   }
 
