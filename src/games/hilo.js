@@ -1,6 +1,7 @@
 import gsap from "gsap";
 
 import { sound } from "../sound";
+import { renderHistoryStrip } from "../ui/gameSymbols.js";
 import { formatLargeNumber } from "../utils";
 
 /**
@@ -22,12 +23,15 @@ export class HiloGame {
     this.currentMultiplier = 1;
     this.streakBet = 0;
     this.isStreakActive = false;
+    this.history = [];
   }
 
   init() {
     this.currentNumber = Math.floor(Math.random() * 8) + 2;
+    this.history = [];
     this.resetStreak();
     this.updateCardDisplay(this.currentNumber);
+    this._renderHistory();
     this._initIdleCardPulse();
   }
 
@@ -55,7 +59,11 @@ export class HiloGame {
   updateCardDisplay(num) {
     const card = document.getElementById("hilo-current-card");
     if (card) {
-      card.innerText = num;
+      const suits = ["♠", "♦", "♣", "♥"];
+      const suit = suits[(num + this.streak) % suits.length];
+      const tier = num <= 3 ? "low" : num >= 8 ? "high" : "mid";
+      card.dataset.tier = tier;
+      card.innerHTML = `<span class="hilo-corner top">${num}<small>${suit}</small></span><span class="hilo-card-center">${num}</span><span class="hilo-corner bottom" aria-hidden="true">${num}<small>${suit}</small></span>`;
     }
     this.updateStreakUI();
   }
@@ -65,16 +73,28 @@ export class HiloGame {
     const cashoutBtn = document.getElementById("btn-hilo-cashout");
     const highBtn = document.getElementById("btn-hilo-high");
     const lowBtn = document.getElementById("btn-hilo-low");
+    const highMultEl = document.getElementById("hilo-high-mult");
+    const lowMultEl = document.getElementById("hilo-low-mult");
+    const lowBar = document.getElementById("hilo-prob-low-bar");
+    const highBar = document.getElementById("hilo-prob-high-bar");
+    const lowLabel = document.getElementById("hilo-prob-low-label");
+    const highLabel = document.getElementById("hilo-prob-high-label");
+    const card = document.getElementById("hilo-current-card");
 
     const highMult = this.getMultiplier("H");
     const lowMult = this.getMultiplier("L");
+    const highPct = Math.round((this.getWinningCount("H") / 9) * 100);
+    const lowPct = Math.round((this.getWinningCount("L") / 9) * 100);
 
-    if (highBtn) {
-      highBtn.disabled = highMult <= 0;
-    }
-    if (lowBtn) {
-      lowBtn.disabled = lowMult <= 0;
-    }
+    if (highBtn) highBtn.disabled = highMult <= 0;
+    if (lowBtn) lowBtn.disabled = lowMult <= 0;
+    if (highMultEl) highMultEl.textContent = highMult > 0 ? `${highMult}×` : "—";
+    if (lowMultEl) lowMultEl.textContent = lowMult > 0 ? `${lowMult}×` : "—";
+    if (lowBar) lowBar.style.width = `${lowPct}%`;
+    if (highBar) highBar.style.width = `${highPct}%`;
+    if (lowLabel) lowLabel.textContent = `↓ ${lowPct}%`;
+    if (highLabel) highLabel.textContent = `${highPct}% ↑`;
+    if (card) card.dataset.streak = String(Math.min(5, this.streak));
 
     if (infoEl) {
       if (this.isStreakActive && this.streak > 0) {
@@ -100,6 +120,21 @@ export class HiloGame {
         cashoutBtn.disabled = true;
       }
     }
+
+    const flameFill = document.getElementById("hilo-streak-bar-fill");
+    if (flameFill) {
+      flameFill.style.width = `${Math.min(100, this.streak * 20)}%`;
+    }
+  }
+
+  _renderHistory() {
+    renderHistoryStrip(
+      "hilo-fan",
+      this.history.map((num) => ({
+        label: String(num),
+        variant: "is-card",
+      }))
+    );
   }
 
   /**
@@ -126,6 +161,9 @@ export class HiloGame {
 
   _finalizePlay(isWin, stepMultiplier, betAmount, originalNumber, nextNumber, onComplete) {
     this.isAnimating = false;
+    this.history.unshift(originalNumber);
+    if (this.history.length > 4) this.history.pop();
+    this._renderHistory();
     if (!this.isStreakActive) {
       this.streakBet = betAmount;
     }

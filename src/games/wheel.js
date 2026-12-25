@@ -45,16 +45,16 @@ export class WheelGame {
           const end = (i + 1) * step;
           const color =
             mult === 0
-              ? "rgba(255, 45, 85, 0.30)"
+              ? "rgba(190, 24, 68, 0.34)"
               : mult >= 5
-                ? "rgba(255, 215, 0, 0.42)"
+                ? "rgba(255, 215, 0, 0.38)"
                 : mult >= 2
-                  ? "rgba(188, 19, 254, 0.36)"
-                  : "rgba(0, 243, 255, 0.28)";
-          return `${color} ${start}deg ${end - 1.5}deg, rgba(255,255,255,0.24) ${end - 1.5}deg ${end}deg`;
+                  ? "rgba(168, 85, 247, 0.42)"
+                  : "rgba(0, 212, 255, 0.28)";
+          return `${color} ${start}deg ${end - 1.2}deg, rgba(0, 243, 255, 0.55) ${end - 1.2}deg ${end}deg`;
         })
         .join(", ");
-      spinnerEl.style.background = `conic-gradient(${stops})`;
+      spinnerEl.style.background = `radial-gradient(circle, rgba(5, 5, 16, 0.55) 0%, transparent 62%), conic-gradient(${stops})`;
     }
 
     labelsEl.innerHTML = segments
@@ -84,6 +84,8 @@ export class WheelGame {
 
     const spinner = document.getElementById("wheel-spinner");
     const wrapper = spinner?.closest(".wheel-wrapper");
+    const pointer = wrapper?.querySelector(".wheel-pointer");
+    wrapper?.classList.remove("is-win-flash");
     wrapper?.classList.add("is-spinning");
     if (spinner) {
       let lastSeg = -1;
@@ -98,6 +100,12 @@ export class WheelGame {
             if (seg !== lastSeg) {
               lastSeg = seg;
               sound.playWheelTick?.();
+              if (pointer) {
+                pointer.classList.remove("is-tick");
+                void pointer.offsetWidth;
+                pointer.classList.add("is-tick");
+                setTimeout(() => pointer.classList.remove("is-tick"), 75);
+              }
             }
           },
           onComplete: resolve,
@@ -109,8 +117,11 @@ export class WheelGame {
     this.isSpinning = false;
     const winAmount = Math.round(bet * multiplier);
     const isWin = winAmount > 0;
-    if (isWin) sound.playWheelWin?.();
-    else sound.playWheelLoss?.();
+    if (isWin) {
+      wrapper?.classList.add("is-win-flash");
+      setTimeout(() => wrapper?.classList.remove("is-win-flash"), 950);
+      sound.playWheelWin?.();
+    } else sound.playWheelLoss?.();
     const resultText = isWin
       ? `Kolo štěstí: ${multiplier}× (+${formatLargeNumber(winAmount)})`
       : `Kolo štěstí: 0× (Prohra)`;

@@ -14,6 +14,7 @@ import { AccountsManager } from "./ui/Accounts.js";
 import { DeleteConfirmDialog } from "./ui/DeleteConfirm.js";
 import { sound } from "./sound";
 import { formatLargeNumber } from "./utils.js";
+import { clearArcadeOverlays } from "./arcadeEffects.js";
 
 import {
   triggerWinConfetti as runTriggerWinConfetti,
@@ -46,6 +47,8 @@ export class GameUI {
 
   // Transitions between screens with a fade effect
   showScreen(screenId) {
+    this.cancelWinConfetti();
+    clearArcadeOverlays();
     const currentScreen =
       typeof document.querySelector === "function" ? document.querySelector(".screen.active") : null;
     if (currentScreen) {

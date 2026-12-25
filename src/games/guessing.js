@@ -2,6 +2,7 @@
 import gsap from "gsap";
 
 import { sound } from "../sound";
+import { getRoulettePillVariant, renderHistoryStrip } from "../ui/gameSymbols.js";
 
 export const ROULETTE_RED_NUMS = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
 
@@ -36,6 +37,7 @@ export function evaluateRouletteBet(selection, winningNum, numberMultiplier = 35
 export class GuessingGame {
   constructor() {
     this.isPlaying = false;
+    this.rouletteHistory = [];
   }
 
   // Generates number buttons in the grid
@@ -45,6 +47,16 @@ export class GuessingGame {
 
     gridContainer.innerHTML = "";
     gridContainer.classList.remove("grid-cols-5", "grid-cols-6", "guess-chrome-wheel");
+
+    const stripWrap = document.getElementById("roulette-strip-wrap");
+    const histEl = document.getElementById("roulette-history");
+    const isRoulette = min === 0 && max >= 35;
+    stripWrap?.classList.toggle("hidden", !isRoulette);
+    histEl?.classList.toggle("hidden", !isRoulette);
+    if (isRoulette) {
+      this._renderRouletteHistory();
+      this._populateRouletteStrip(0);
+    }
 
     if (min === 1 && max === 5) {
       gridContainer.classList.add("guess-chrome-wheel");
@@ -124,10 +136,19 @@ export class GuessingGame {
       }
     });
 
+    const chromeWheel = document.querySelector?.(".guess-chrome-wheel");
+    chromeWheel?.classList.add("is-charging");
+
+    const isRoulette = min === 0 && max >= 35;
+    if (isRoulette) {
+      this._spinRouletteStrip(winningNum);
+    }
+
     // Start rolling animation using GSAP for rich, smooth visuals
     const totalSteps = 22;
     const tl = gsap.timeline({
       onComplete: () => {
+        chromeWheel?.classList.remove("is-charging");
         // Final landing
         buttons.forEach((b) => b.classList.remove("winning"));
 
@@ -148,8 +169,13 @@ export class GuessingGame {
           }
         }
 
+        if (isRoulette) {
+          this.rouletteHistory.unshift(winningNum);
+          if (this.rouletteHistory.length > 6) this.rouletteHistory.pop();
+          this._renderRouletteHistory();
+        }
+
         // Pause for 1.5 seconds so player can clearly see the outcome
-        const isRoulette = min === 0 && max >= 35;
         gsap.delayedCall(1.5, () => {
           this.isPlaying = false;
           if (isWin) {
@@ -169,7 +195,6 @@ export class GuessingGame {
     });
 
     // Create a sequential glowing wave across the buttons that progressively slows down
-    const isRoulette = min === 0 && max >= 35;
     for (let step = 0; step < totalSteps; step++) {
       const targetBtn =
         step === totalSteps - 1
@@ -196,6 +221,51 @@ export class GuessingGame {
         },
       });
     }
+  }
+
+  _populateRouletteStrip(centerNum) {
+    const strip = document.getElementById("roulette-strip");
+    if (!strip) return;
+    const nums = [];
+    for (let i = -8; i <= 8; i++) {
+      nums.push((centerNum + i + 36) % 36);
+    }
+    strip.innerHTML = nums
+      .map((n) => `<span class="roulette-strip-cell ${getRoulettePillVariant(n, ROULETTE_RED_NUMS)}">${n}</span>`)
+      .join("");
+    gsap.set(strip, { x: 0 });
+  }
+
+  _spinRouletteStrip(winningNum) {
+    const strip = document.getElementById("roulette-strip");
+    const wrap = document.getElementById("roulette-strip-wrap");
+    if (!strip || !wrap) return;
+    const seq = [];
+    for (let i = 0; i < 36; i++) {
+      seq.push(Math.floor(Math.random() * 36));
+    }
+    const landingIdx = 26;
+    seq[landingIdx] = winningNum;
+    strip.innerHTML = seq
+      .map((n) => `<span class="roulette-strip-cell ${getRoulettePillVariant(n, ROULETTE_RED_NUMS)}">${n}</span>`)
+      .join("");
+    const cellW = 36;
+    const centerOffset = wrap.clientWidth / 2 - cellW / 2;
+    gsap.fromTo(
+      strip,
+      { x: 0 },
+      { x: centerOffset - landingIdx * cellW, duration: 3.1, ease: "power3.out" }
+    );
+  }
+
+  _renderRouletteHistory() {
+    renderHistoryStrip(
+      "roulette-history",
+      this.rouletteHistory.map((n) => ({
+        label: String(n),
+        variant: getRoulettePillVariant(n, ROULETTE_RED_NUMS),
+      }))
+    );
   }
 
   playAsync(selectedNum, min, max, betAmount, multiplier) {

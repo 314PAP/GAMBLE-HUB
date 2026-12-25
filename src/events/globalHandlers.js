@@ -1,3 +1,4 @@
+import { initContainerBorderGlow } from "../animations/ui.js";
 import { sound } from "../sound.js";
 import { BetSlider } from "../ui/BetSlider.js";
 import { GAME_CONFIG, DISPLAY_STATES } from "../games.js";
@@ -48,6 +49,11 @@ export class GlobalEventHandlers {
 
     window.navratDoHubu = () => {
       this.gm.stopAutoPlay();
+      const cabinet = document.querySelector?.("main.container");
+      if (cabinet) {
+        delete cabinet.dataset.activeGame;
+        initContainerBorderGlow(cabinet);
+      }
       const balance = this.db.getPlayerBalance(this.gm.currentPlayer);
       this.ui.updateMiniProfile(this.gm.currentPlayer, balance);
       this.ui.updateDailyBonusButton(this.gm.currentPlayer);

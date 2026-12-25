@@ -241,45 +241,65 @@ export class BlackjackGame {
   }
 
   render() {
+    const renderCard = (card, isHidden = false) => {
+      if (isHidden) {
+        return '<div class="bj-card bj-card-hidden" aria-label="Skrytá karta"><span class="bj-card-back-emblem" aria-hidden="true">✦</span></div>';
+      }
+      const isRed = card.suit === "♥" || card.suit === "♦";
+      return `<div class="bj-card ${isRed ? "bj-card-red" : ""}" aria-label="${card.rank}${card.suit}"><span class="bj-corner top">${card.rank}<small>${card.suit}</small></span><span class="bj-suit-center" aria-hidden="true">${card.suit}</span><span class="bj-corner bottom" aria-hidden="true">${card.rank}<small>${card.suit}</small></span></div>`;
+    };
+
     const dealerEl = document.getElementById("bj-dealer-hand");
     const playerEl = document.getElementById("bj-player-hand");
     const dealerScoreEl = document.getElementById("bj-dealer-score");
     const playerScoreEl = document.getElementById("bj-player-score");
     const statusEl = document.getElementById("bj-status-info");
+    const chipEl = document.getElementById("bj-bet-chip");
 
     if (dealerEl) {
+      dealerEl.classList.toggle("is-fanned", this.dealerHand.length >= 4);
       dealerEl.innerHTML = this.dealerHand
-        .map((c, idx) => {
-          if (idx === 1 && this.hideDealerHole) {
-            return '<div class="bj-card bj-card-hidden">?</div>';
-          }
-          const isRed = c.suit === "♥" || c.suit === "♦";
-          return `<div class="bj-card ${isRed ? "bj-card-red" : ""}">${c.rank}${c.suit}</div>`;
-        })
+        .map((c, idx) => renderCard(c, idx === 1 && this.hideDealerHole))
         .join("");
     }
 
     if (playerEl) {
-      playerEl.innerHTML = this.playerHand
-        .map((c) => {
-          const isRed = c.suit === "♥" || c.suit === "♦";
-          return `<div class="bj-card ${isRed ? "bj-card-red" : ""}">${c.rank}${c.suit}</div>`;
-        })
-        .join("");
+      playerEl.classList.toggle("is-fanned", this.playerHand.length >= 4);
+      playerEl.innerHTML = this.playerHand.map((c) => renderCard(c, false)).join("");
+    }
+
+    if (chipEl) {
+      if (this.bet > 0) {
+        chipEl.textContent = formatNumber(this.bet);
+        chipEl.classList.remove("hidden");
+      } else {
+        chipEl.classList.add("hidden");
+      }
+    }
+
+    const deckShoeEl = document.getElementById("bj-deck-shoe");
+    if (deckShoeEl) {
+      deckShoeEl.textContent = String(this.deck.length || 52);
     }
 
     if (dealerScoreEl) {
+      const dScore = this.dealerHand.length === 0 ? 0 : handValue(this.dealerHand);
       if (this.dealerHand.length === 0) {
         dealerScoreEl.textContent = "0";
       } else if (this.hideDealerHole) {
         dealerScoreEl.textContent = `${handValue([this.dealerHand[0]])} + ?`;
       } else {
-        dealerScoreEl.textContent = String(handValue(this.dealerHand));
+        dealerScoreEl.textContent = String(dScore);
       }
+      dealerScoreEl.classList.toggle("is-21", !this.hideDealerHole && dScore === 21);
+      dealerScoreEl.classList.toggle("is-bust", !this.hideDealerHole && dScore > 21);
     }
 
     if (playerScoreEl) {
-      playerScoreEl.textContent = String(handValue(this.playerHand));
+      const pScore = handValue(this.playerHand);
+      playerScoreEl.textContent = String(pScore);
+      playerScoreEl.classList.toggle("is-21", pScore === 21);
+      playerScoreEl.classList.toggle("is-bust", pScore > 21);
     }
 
     if (statusEl) {

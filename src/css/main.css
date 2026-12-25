@@ -30,13 +30,15 @@
   @import "./_wheel.css";
   @import "./_header-menu.css";
   @import "./_arcade-ui.css";
+  @import "./_game-fx.css";
+  @import "./_game-fx-cards.css";
 }
 
-/* Landscape phone optimization (e.g. 844x390, 667x375):
+/* Landscape phone optimization (e.g. Samsung S24 Ultra 915x412, 844x390, 667x375):
    widen frame and split game stage (left) from header/bet/footer (right) */
 @media (max-height: 500px) and (orientation: landscape) {
   main.container {
-    max-width: min(98vw, 900px);
+    max-width: min(98vw, 960px);
     padding: 4px 8px;
   }
 
@@ -72,6 +74,13 @@
     min-height: 0;
     height: 100%;
     padding: 0;
+    overflow: hidden;
+  }
+
+  #screen-game #crash-status-info {
+    max-width: 100%;
+    font-size: 0.68rem;
+    line-height: 1.25;
   }
 
   #screen-game > #bet-area {
@@ -111,8 +120,9 @@
   #screen-hub nav {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 5px;
+    gap: 6px;
     align-content: center;
+    margin: auto 0;
   }
 
   #screen-hub nav .col-span-2 {
@@ -120,8 +130,8 @@
   }
 
   #screen-hub nav .btn {
-    padding: 8px 6px;
-    font-size: 0.7rem;
+    padding: clamp(7px, 2.2vh, 12px) 6px;
+    font-size: 0.72rem;
     min-height: 0;
     max-height: none;
   }

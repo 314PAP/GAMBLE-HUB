@@ -1,0 +1,295 @@
+/* ==========================================================
+   Roulette, Guessing, Card, 3D Dice & Mines FX (no !important)
+   ========================================================== */
+
+/* 6. Roulette spinning ribbon strip & Hádanka 1-5 charging arc */
+.roulette-strip-wrap {
+  position: relative;
+  width: min(96cqw, 340px);
+  height: clamp(22px, 8.5cqh, 30px);
+  margin-bottom: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 59, 92, 0.55);
+  background: rgba(8, 10, 22, 0.92);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.85), 0 0 10px rgba(255, 59, 92, 0.18);
+  flex-shrink: 0;
+}
+
+.roulette-strip-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: #ffd700;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 1);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.roulette-strip {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  will-change: transform;
+}
+
+.roulette-strip-cell {
+  flex: 0 0 36px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Orbitron", monospace;
+  font-size: 11px;
+  font-weight: 800;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.roulette-strip-cell.is-red { background: rgba(155, 24, 46, 0.72); color: #ffd4dc; }
+.roulette-strip-cell.is-black { background: rgba(24, 18, 42, 0.9); color: #d8b4fe; }
+.roulette-strip-cell.is-green { background: rgba(12, 102, 42, 0.85); color: #a7f3d0; }
+
+.guess-chrome-wheel.is-charging::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: #00f3ff;
+  border-right-color: #ffd700;
+  pointer-events: none;
+  animation: guessChargeSpin 0.65s linear infinite;
+}
+
+@keyframes guessChargeSpin {
+  to { transform: rotate(360deg); }
+}
+
+.guess-chrome-wheel .btn-num.winning {
+  transform: scale(1.06);
+}
+
+.guess-chrome-wheel .chrome-center.winning {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* 7. Blackjack deck shoe & score pill states */
+.bj-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bj-deck-shoe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-family: "Orbitron", monospace;
+  font-size: clamp(9px, 2.4cqw, 11px);
+  font-weight: 800;
+  color: #cffafe;
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.78), rgba(15, 23, 42, 0.96));
+  border: 1px solid rgba(0, 240, 255, 0.6);
+  box-shadow: 2px 2px 0 rgba(15, 23, 42, 0.9), 0 3px 10px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.bj-card {
+  animation-duration: 0.2s;
+}
+
+.bj-score.is-21 {
+  color: #1a1025;
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  border-color: #fff3b0;
+  box-shadow: 0 0 14px rgba(255, 215, 0, 0.85);
+}
+
+.bj-score.is-bust {
+  color: #fff;
+  background: rgba(225, 29, 72, 0.85);
+  border-color: #fda4af;
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.75);
+  animation: crashImpactShake 0.35s ease-out;
+}
+
+/* 8. Hi-Low card fan & escalating streak flame bar */
+.hilo-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 3cqw, 16px);
+  max-height: 82cqh;
+  width: 100%;
+}
+
+.hilo-fan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 30px;
+}
+
+.hilo-fan:empty {
+  display: none;
+}
+
+.hilo-streak-bar {
+  width: min(82%, 220px);
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.hilo-streak-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff9f1c, #ffd700, #ff2a7a);
+  box-shadow: 0 0 10px rgba(255, 160, 0, 0.8);
+  transition: width 0.25s ease;
+}
+
+/* 9. Bold Floating Neon-Glass 3D Isometric Dice Cube */
+.dice-stage-3d {
+  --dice-size: clamp(76px, 50cqi, 128px);
+  --dice-half: calc(var(--dice-size) / 2);
+  width: var(--dice-size);
+  height: var(--dice-size);
+  perspective: 540px;
+  position: relative;
+  z-index: 2;
+  animation: diceFloatIdle 3.2s ease-in-out infinite;
+}
+
+@keyframes diceFloatIdle {
+  0%, 100% { transform: translateY(-4px); }
+  50% { transform: translateY(5px); }
+}
+
+.dice-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dice-cube.is-rolling {
+  transition: none;
+  animation: diceRollSpin 0.85s cubic-bezier(0.25, 0.7, 0.35, 1) infinite;
+}
+
+@keyframes diceRollSpin {
+  0% { transform: rotateX(-18deg) rotateY(24deg) rotateZ(0deg); }
+  50% { transform: rotateX(342deg) rotateY(204deg) rotateZ(90deg); }
+  100% { transform: rotateX(702deg) rotateY(384deg) rotateZ(0deg); }
+}
+
+.dice-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 15%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  align-items: center;
+  justify-items: center;
+  padding: 15%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.14), transparent 58%),
+    linear-gradient(145deg, rgba(38, 22, 74, 0.82), rgba(10, 12, 28, 0.9));
+  border: 2px solid rgba(255, 159, 28, 0.92);
+  box-shadow:
+    inset 0 0 18px rgba(255, 159, 28, 0.28),
+    inset 0 0 2px rgba(255, 255, 255, 0.45),
+    0 0 14px rgba(255, 140, 0, 0.42);
+  backface-visibility: visible;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dice-face-1 { transform: translateZ(var(--dice-half)); }
+.dice-face-2 { transform: rotateY(90deg) translateZ(var(--dice-half)); border-color: rgba(0, 243, 255, 0.85); box-shadow: inset 0 0 18px rgba(0, 243, 255, 0.22), 0 0 14px rgba(0, 243, 255, 0.35); }
+.dice-face-3 { transform: rotateX(90deg) translateZ(var(--dice-half)); border-color: rgba(232, 121, 249, 0.85); box-shadow: inset 0 0 18px rgba(232, 121, 249, 0.24), 0 0 14px rgba(232, 121, 249, 0.35); }
+.dice-face-4 { transform: rotateX(-90deg) translateZ(var(--dice-half)); border-color: rgba(255, 159, 28, 0.85); }
+.dice-face-5 { transform: rotateY(-90deg) translateZ(var(--dice-half)); border-color: rgba(0, 243, 255, 0.85); box-shadow: inset 0 0 18px rgba(0, 243, 255, 0.22), 0 0 14px rgba(0, 243, 255, 0.35); }
+.dice-face-6 { transform: rotateY(180deg) translateZ(var(--dice-half)); }
+
+.dice-pip {
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+}
+
+.dice-pip.is-on {
+  background: radial-gradient(circle at 35% 30%, #ffffff, #ffd700 52%, #ff7b00 100%);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.95), 0 0 18px rgba(255, 140, 0, 0.65);
+}
+
+.dice-shadow {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  width: 58%;
+  height: 11%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 140, 0, 0.42), rgba(188, 19, 254, 0.2) 48%, transparent 74%);
+  filter: blur(4px);
+  pointer-events: none;
+  transition: background 0.25s ease;
+}
+
+/* 10. Mines: sonar reveal ripple & ghost mines on round end */
+.mines-tile-safe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid rgba(57, 255, 20, 0.8);
+  animation: mineSonar 0.55s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes mineSonar {
+  from { transform: scale(0.7); opacity: 0.95; }
+  to { transform: scale(1.35); opacity: 0; }
+}
+
+.mines-tile-mine-ghost {
+  background: rgba(255, 64, 96, 0.1);
+  border-color: rgba(255, 64, 96, 0.35);
+  opacity: 0.62;
+}
+
+/* Respect user motion preferences across all FX */
+@media (prefers-reduced-motion: reduce) {
+  .slot-marquee,
+  .slot-reel.is-anticipation,
+  .slot-cell.win-active .slot-cell-svg,
+  .crash-display,
+  .guess-chrome-wheel.is-charging::before,
+  .dice-stage-3d,
+  .dice-cube.is-rolling,
+  .wheel-wrapper::before,
+  .bj-card-back-emblem,
+  .mines-tile-safe::before,
+  #screen-game > .game-container:not(.hidden) {
+    animation: none;
+  }
+  .dice-cube,
+  .roulette-strip,
+  .wheel-pointer.is-tick {
+    transition: none;
+  }
+}

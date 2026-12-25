@@ -3,6 +3,7 @@ import confetti from "canvas-confetti";
 import DOMPurify from "dompurify";
 
 import { formatLargeNumber } from "../utils.js";
+import { prefersReducedMotion, trackArcadeOverlay } from "../arcadeEffects.js";
 
 /**
  * Trigger win confetti (normal burst or jackpot explosion).
@@ -138,7 +139,7 @@ export function animateWinResult(
 
   // Spawn floating arcade coin & sparkle particles around the win banner
   const parent = resBox.parentElement;
-  if (parent) {
+  if (parent && !prefersReducedMotion()) {
     const icons = isJackpot
       ? ["🪙", "✨", "💎", "🔥", "⭐", "💰", "🌟", "✨", "💎", "🪙"]
       : ["🪙", "✨", "💎", "🪙", "⭐"];
@@ -151,6 +152,8 @@ export function animateWinResult(
       document.body.appendChild(p);
       const dx = (i - half) * (isJackpot ? 34 : 36) + (Math.random() * 26 - 13);
       const dy = -(isJackpot ? 95 : 70) - Math.random() * (isJackpot ? 75 : 50);
+      const dur = (isJackpot ? 1.1 : 0.9) + Math.random() * 0.3;
+      trackArcadeOverlay(p, Math.round(dur * 1000) + 450);
       gsap.fromTo(
         p,
         { x: 0, y: 0, scale: 0.5, opacity: 1 },
@@ -159,7 +162,7 @@ export function animateWinResult(
           y: dy,
           scale: isJackpot ? 1.4 : 1.25,
           opacity: 0,
-          duration: (isJackpot ? 1.1 : 0.9) + Math.random() * 0.3,
+          duration: dur,
           ease: "power2.out",
           onComplete: () => p.remove(),
         },

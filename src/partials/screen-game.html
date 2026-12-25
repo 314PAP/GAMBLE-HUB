@@ -131,6 +131,7 @@
               role="region"
               aria-label="Automat"
             >
+              <div class="slot-marquee" aria-hidden="true"></div>
               <div
                 class="slot-grid flex gap-1.5 h-full w-full rounded-xl relative z-[1] overflow-hidden p-1"
               >
@@ -143,6 +144,13 @@
                 <div class="slot-reel flex-1 h-full rounded-lg overflow-hidden relative">
                   <div class="slot-reel-container flex flex-col w-full" id="reel-container-2"></div>
                 </div>
+                <svg
+                  id="slot-payline-svg"
+                  class="slot-payline-svg"
+                  viewBox="0 0 300 300"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                ></svg>
               </div>
             </div>
             <div
@@ -179,15 +187,33 @@
         <article id="hilo-area" class="game-container hidden" aria-labelledby="hilo-title">
           <h3 id="hilo-title" class="sr-only">HI-LOW</h3>
           <div
-            class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center p-1"
+            class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center gap-1.5 p-1"
             role="region"
             aria-label="HI-LOW hra"
           >
-            <div
-              id="hilo-current-card"
-              class="hilo-card-face flex items-center justify-center select-none"
-            >
-              5
+            <div class="hilo-odds-bar" aria-label="Pravděpodobnost další karty">
+              <div class="hilo-odds-labels">
+                <span id="hilo-prob-low-label" class="text-neon-pink">↓ 44%</span>
+                <span id="hilo-prob-high-label" class="text-neon-cyan">56% ↑</span>
+              </div>
+              <div class="hilo-odds-track" aria-hidden="true">
+                <div id="hilo-prob-low-bar" class="hilo-odds-fill is-low"></div>
+                <div id="hilo-prob-high-bar" class="hilo-odds-fill is-high"></div>
+              </div>
+            </div>
+            <div class="hilo-stage">
+              <div id="hilo-fan" class="hilo-fan" aria-label="Předchozí karty"></div>
+              <div
+                id="hilo-current-card"
+                class="hilo-card-face select-none"
+                data-tier="mid"
+                data-streak="0"
+              >
+                5
+              </div>
+            </div>
+            <div class="hilo-streak-bar" aria-hidden="true">
+              <div id="hilo-streak-bar-fill" class="hilo-streak-bar-fill"></div>
             </div>
             <div
               id="game-result-hilo"
@@ -209,8 +235,9 @@
               role="region"
               aria-label="Ovládání HI-LOW"
             >
-              <button class="btn btn-primary flex-1" id="btn-hilo-high" onclick="hrajHiLo('H')">
-                <span class="icon-node" aria-hidden="true"></span> VYŠŠÍ
+              <button class="btn btn-primary flex-1 hilo-action-btn" id="btn-hilo-high" onclick="hrajHiLo('H')">
+                <span>▲ VYŠŠÍ</span>
+                <span id="hilo-high-mult" class="hilo-btn-mult">1.71×</span>
               </button>
               <button
                 class="btn btn-gold flex-1 hidden"
@@ -219,8 +246,9 @@
               >
                 VYBRAT
               </button>
-              <button class="btn btn-danger flex-1" id="btn-hilo-low" onclick="hrajHiLo('L')">
-                <span class="icon-node" aria-hidden="true"></span> NIŽŠÍ
+              <button class="btn btn-danger flex-1 hilo-action-btn" id="btn-hilo-low" onclick="hrajHiLo('L')">
+                <span>▼ NIŽŠÍ</span>
+                <span id="hilo-low-mult" class="hilo-btn-mult">2.14×</span>
               </button>
             </div>
           </div>
@@ -305,7 +333,15 @@
         <article id="crash-area" class="game-container hidden" aria-labelledby="crash-title">
           <h3 id="crash-title" class="sr-only">Crash</h3>
           <div class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center p-1">
+            <div id="crash-history" class="history-strip mb-1" aria-label="Poslední násobitele"></div>
             <div class="crash-display">
+              <div class="crash-graph-wrap" aria-hidden="true">
+                <svg class="crash-graph-svg" viewBox="0 0 300 100" preserveAspectRatio="none">
+                  <path id="crash-graph-area" class="crash-graph-area" d="M 8 92 L 8 92 Z" />
+                  <path id="crash-graph-line" class="crash-graph-line" d="M 8 92 L 8 92" />
+                  <circle id="crash-graph-tip" class="crash-graph-tip" cx="8" cy="92" r="4.5" />
+                </svg>
+              </div>
               <div id="crash-multiplier" class="crash-multiplier" aria-live="polite">1.00×</div>
               <div class="crash-bar-track">
                 <div id="crash-bar-fill" class="crash-bar-fill"></div>
@@ -353,9 +389,15 @@
               <div class="bj-hand-section">
                 <div class="bj-hand-header">
                   <span>Krupiér</span>
-                  <span id="bj-dealer-score" class="bj-score">0</span>
+                  <span class="bj-header-right">
+                    <span id="bj-dealer-score" class="bj-score">0</span>
+                    <span id="bj-deck-shoe" class="bj-deck-shoe" aria-label="Zbývající karty v balíčku">52</span>
+                  </span>
                 </div>
                 <div id="bj-dealer-hand" class="bj-hand" aria-label="Karty krupiéra"></div>
+              </div>
+              <div class="bj-center-line" aria-hidden="true">
+                <span id="bj-bet-chip" class="bj-bet-chip hidden"></span>
               </div>
               <div class="bj-hand-section">
                 <div class="bj-hand-header">
@@ -401,6 +443,7 @@
           <h3 id="wheel-title" class="sr-only">Kolo štěstí</h3>
           <div class="game-main flex flex-col flex-1 min-h-0 overflow-hidden items-center justify-center">
             <div class="wheel-wrapper">
+              <div class="wheel-win-ring" aria-hidden="true"></div>
               <div class="wheel-pointer" aria-hidden="true"></div>
               <div id="wheel-spinner" class="wheel-spinner">
                 <div id="wheel-labels" class="wheel-labels"></div>
@@ -437,6 +480,11 @@
             role="region"
             aria-label="Ruleta výřez"
           >
+            <div id="roulette-history" class="history-strip hidden mb-0.5" aria-label="Poslední čísla rulety"></div>
+            <div id="roulette-strip-wrap" class="roulette-strip-wrap hidden" aria-hidden="true">
+              <div class="roulette-strip-marker"></div>
+              <div id="roulette-strip" class="roulette-strip"></div>
+            </div>
             <div
               class="roulette-frame flex items-center justify-center p-1.5"
               role="group"
@@ -535,13 +583,17 @@
           >
             <div
               id="dice-frame"
-              class="dice-frame flex items-center justify-center relative backdrop-blur-md overflow-hidden select-none"
+              class="dice-frame flex items-center justify-center relative select-none"
               role="region"
               aria-label="Zobrazení kostky"
             >
+              <div class="dice-stage-3d" aria-hidden="true">
+                <div id="dice-cube" class="dice-cube"></div>
+              </div>
+              <div class="dice-shadow" aria-hidden="true"></div>
               <span
                 id="dice-display"
-                class="dice-display"
+                class="dice-display sr-only"
                 aria-live="polite"
                 aria-atomic="true"
                 >?</span

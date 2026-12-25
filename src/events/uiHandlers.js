@@ -30,14 +30,16 @@ export function registerUiHandlers(db, ui, gm) {
     ui.seradHistorii(columnName);
   };
 
+  const HEADER_MENUS = {
+    "login-header-menu": "login-menu-toggle",
+    "hub-header-menu": "hub-menu-toggle",
+    "game-header-menu": "game-menu-toggle",
+  };
+
   window.closeHeaderMenus = () => {
-    ["hub-header-menu", "game-header-menu"].forEach((id) => {
-      const menu = document.getElementById(id);
-      if (menu) menu.classList.remove("open");
-    });
-    ["hub-menu-toggle", "game-menu-toggle"].forEach((id) => {
-      const btn = document.getElementById(id);
-      if (btn) btn.setAttribute("aria-expanded", "false");
+    Object.entries(HEADER_MENUS).forEach(([menuId, toggleId]) => {
+      document.getElementById(menuId)?.classList.remove("open");
+      document.getElementById(toggleId)?.setAttribute("aria-expanded", "false");
     });
   };
 
@@ -48,8 +50,10 @@ export function registerUiHandlers(db, ui, gm) {
     window.closeHeaderMenus();
     if (willOpen) {
       targetMenu.classList.add("open");
-      const toggleId = menuId === "hub-header-menu" ? "hub-menu-toggle" : "game-menu-toggle";
-      document.getElementById(toggleId)?.setAttribute("aria-expanded", "true");
+      const toggleId = HEADER_MENUS[menuId];
+      if (toggleId) {
+        document.getElementById(toggleId)?.setAttribute("aria-expanded", "true");
+      }
     }
   };
 

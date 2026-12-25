@@ -213,8 +213,10 @@ main.container.cabinet-loss-pulse {
 }
 
 /* 3. Hot Streak neon aura around player balance */
-.hot-streak-active {
-  border-color: var(--neon-gold) !important;
+.hot-streak-active,
+.score-display.hot-streak-active,
+.game-balance-text .hot-streak-active {
+  border-color: var(--neon-gold);
   box-shadow:
     0 0 12px rgba(255, 215, 0, 0.75),
     0 0 28px rgba(255, 107, 0, 0.55);

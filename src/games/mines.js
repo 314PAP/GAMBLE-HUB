@@ -199,7 +199,12 @@ export class MinesGame {
         cls += " mines-tile-safe";
         content = "💎";
       } else if (revealAll && isMine) {
-        cls += i === explodedIndex ? " mines-tile-exploded" : " mines-tile-mine";
+        cls +=
+          i === explodedIndex
+            ? " mines-tile-exploded"
+            : explodedIndex === -1
+              ? " mines-tile-mine-ghost"
+              : " mines-tile-mine";
         content = "💣";
       } else if (revealAll) {
         cls += " mines-tile-dim";

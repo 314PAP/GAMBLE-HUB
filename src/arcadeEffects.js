@@ -1,5 +1,62 @@
 import gsap from "gsap";
 
+const FX_ATTR = "data-arcade-fx";
+const pendingCleanupTimers = new Set();
+
+/**
+ * Returns true when the user prefers reduced motion.
+ */
+export function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+/**
+ * Tag a transient fixed FX overlay and schedule guaranteed DOM removal as a fallback
+ * in case a GSAP tween is interrupted, throttled, or fails to fire onComplete.
+ * @param {HTMLElement} el
+ * @param {number} maxMs
+ */
+export function trackArcadeOverlay(el, maxMs = 2500) {
+  if (!el) return;
+  el.setAttribute?.(FX_ATTR, "1");
+  const timer = setTimeout(() => {
+    pendingCleanupTimers.delete(timer);
+    try {
+      gsap.killTweensOf?.(el);
+    } catch {
+      // Ignore GSAP cleanup errors in minimal DOM environments
+    }
+    el.remove?.();
+  }, maxMs);
+  pendingCleanupTimers.add(timer);
+}
+
+/**
+ * Immediately kill and remove all active transient FX overlays from the DOM.
+ * Safe to call on screen transitions so particles never leak into Hub or other games.
+ */
+export function clearArcadeOverlays() {
+  for (const timer of pendingCleanupTimers) {
+    clearTimeout(timer);
+  }
+  pendingCleanupTimers.clear();
+
+  if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
+  const overlays = document.querySelectorAll(`[${FX_ATTR}="1"]`);
+  overlays.forEach((el) => {
+    try {
+      gsap.killTweensOf?.(el);
+    } catch {
+      // Ignore GSAP cleanup errors
+    }
+    el.remove?.();
+  });
+}
+
 /**
  * Spawn a floating arcade text banner (e.g. "+500 🪙", "JACKPOT!").
  * @param {string} text
@@ -9,7 +66,7 @@ import gsap from "gsap";
  * @param {string} [options.fontSize]
  */
 export function spawnFloatingText(text, options = {}) {
-  if (typeof document === "undefined" || !document.body) return;
+  if (typeof document === "undefined" || !document.body || prefersReducedMotion()) return;
 
   const {
     color = "var(--neon-gold)",
@@ -35,6 +92,7 @@ export function spawnFloatingText(text, options = {}) {
     white-space: nowrap;
   `;
   document.body.appendChild(el);
+  trackArcadeOverlay(el, 1800);
 
   gsap.fromTo(
     el,
@@ -66,7 +124,7 @@ export function spawnFloatingText(text, options = {}) {
  * @param {number} [duration]
  */
 export function triggerScreenFlash(color = "rgba(255, 215, 0, 0.35)", duration = 0.45) {
-  if (typeof document === "undefined" || !document.body) return;
+  if (typeof document === "undefined" || !document.body || prefersReducedMotion()) return;
 
   const overlay = document.createElement("div");
   overlay.setAttribute("aria-hidden", "true");
@@ -80,6 +138,7 @@ export function triggerScreenFlash(color = "rgba(255, 215, 0, 0.35)", duration =
     opacity: 0;
   `;
   document.body.appendChild(overlay);
+  trackArcadeOverlay(overlay, Math.max(900, Math.round(duration * 1000) + 450));
 
   gsap.to(overlay, {
     opacity: 1,
@@ -102,7 +161,7 @@ export function triggerScreenFlash(color = "rgba(255, 215, 0, 0.35)", duration =
  * @param {number} [duration]
  */
 export function triggerCameraShake(intensity = 8, duration = 0.4) {
-  if (typeof document === "undefined") return;
+  if (typeof document === "undefined" || prefersReducedMotion()) return;
   const target = document.getElementById("screen-game") || document.body;
   if (!target) return;
 
@@ -129,7 +188,7 @@ export function triggerCameraShake(intensity = 8, duration = 0.4) {
  * @param {number} [count]
  */
 export function spawnCoinShower(count = 22) {
-  if (typeof document === "undefined" || !document.body) return;
+  if (typeof document === "undefined" || !document.body || prefersReducedMotion()) return;
 
   const icons = ["🪙", "💰", "✨", "💎", "⭐"];
   for (let i = 0; i < count; i++) {
@@ -149,13 +208,17 @@ export function spawnCoinShower(count = 22) {
 
     const driftX = (Math.random() - 0.5) * 140;
     const fallY = (typeof window !== "undefined" ? window.innerHeight : 800) + 80;
+    const dur = 1.4 + Math.random() * 1.1;
+    const delay = Math.random() * 0.45;
+    trackArcadeOverlay(p, Math.round((dur + delay) * 1000) + 450);
+
     gsap.to(p, {
       x: driftX,
       y: fallY,
       rotation: (Math.random() - 0.5) * 720,
       opacity: 0.9,
-      duration: 1.4 + Math.random() * 1.1,
-      delay: Math.random() * 0.45,
+      duration: dur,
+      delay,
       ease: "power1.in",
       onComplete: () => p.remove(),
     });
@@ -167,7 +230,7 @@ export function spawnCoinShower(count = 22) {
  * @param {HTMLElement|null} element
  */
 export function animateBetChip(element) {
-  if (!element) return;
+  if (!element || prefersReducedMotion()) return;
   gsap.fromTo(
     element,
     { scale: 0.9 },
@@ -186,7 +249,7 @@ export function spawnShockwaveRing(
   maxScale = 9,
   duration = 0.65,
 ) {
-  if (typeof document === "undefined" || !document.body) return;
+  if (typeof document === "undefined" || !document.body || prefersReducedMotion()) return;
 
   const ring = document.createElement("div");
   ring.className = "arcade-shockwave";
@@ -194,6 +257,7 @@ export function spawnShockwaveRing(
   ring.style.borderColor = color;
   ring.style.boxShadow = `0 0 28px ${color}, inset 0 0 20px ${color}`;
   document.body.appendChild(ring);
+  trackArcadeOverlay(ring, Math.max(900, Math.round(duration * 1000) + 400));
 
   gsap.fromTo(
     ring,

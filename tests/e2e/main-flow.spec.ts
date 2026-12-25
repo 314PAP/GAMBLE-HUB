@@ -48,7 +48,8 @@ test.describe('GAMBLE HUB - Main Flow', () => {
   test('should have accessible sound toggle', async ({ page }) => {
     await page.waitForSelector('#screen-login.active', { timeout: 5000 });
     
-    // Check login sound toggle is visible and accessible
+    // Open login dropdown menu and verify sound toggle is visible and accessible
+    await page.click('#login-menu-toggle');
     const soundToggle = page.locator('#login-sound-toggle');
     await expect(soundToggle).toBeVisible();
     await expect(soundToggle).toHaveAttribute('aria-label', 'Přepnout zvuk');

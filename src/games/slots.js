@@ -1,6 +1,7 @@
 import gsap from "gsap";
 
 import { sound } from "../sound";
+import { getSlotPaylineCoords, getSlotSymbolSvg } from "../ui/gameSymbols.js";
 import { formatLargeNumber } from "../utils.js";
 
 const symbolClasses = {
@@ -45,7 +46,8 @@ export class SlotMachineGame {
       items.forEach((sym) => {
         const cell = document.createElement("div");
         cell.className = `slot-cell ${symbolClasses[sym] || "sym-default"}`;
-        cell.innerText = sym;
+        cell.dataset.symbol = sym;
+        cell.innerHTML = getSlotSymbolSvg(sym);
         container.appendChild(cell);
       });
     }
@@ -71,8 +73,24 @@ export class SlotMachineGame {
 
     let completedReels = 0;
 
+    const machineEl = document.querySelector?.(".slot-machine");
+    const paylineSvg = document.getElementById("slot-payline-svg");
+    machineEl?.classList.remove("is-winning");
+    machineEl?.classList.add("is-spinning");
+    if (paylineSvg) paylineSvg.innerHTML = "";
+
     document.querySelectorAll(".slot-cell").forEach((cell) => {
       cell.classList.remove("win-active");
+    });
+    document.querySelectorAll(".slot-reel").forEach((reel) => {
+      reel.classList.remove("is-anticipation");
+    });
+
+    // Anticipation: detect if reels 0 and 1 already share a matching symbol on any line
+    const hasAnticipation = this.winningLines.some((line) => {
+      const a = line.find((idx) => idx % 3 === 0);
+      const b = line.find((idx) => idx % 3 === 1);
+      return a !== undefined && b !== undefined && finalMatrix[a] === finalMatrix[b];
     });
 
     for (let r = 0; r < 3; r++) {
@@ -91,7 +109,8 @@ export class SlotMachineGame {
       ];
       const finalReelSymbols = [finalMatrix[r], finalMatrix[r + 3], finalMatrix[r + 6]];
 
-      const numIntermediates = 15 + r * 5;
+      const isAnticipatedReel = r === 2 && hasAnticipation;
+      const numIntermediates = 15 + r * 5 + (isAnticipatedReel ? 10 : 0);
       const spinSymbols = [...currentReelSymbols];
 
       for (let i = 0; i < numIntermediates; i++) {
@@ -104,9 +123,10 @@ export class SlotMachineGame {
       spinSymbols.forEach((sym) => {
         const cell = document.createElement("div");
         cell.className = `slot-cell ${symbolClasses[sym] || "sym-default"}`;
+        cell.dataset.symbol = sym;
         cell.style.height = `${singleCellHeight}px`;
         cell.style.flex = `0 0 ${singleCellHeight}px`;
-        cell.innerText = sym;
+        cell.innerHTML = getSlotSymbolSvg(sym);
         container.appendChild(cell);
       });
 
@@ -117,7 +137,7 @@ export class SlotMachineGame {
 
       gsap.to(container, {
         y: targetY,
-        duration: 1.5 + r * 0.4,
+        duration: 1.5 + r * 0.4 + (isAnticipatedReel ? 0.65 : 0),
         ease: "power2.inOut",
         onUpdate: function () {
           const progress = this.progress();
@@ -128,10 +148,16 @@ export class SlotMachineGame {
         },
         onComplete: () => {
           gsap.set(reelParent, { filter: "none" });
+          reelParent?.classList.remove("is-anticipation");
           sound.playSlotReelStop();
+
+          if (r === 1 && hasAnticipation) {
+            document.getElementById("reel-container-2")?.parentElement?.classList.add("is-anticipation");
+          }
 
           completedReels++;
           if (completedReels === 3) {
+            machineEl?.classList.remove("is-spinning");
             this.currentMatrix = finalMatrix;
             this.renderReels();
             this.isSpinning = false;
@@ -207,17 +233,30 @@ export class SlotMachineGame {
 
     if (isWin) {
       sound.playWinBonus();
-      winningCells.forEach((cellIdx) => {
-        const reel = cellIdx % 3;
-        const row = Math.floor(cellIdx / 3);
-        const container = document.getElementById(`reel-container-${reel}`);
-        if (container) {
-          const cells = container.getElementsByClassName("slot-cell");
-          if (cells && cells[row]) {
-            cells[row].classList.add("win-active");
-          }
+      if (typeof document !== "undefined") {
+        document.querySelector?.(".slot-machine")?.classList.add("is-winning");
+        const paylineSvg = document.getElementById("slot-payline-svg");
+        if (paylineSvg) {
+          paylineSvg.innerHTML = lineDetails
+            .map((d) => {
+              const { x1, y1, x2, y2 } = getSlotPaylineCoords(d.line);
+              const cls = d.symbol === "7️⃣" ? "slot-payline-path is-jackpot" : "slot-payline-path";
+              return `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`;
+            })
+            .join("");
         }
-      });
+        winningCells.forEach((cellIdx) => {
+          const reel = cellIdx % 3;
+          const row = Math.floor(cellIdx / 3);
+          const container = document.getElementById(`reel-container-${reel}`);
+          if (container) {
+            const cells = container.getElementsByClassName("slot-cell");
+            if (cells && cells[row]) {
+              cells[row].classList.add("win-active");
+            }
+          }
+        });
+      }
     }
 
     onComplete({

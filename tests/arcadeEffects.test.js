@@ -7,6 +7,8 @@ import {
   animateBetChip,
   spawnShockwaveRing,
   triggerCabinetStrobe,
+  trackArcadeOverlay,
+  clearArcadeOverlays,
 } from "../src/arcadeEffects.js";
 import {
   playCoinDrop,
@@ -82,6 +84,16 @@ describe("arcadeEffects", () => {
       "cabinet-loss-pulse",
     );
     expect(mockCabinet.classList.add).toHaveBeenCalledWith("cabinet-jackpot-strobe");
+  });
+
+  it("trackArcadeOverlay tags element and clearArcadeOverlays removes all tagged overlays", () => {
+    const mockOverlay = { setAttribute: vi.fn(), remove: vi.fn() };
+    document.querySelectorAll = vi.fn(() => [mockOverlay]);
+    trackArcadeOverlay(mockOverlay, 5000);
+    expect(mockOverlay.setAttribute).toHaveBeenCalledWith("data-arcade-fx", "1");
+    clearArcadeOverlays();
+    expect(document.querySelectorAll).toHaveBeenCalledWith('[data-arcade-fx="1"]');
+    expect(mockOverlay.remove).toHaveBeenCalledTimes(1);
   });
 });
 

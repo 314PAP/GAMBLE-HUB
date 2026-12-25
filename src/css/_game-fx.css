@@ -1,0 +1,303 @@
+/* ==========================================================
+   Cross-Game Visual FX & Shared Polish Layer (no !important)
+   ========================================================== */
+
+/* 1. Reactive per-game cabinet accent theming */
+main.container {
+  --game-accent: var(--neon-purple);
+  --game-accent-glow: rgba(188, 19, 254, 0.55);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+main.container[data-active-game="2"] { --game-accent: #00f3ff; --game-accent-glow: rgba(0, 243, 255, 0.55); }
+main.container[data-active-game="3"] { --game-accent: #ff9f1c; --game-accent-glow: rgba(255, 159, 28, 0.55); }
+main.container[data-active-game="4"] { --game-accent: #ff3b5c; --game-accent-glow: rgba(255, 59, 92, 0.55); }
+main.container[data-active-game="5"] { --game-accent: #ffd700; --game-accent-glow: rgba(255, 215, 0, 0.55); }
+main.container[data-active-game="6"] { --game-accent: #ff8c00; --game-accent-glow: rgba(255, 140, 0, 0.55); }
+main.container[data-active-game="7"] { --game-accent: #00e5ff; --game-accent-glow: rgba(0, 229, 255, 0.52); }
+main.container[data-active-game="8"] { --game-accent: #38bdf8; --game-accent-glow: rgba(56, 189, 248, 0.55); }
+main.container[data-active-game="9"] { --game-accent: #10b981; --game-accent-glow: rgba(16, 185, 129, 0.55); }
+main.container[data-active-game="10"] { --game-accent: #e879f9; --game-accent-glow: rgba(232, 121, 249, 0.58); }
+
+main.container[data-active-game] {
+  border-color: var(--game-accent);
+  box-shadow: 0 0 22px var(--game-accent-glow), inset 0 0 18px rgba(0, 0, 0, 0.55);
+}
+
+/* Smooth entrance when switching games */
+#screen-game > .game-container:not(.hidden) {
+  animation: gameStageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes gameStageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 2. Shared compact recent-history pill strip (Crash, Roulette, Hi-Low) */
+.history-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 1.2vw, 6px);
+  min-height: 20px;
+  width: 100%;
+  max-width: 380px;
+  overflow: hidden;
+  padding: 1px 4px;
+  flex-shrink: 0;
+}
+
+.history-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px clamp(5px, 1.5vw, 8px);
+  border-radius: 999px;
+  font-family: "Orbitron", monospace;
+  font-size: clamp(9px, 2.2vw, 11px);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 20, 40, 0.85);
+  color: var(--text-primary);
+  white-space: nowrap;
+  animation: pillPopIn 0.22s ease-out;
+}
+
+.history-pill.is-low { color: #ff6b81; border-color: rgba(255, 107, 129, 0.45); background: rgba(70, 12, 28, 0.72); }
+.history-pill.is-mid { color: #38bdf8; border-color: rgba(56, 189, 248, 0.5); background: rgba(8, 36, 56, 0.78); }
+.history-pill.is-high { color: #ffd700; border-color: rgba(255, 215, 0, 0.6); background: rgba(66, 46, 6, 0.8); }
+.history-pill.is-jackpot { color: #fff; border-color: #ffd700; background: linear-gradient(135deg, #be185d, #d97706); box-shadow: 0 0 10px rgba(255, 215, 0, 0.6); }
+.history-pill.is-red { color: #ff9eb0; border-color: rgba(255, 71, 87, 0.65); background: rgba(120, 14, 30, 0.78); }
+.history-pill.is-black { color: #d8b4fe; border-color: rgba(168, 85, 247, 0.55); background: rgba(24, 16, 42, 0.88); }
+.history-pill.is-green { color: #86efac; border-color: rgba(57, 255, 20, 0.75); background: rgba(6, 58, 22, 0.85); }
+.history-pill.is-card {
+  min-width: clamp(24px, 7cqi, 32px);
+  height: clamp(32px, 9cqi, 42px);
+  border-radius: 5px;
+  border-color: rgba(255, 159, 28, 0.55);
+  background: linear-gradient(160deg, rgba(24, 20, 44, 0.94), rgba(10, 8, 20, 0.96));
+  color: var(--neon-gold);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes pillPopIn {
+  from { opacity: 0; transform: scale(0.72); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 3. Automat: SVG symbols, sleek neon bezel, paylines & anticipation */
+.slot-machine {
+  padding: clamp(7px, 2vw, 11px);
+  border-color: rgba(0, 240, 255, 0.35);
+  box-shadow:
+    0 0 26px rgba(188, 19, 254, 0.25),
+    0 0 44px rgba(0, 240, 255, 0.14),
+    inset 0 0 22px rgba(0, 0, 0, 0.85),
+    0 15px 35px rgba(0, 0, 0, 0.78);
+}
+
+.slot-marquee {
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  padding: 2px;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(125deg, #00f3ff, #bc13fe 38%, #ff2a7a 68%, #ffd700);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.88;
+  animation: neonRimBreath 2.8s ease-in-out infinite alternate;
+}
+
+.slot-machine.is-spinning .slot-marquee {
+  background: linear-gradient(125deg, #00f3ff, #38bdf8 30%, #e879f9 65%, #00f3ff);
+  animation: neonRimSpinPulse 0.45s ease-in-out infinite alternate;
+}
+
+.slot-machine.is-winning .slot-marquee {
+  background: linear-gradient(125deg, #ffd700, #39ff14 45%, #00f3ff 75%, #ffd700);
+  animation: neonRimWinPulse 0.26s ease-in-out infinite alternate;
+}
+
+@keyframes neonRimBreath {
+  from { opacity: 0.62; filter: brightness(0.95); }
+  to { opacity: 1; filter: brightness(1.3); }
+}
+
+@keyframes neonRimSpinPulse {
+  from { opacity: 0.72; filter: brightness(1.05); }
+  to { opacity: 1; filter: brightness(1.45); }
+}
+
+@keyframes neonRimWinPulse {
+  from { opacity: 0.82; filter: brightness(1.15); }
+  to { opacity: 1; filter: brightness(1.65); }
+}
+
+.slot-cell-svg {
+  width: clamp(28px, min(74cqi, 27cqh), 70px);
+  height: clamp(28px, min(74cqi, 27cqh), 70px);
+  display: block;
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.slot-cell-svg.svg-cherry { filter: drop-shadow(0 0 8px rgba(255, 46, 126, 0.72)); }
+.slot-cell-svg.svg-bell { filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.68)); }
+.slot-cell-svg.svg-lemon { filter: drop-shadow(0 0 7px rgba(217, 255, 46, 0.62)); }
+.slot-cell-svg.svg-star { filter: drop-shadow(0 0 9px rgba(232, 121, 249, 0.72)); }
+.slot-cell-svg.svg-diamond { filter: drop-shadow(0 0 10px rgba(0, 243, 255, 0.82)); }
+.slot-cell-svg.svg-seven { filter: drop-shadow(0 0 10px rgba(255, 42, 122, 0.85)); }
+
+.slot-cell.win-active .slot-cell-svg {
+  transform: scale(1.14);
+  animation: slotWinPulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes slotWinPulse {
+  from { transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.9)); }
+  to { transform: scale(1.18); filter: drop-shadow(0 0 18px rgba(57, 255, 20, 1)); }
+}
+
+.slot-reel.is-anticipation {
+  border-color: #ffd700;
+  box-shadow:
+    inset 0 0 26px rgba(255, 215, 0, 0.45),
+    0 0 18px rgba(255, 215, 0, 0.72);
+  animation: reelAnticipation 0.28s ease-in-out infinite alternate;
+}
+
+@keyframes reelAnticipation {
+  from { filter: brightness(1.05); }
+  to { filter: brightness(1.28); }
+}
+
+.slot-payline-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.slot-payline-path {
+  stroke: #ffd700;
+  stroke-width: 7;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.95));
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: paylineDraw 0.38s ease-out forwards;
+}
+
+.slot-payline-path.is-jackpot {
+  stroke: #39ff14;
+  filter: drop-shadow(0 0 12px rgba(57, 255, 20, 1));
+}
+
+@keyframes paylineDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* 4. Crash: live SVG climb graph & overdrive tiers */
+.crash-display[data-tier="mid"] {
+  border-color: rgba(255, 215, 0, 0.7);
+  box-shadow: inset 0 0 34px rgba(255, 215, 0, 0.16), 0 0 28px rgba(255, 160, 0, 0.28);
+}
+
+.crash-display[data-tier="high"] {
+  border-color: rgba(188, 19, 254, 0.8);
+  box-shadow: inset 0 0 38px rgba(188, 19, 254, 0.22), 0 0 32px rgba(188, 19, 254, 0.35);
+}
+
+.crash-display[data-tier="overdrive"] {
+  border-color: rgba(255, 45, 85, 0.9);
+  box-shadow: inset 0 0 42px rgba(255, 45, 85, 0.28), 0 0 36px rgba(255, 45, 85, 0.45);
+  animation: crashGridScroll 2s linear infinite;
+}
+
+.crash-graph-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(56px, 34cqh, 130px);
+}
+
+.crash-graph-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.crash-graph-line {
+  fill: none;
+  stroke: var(--neon-cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px var(--neon-cyan-glow));
+  transition: stroke 0.25s ease;
+}
+
+.crash-display[data-tier="mid"] .crash-graph-line { stroke: #ffd700; filter: drop-shadow(0 0 7px rgba(255, 215, 0, 0.8)); }
+.crash-display[data-tier="high"] .crash-graph-line { stroke: #e879f9; filter: drop-shadow(0 0 8px rgba(232, 121, 249, 0.85)); }
+.crash-display[data-tier="overdrive"] .crash-graph-line { stroke: #ff4d6d; filter: drop-shadow(0 0 9px rgba(255, 77, 109, 0.9)); }
+.crash-display.is-crashed .crash-graph-line { stroke: #ff4d6d; filter: drop-shadow(0 0 10px rgba(255, 77, 109, 1)); }
+
+.crash-graph-area {
+  fill: rgba(0, 240, 255, 0.14);
+  transition: fill 0.25s ease;
+}
+
+.crash-display[data-tier="mid"] .crash-graph-area { fill: rgba(255, 215, 0, 0.15); }
+.crash-display[data-tier="overdrive"] .crash-graph-area,
+.crash-display.is-crashed .crash-graph-area { fill: rgba(255, 77, 109, 0.18); }
+
+.crash-graph-tip {
+  fill: #fff;
+  filter: drop-shadow(0 0 8px #ffd700);
+}
+
+/* 5. Wheel: peg-hit flapper deflection & landing sparkle ring */
+.wheel-pointer.is-tick {
+  transform: translateX(-50%) rotate(-18deg);
+  transform-origin: top center;
+  transition: transform 0.06s ease-out;
+}
+
+.wheel-win-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.9), inset 0 0 24px rgba(255, 215, 0, 0.45);
+  z-index: 8;
+}
+
+.wheel-wrapper.is-win-flash .wheel-win-ring {
+  animation: wheelWinRingBurst 0.95s ease-out;
+}
+
+@keyframes wheelWinRingBurst {
+  0% { opacity: 1; transform: scale(0.96); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
+.wheel-wrapper.is-spinning .wheel-spinner::after {
+  filter: brightness(1.22);
+}
+

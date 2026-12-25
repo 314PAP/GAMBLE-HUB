@@ -1,3 +1,5 @@
+import gsap from "gsap";
+
 import { DISPLAY_STATES, GAME_CONFIG } from "./config.js";
 import { clearAllResultBoxes } from "./resultBoxes.js";
 
@@ -19,7 +21,18 @@ export function setupGameScreen(gm, gameId) {
   const betArea = document.getElementById("bet-area");
   if (betArea) betArea.classList.remove("hidden");
 
+  const cabinet = document.querySelector?.("main.container");
+  if (cabinet) {
+    gsap.killTweensOf?.(cabinet);
+    gsap.set?.(cabinet, { clearProps: "borderColor,boxShadow" });
+    cabinet.dataset.activeGame = String(gameId);
+  }
+
   document.querySelectorAll(".slot-cell").forEach((c) => c.classList.remove("win-active"));
+  document.querySelectorAll(".slot-reel").forEach((r) => r.classList.remove("is-anticipation"));
+  document.querySelector(".slot-machine")?.classList.remove("is-winning", "is-spinning");
+  const paylineSvg = document.getElementById("slot-payline-svg");
+  if (paylineSvg) paylineSvg.innerHTML = "";
 
   const titleEl = document.getElementById("game-title");
   const cfg = GAME_CONFIG[gameId];

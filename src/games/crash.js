@@ -1,4 +1,5 @@
 import { sound } from "../sound.js";
+import { renderHistoryStrip } from "../ui/gameSymbols.js";
 import { formatLargeNumber } from "../utils.js";
 
 /**
@@ -31,6 +32,7 @@ export class CrashGame {
     this._startTime = 0;
     this._lastTickSoundMs = 0;
     this._onCrash = null;
+    this.history = [];
   }
 
   init() {
@@ -40,6 +42,8 @@ export class CrashGame {
     this.currentMultiplier = 1.0;
     this.crashPoint = 1.0;
     this._updateDisplay("1.00×", "idle", 0);
+    this._updateGraph(1.0);
+    this._renderHistory();
     this._updateStatus("Vsaď si a klikni na START — vyber výhru dřív, než raketa spadne!");
     this._syncButtons();
   }
@@ -63,7 +67,8 @@ export class CrashGame {
     if (sound.playCrashLaunch) sound.playCrashLaunch();
     else sound.playClick();
     this._updateDisplay("1.00×", "climbing", 0);
-    this._updateStatus("🚀 Letíme! Klikni na VYBRAT před pádem!");
+    this._updateGraph(1.0);
+    this._updateStatus("Letíme! Klikni na VYBRAT před pádem!");
     this._syncButtons();
 
     this._timerId = setInterval(() => this._tick(), 50);
@@ -87,6 +92,7 @@ export class CrashGame {
     }
     const pct = Math.min(100, (Math.log(nextMult) / Math.log(10)) * 100);
     this._updateDisplay(`${nextMult.toFixed(2)}×`, "climbing", pct);
+    this._updateGraph(nextMult);
     this._syncButtons();
   }
 
@@ -96,8 +102,10 @@ export class CrashGame {
     this.currentMultiplier = this.crashPoint;
     if (sound.playCrashBoom) sound.playCrashBoom();
     else sound.playLoss();
-    this._updateDisplay(`💥 ${this.crashPoint.toFixed(2)}×`, "crashed", 100);
-    this._updateStatus(`💥 CRASH na ${this.crashPoint.toFixed(2)}×!`);
+    this._recordHistory(this.crashPoint);
+    this._updateDisplay(`${this.crashPoint.toFixed(2)}×`, "crashed", 100);
+    this._updateGraph(this.crashPoint);
+    this._updateStatus(`CRASH na ${this.crashPoint.toFixed(2)}×!`);
     this._syncButtons();
 
     if (typeof this._onCrash === "function") {
@@ -123,8 +131,10 @@ export class CrashGame {
     const mult = this.currentMultiplier;
     const winAmount = Math.floor(this.currentBet * mult);
     sound.playCrashCashout?.();
-    this._updateDisplay(`✅ ${mult.toFixed(2)}×`, "cashed-out", 100);
-    this._updateStatus(`✅ Vybráno na ${mult.toFixed(2)}× — Výhra ${formatLargeNumber(winAmount)}!`);
+    this._recordHistory(mult);
+    this._updateDisplay(`${mult.toFixed(2)}×`, "cashed-out", 100);
+    this._updateGraph(mult);
+    this._updateStatus(`Vybráno na ${mult.toFixed(2)}× — Výhra ${formatLargeNumber(winAmount)}!`);
     this._syncButtons();
 
     return {
@@ -155,6 +165,53 @@ export class CrashGame {
       barEl.style.width = `${Math.max(0, Math.min(100, barPct))}%`;
       barEl.classList.toggle("crashed", state === "crashed");
     }
+
+    const displayEl = document.querySelector?.(".crash-display");
+    if (displayEl) {
+      displayEl.classList.toggle("is-crashed", state === "crashed");
+      const m = this.currentMultiplier;
+      const tier =
+        state !== "climbing" ? "" : m >= 5 ? "overdrive" : m >= 3 ? "high" : m >= 2 ? "mid" : "";
+      if (tier) displayEl.dataset.tier = tier;
+      else delete displayEl.dataset.tier;
+    }
+  }
+
+  _updateGraph(mult) {
+    const lineEl = document.getElementById("crash-graph-line");
+    const areaEl = document.getElementById("crash-graph-area");
+    const tipEl = document.getElementById("crash-graph-tip");
+    if (!lineEl || !areaEl || !tipEl) return;
+
+    const progress = Math.min(1, Math.log(Math.max(1, mult)) / Math.log(10));
+    const endX = 8 + progress * 284;
+    const endY = 92 - Math.pow(progress, 0.85) * 80;
+    const ctrlX = 8 + (endX - 8) * 0.62;
+    const ctrlY = 92 - Math.pow(progress, 1.35) * 16;
+
+    lineEl.setAttribute("d", `M 8 92 Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${endX.toFixed(1)} ${endY.toFixed(1)}`);
+    areaEl.setAttribute(
+      "d",
+      `M 8 92 Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${endX.toFixed(1)} ${endY.toFixed(1)} L ${endX.toFixed(1)} 92 Z`
+    );
+    tipEl.setAttribute("cx", endX.toFixed(1));
+    tipEl.setAttribute("cy", endY.toFixed(1));
+  }
+
+  _recordHistory(mult) {
+    this.history.unshift(mult);
+    if (this.history.length > 6) this.history.pop();
+    this._renderHistory();
+  }
+
+  _renderHistory() {
+    renderHistoryStrip(
+      "crash-history",
+      this.history.map((m) => ({
+        label: `${m.toFixed(2)}×`,
+        variant: m >= 10 ? "is-jackpot" : m >= 3 ? "is-high" : m >= 1.5 ? "is-mid" : "is-low",
+      }))
+    );
   }
 
   _updateStatus(text) {
