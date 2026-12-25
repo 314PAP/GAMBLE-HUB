@@ -26,8 +26,13 @@ export class SlotMachineGame {
 
   renderReels() {
     document.querySelectorAll(".slot-reel-container").forEach((container) => {
+      gsap.killTweensOf(container);
+      if (container.parentElement) {
+        gsap.killTweensOf(container.parentElement);
+        gsap.set(container.parentElement, { filter: "none" });
+      }
       container.style.height = "100%";
-      container.style.transform = "translateY(0)";
+      gsap.set(container, { y: 0 });
     });
     for (let r = 0; r < 3; r++) {
       const container = document.getElementById(`reel-container-${r}`);
@@ -75,7 +80,9 @@ export class SlotMachineGame {
       if (!container) continue;
 
       const reelParent = container.parentElement;
-      const singleCellHeight = reelParent.clientHeight / 3;
+      gsap.killTweensOf(container);
+      gsap.killTweensOf(reelParent);
+      const singleCellHeight = Math.max(40, reelParent.clientHeight / 3);
 
       const currentReelSymbols = [
         this.currentMatrix[r],
@@ -98,6 +105,7 @@ export class SlotMachineGame {
         const cell = document.createElement("div");
         cell.className = `slot-cell ${symbolClasses[sym] || "sym-default"}`;
         cell.style.height = `${singleCellHeight}px`;
+        cell.style.flex = `0 0 ${singleCellHeight}px`;
         cell.innerText = sym;
         container.appendChild(cell);
       });
@@ -105,7 +113,7 @@ export class SlotMachineGame {
       const targetY = -((spinSymbols.length - 3) * singleCellHeight);
 
       gsap.set(container, { y: 0 });
-      gsap.set(reelParent, { filter: "blur(3px)" });
+      gsap.set(reelParent, { filter: "blur(1.5px)" });
 
       gsap.to(container, {
         y: targetY,
@@ -114,12 +122,12 @@ export class SlotMachineGame {
         onUpdate: function () {
           const progress = this.progress();
           if (progress > 0.7) {
-            const currentBlur = (1 - progress) * 10;
+            const currentBlur = (1 - progress) * 5;
             gsap.set(reelParent, { filter: `blur(${Math.max(0, currentBlur)}px)` });
           }
         },
         onComplete: () => {
-          gsap.set(reelParent, { filter: "blur(0px)" });
+          gsap.set(reelParent, { filter: "none" });
           sound.playSlotReelStop();
 
           completedReels++;

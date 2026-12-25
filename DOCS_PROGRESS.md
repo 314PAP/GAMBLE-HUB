@@ -161,5 +161,10 @@
   - Removed boxy/white Android emoji icons (`🃏`, `💰`, `▶`, `🚀`, `🎡`) from non-slot game buttons in `src/partials/screen-game.html`, `src/games/crash.js`, `src/games/mines.js`, and `src/games/hilo.js`.
   - Replaced `rem`-dependent heights/paddings/fonts with `clamp(px, vw/dvh, px)` across `.btn`, `.bet-btn`, `.mines-count-btn`, `.game-title`, Hub mission cards (`src/ui/hubWidgets.js`), and Hub game stack (`index.html`), plus added `text-size-adjust: 100%` in `src/css/_reset.css` so mobile Chrome text zoom can no longer distort buttons or clip titles/icons.
   - Updated `tests/e2e/gameplay.spec.ts` to open `#hub-menu-toggle` before clicking `#hub-daily-bonus-btn`.
+- [x] **Step 35 — Slot Reel Proportional Symbol Sizing & AUTO Bet-Button Fix:**
+  - Added `container-type: size` on `.slot-reel` and switched `.slot-cell` font-size to `clamp(18px, min(56cqi, 21cqh), 52px)` with `flex: 0 0 calc(100% / 3)` and `overflow: hidden` in `src/css/_slot.css` so symbols never touch or overlap across any viewport or zoomed mobile font size.
+  - Moved `will-change: transform` from individual `.slot-cell` elements onto `.slot-reel-container` (3 layers instead of ~84) and reduced mobile spin blur (`blur(1.5px)` cleared to `none`) with `gsap.killTweensOf` and explicit `flex-basis` cell heights in `src/games/slots.js` to stop blank/clipping GPU reel layers on Android Chrome.
+  - Fixed `stopBetButtonsGlow()` in `src/animations/ui.js` to use `clearProps: "backgroundColor,borderColor"` instead of setting `transparent`, preventing preset bet buttons from turning invisible after stopping AUTO.
+
 
 

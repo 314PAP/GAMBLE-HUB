@@ -181,7 +181,7 @@ export function stopBetButtonsGlow() {
   const betBtns = document.querySelectorAll(".btn-bet, .bet-btn");
   betBtns.forEach((btn) => {
     gsap.killTweensOf(btn);
-    gsap.set(btn, { backgroundColor: "transparent", borderColor: "transparent" });
+    gsap.set(btn, { clearProps: "backgroundColor,borderColor" });
   });
 }
 
